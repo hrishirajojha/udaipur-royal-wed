@@ -50,7 +50,7 @@ s3_client = boto3.client(
 TIGRIS_BUCKET = os.environ.get('TIGRIS_BUCKET', 'default-bucket')
 
 # Create the main app without a prefix
-app = FastAPI()
+app = FastAPI(openapi_url="/api/openapi.json", docs_url="/api/docs", redoc_url=None)
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")

@@ -1,0 +1,186 @@
+{
+ "mobile": {
+  "names": {
+   "box": [
+    76,
+    48,
+    313,
+    112
+   ],
+   "brightest_bg": "#24283A",
+   "ratio_vs_brightest": 12.35
+  },
+  "names-amp": {
+   "box": [
+    201,
+    48,
+    240,
+    112
+   ],
+   "brightest_bg": "#1E203C",
+   "ratio_vs_brightest": 7.92
+  },
+  "greeting": {
+   "box": [
+    122,
+    649,
+    268,
+    672
+   ],
+   "brightest_bg": "#151830",
+   "ratio_vs_brightest": 14.75
+  },
+  "skip": {
+   "box": [
+    154,
+    773,
+    235,
+    788
+   ],
+   "brightest_bg": "#323647",
+   "ratio_vs_brightest": 10.13
+  },
+  "button": {
+   "box": [
+    128,
+    717,
+    261,
+    734
+   ],
+   "brightest_bg": "#E5A740",
+   "ratio_vs_brightest": 8.69
+  },
+  "dates": {
+   "box": [
+    70,
+    130,
+    319,
+    146
+   ],
+   "brightest_bg": "#121834",
+   "ratio_vs_brightest": 14.74
+  },
+  "names-at-24pct": {
+   "box": [
+    76,
+    48,
+    313,
+    112
+   ],
+   "brightest_bg": "#252941",
+   "ratio_vs_brightest": 12.08
+  },
+  "caption-invited": {
+   "box": [
+    80,
+    503,
+    310,
+    556
+   ],
+   "brightest_bg": "#212538",
+   "ratio_vs_brightest": 12.82
+  },
+  "caption-venue": {
+   "box": [
+    84,
+    508,
+    305,
+    545
+   ],
+   "brightest_bg": "#222736",
+   "ratio_vs_brightest": 12.6
+  }
+ },
+ "desktop": {
+  "names": {
+   "box": [
+    430,
+    44,
+    1009,
+    201
+   ],
+   "brightest_bg": "#5D5F5B",
+   "ratio_vs_brightest": 5.46
+  },
+  "names-amp": {
+   "box": [
+    735,
+    44,
+    833,
+    201
+   ],
+   "brightest_bg": "#222942",
+   "ratio_vs_brightest": 7.18
+  },
+  "greeting": {
+   "box": [
+    647,
+    702,
+    793,
+    725
+   ],
+   "brightest_bg": "#121630",
+   "ratio_vs_brightest": 15.03
+  },
+  "skip": {
+   "box": [
+    679,
+    826,
+    760,
+    841
+   ],
+   "brightest_bg": "#1E1D30",
+   "ratio_vs_brightest": 13.96
+  },
+  "button": {
+   "box": [
+    653,
+    770,
+    786,
+    787
+   ],
+   "brightest_bg": "#E5A740",
+   "ratio_vs_brightest": 8.69
+  },
+  "dates": {
+   "box": [
+    578,
+    216,
+    861,
+    234
+   ],
+   "brightest_bg": "#292C39",
+   "ratio_vs_brightest": 11.75
+  },
+  "names-at-24pct": {
+   "box": [
+    430,
+    44,
+    1009,
+    201
+   ],
+   "brightest_bg": "#5A5F67",
+   "ratio_vs_brightest": 5.44
+  },
+  "caption-invited": {
+   "box": [
+    517,
+    532,
+    923,
+    627
+   ],
+   "brightest_bg": "#2D2732",
+   "ratio_vs_brightest": 12.28
+  },
+  "caption-venue": {
+   "box": [
+    506,
+    541,
+    933,
+    563
+   ],
+   "brightest_bg": "#1D243F",
+   "ratio_vs_brightest": 12.92
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+  "summary": "Frontend-only Phase 1 test of the Kabir & Ira cinematic invitation, done with Playwright using real mouse wheel, keyboard and clicks. All 14 requested checks PASS. 1) Greeting pill: all 9 cases correct. XSS payloads show as plain text, no DOM injection and no dialogs. A 60-char name is cut to 40 and wraps inside the pill at 390px without overflowing. 2) Before opening: wheel, Space, PageDown, ArrowDown and End leave progress at 0 and scrollY at 0. 3) Open: the shutter-flash element appears, the open-button gets is-gone (visibility hidden), and real wheel scrolling then moves the journey forward. 4) Pressing Tab lands on open-button, then skip-intro-link, which shows a 2px solid #F2A93B focus outline. Enter goes to the end of the journey (p=1) and focuses #invite-label. Wheeling up afterwards plays the journey in reverse. 5) I tracked every animation frame during real wheel scrolling at 390x844 and 1440x900. Plate swaps happened at p about 0.32 and 0.67, and at each swap the visible lantern covered the whole viewport (top<0, bottom>vh). Both captions appeared only on plate 2. The teal wash is visible before plate 3 hides at 0.89. The invitation background is rgb(15,94,90). Reversing back to 0 works. 6) plateSet() is mobile at 390 and 768 and desktop at 1440 and 1920. scrollToProgress is instant. activePlate() returns 1/2/3 as expected. 7) Resizing at 0.45 kept progress at 0.450 and switched the plate image d2 -> m2 -> d2. 8) Reloading mid-journey returns to y=0 with the gate closed. 9) Invitation monogram, INVITE label, names, hashtag and all 5 cards have the exact text, in order. Hovering a card at 1440 gives translateY(-10px) plus a gold glow. Layout is 1 row of 5 at 1440, 3+2 at 1000x800, and a single column at 390. 10) No horizontal overflow at any of the 4 viewports across 7 progress points plus the bottom of the page. 11) Reduced motion: plate-inner transform is none, lanterns stay hidden in every frame, there are no .water elements or ripple filter, no foil sweep, and the page fades through fully readable. 12) Fonts are as specified (names Cormorant 300 italic, monogram Pinyon, labels Tenor Sans, headings Italiana, body Cormorant 500 at 19px). 13) With m2.webp blocked, plate 2 shows a Midnight #0B1230 background with no img element and both captions readable. 14) /api/openapi.json returns 200. /qa/index.html shows 12 images, none broken, with meta robots noindex, nofollow. No page errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Invitation - The Wedding card", "issues": ["When the subtitle wraps, the ' · ' separator is left hanging. At 1440 and 1920 a line ends with 'Ceremony ·'. At 1000px a line starts with '· Sun 14 Feb'. Put the separator inside a nowrap span with the date, or put the subtitle on its own line without the separator."]},
+      {"screen": "Gate after opening (scrolled back to p~0)", "issues": ["After the gate is opened or skipped, scrolling back to the top shows the greeting pill and 'Skip intro' link again, and the link still works. The open button stays hidden. This is low severity; decide whether the skip link should also hide once opened."]},
+      {"screen": "/qa/index.html", "issues": ["Cosmetic: the 90% captions say 'plate 3', but plate 3 is already hidden (teal wash and monogram are on screen). The label comes from activePlate(), not from what is actually visible."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Optional: fix the separator wrapping on the Wedding card",
+    "Optional: decide whether Skip intro and the greeting pill should hide after the gate is opened"
+  ],
+  "critical_code_review_comments": [
+    "greeting.js: title-casing turns joining words into capitals ('The Mehtas And Family', '<img Src=x Onerror=...>'). This follows the spec. Long names with no spaces are broken mid-word inside the pill, which is acceptable.",
+    "Invite.jsx skip(): calls refs.current.invitation.getBoundingClientRect() without a null guard. Safe for now because the ref is always mounted.",
+    "invite.css is 857 lines, which is over the 700-line guideline. Consider splitting it into gate, journey and invitation stylesheets."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (openapi 200)", "frontend": "100% (14/14 requested checks)"},
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "No auth or backend. Use the hooks on window.__invite: open, progress, scrollToProgress, plateSet, activePlate. After real wheel scrolling, wait about 1s for the 0.8s scrub to settle. To check swaps, sample visibility in a rAF loop while scrolling. Plates 1 to 3 and the lanterns use data-testid plate-N and wipe-lantern-N. Do not write into /app/frontend/public."
+}

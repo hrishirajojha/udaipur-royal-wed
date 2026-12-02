@@ -1,0 +1,162 @@
+{
+ "mobile": {
+  "0.84": {
+   "inv_top": 894,
+   "wash_max_delta": 0,
+   "wash_colors": [
+    "#0F5E5A"
+   ],
+   "wash_unique": 1,
+   "inv_max_delta": 0,
+   "inv_colors": [],
+   "inv_unique": 0
+  },
+  "0.85": {
+   "inv_top": 852,
+   "wash_max_delta": 0,
+   "wash_colors": [
+    "#0F5E5A"
+   ],
+   "wash_unique": 1,
+   "inv_max_delta": 0,
+   "inv_colors": [],
+   "inv_unique": 0
+  },
+  "0.855": {
+   "inv_top": 831,
+   "wash_max_delta": 0,
+   "wash_colors": [
+    "#0F5E5A"
+   ],
+   "wash_unique": 1,
+   "inv_max_delta": 0,
+   "inv_colors": [
+    "#0F5E5A"
+   ],
+   "inv_unique": 1
+  },
+  "0.86": {
+   "inv_top": 810,
+   "wash_max_delta": 0,
+   "wash_colors": [
+    "#0F5E5A"
+   ],
+   "wash_unique": 1,
+   "inv_max_delta": 0,
+   "inv_colors": [
+    "#0F5E5A"
+   ],
+   "inv_unique": 1
+  },
+  "0.88": {
+   "inv_top": 725,
+   "wash_max_delta": 0,
+   "wash_colors": [
+    "#0F5E5A"
+   ],
+   "wash_unique": 1,
+   "inv_max_delta": 0,
+   "inv_colors": [
+    "#0F5E5A"
+   ],
+   "inv_unique": 1
+  },
+  "0.92": {
+   "inv_top": 557,
+   "wash_max_delta": 0,
+   "wash_colors": [
+    "#0F5E5A"
+   ],
+   "wash_unique": 1,
+   "inv_max_delta": 0,
+   "inv_colors": [
+    "#0F5E5A"
+   ],
+   "inv_unique": 1
+  },
+  "computed": [
+   "rgb(15, 94, 90)",
+   "linear-gradient(rgba(15, 94, 90, 0) 0%, rgb(15, 94, 90) 22%, rgb(15, 94, 90) 100%)"
+  ]
+ },
+ "desktop": {
+  "0.84": {
+   "inv_top": 954,
+   "wash_max_delta": 0,
+   "wash_colors": [
+    "#0F5E5A"
+   ],
+   "wash_unique": 1,
+   "inv_max_delta": 0,
+   "inv_colors": [],
+   "inv_unique": 0
+  },
+  "0.85": {
+   "inv_top": 909,
+   "wash_max_delta": 0,
+   "wash_colors": [
+    "#0F5E5A"
+   ],
+   "wash_unique": 1,
+   "inv_max_delta": 0,
+   "inv_colors": [],
+   "inv_unique": 0
+  },
+  "0.855": {
+   "inv_top": 886,
+   "wash_max_delta": 0,
+   "wash_colors": [
+    "#0F5E5A"
+   ],
+   "wash_unique": 1,
+   "inv_max_delta": 0,
+   "inv_colors": [
+    "#0F5E5A"
+   ],
+   "inv_unique": 1
+  },
+  "0.86": {
+   "inv_top": 864,
+   "wash_max_delta": 0,
+   "wash_colors": [
+    "#0F5E5A"
+   ],
+   "wash_unique": 1,
+   "inv_max_delta": 0,
+   "inv_colors": [
+    "#0F5E5A"
+   ],
+   "inv_unique": 1
+  },
+  "0.88": {
+   "inv_top": 774,
+   "wash_max_delta": 0,
+   "wash_colors": [
+    "#0F5E5A"
+   ],
+   "wash_unique": 1,
+   "inv_max_delta": 0,
+   "inv_colors": [
+    "#0F5E5A"
+   ],
+   "inv_unique": 1
+  },
+  "0.92": {
+   "inv_top": 594,
+   "wash_max_delta": 0,
+   "wash_colors": [
+    "#0F5E5A"
+   ],
+   "wash_unique": 1,
+   "inv_max_delta": 0,
+   "inv_colors": [
+    "#0F5E5A"
+   ],
+   "inv_unique": 1
+  },
+  "computed": [
+   "rgb(15, 94, 90)",
+   "linear-gradient(rgba(15, 94, 90, 0) 0%, rgb(15, 94, 90) 22%, rgb(15, 94, 90) 100%)"
+  ]
+ }
+}

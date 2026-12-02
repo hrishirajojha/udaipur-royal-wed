@@ -1,0 +1,23 @@
+{
+ "tile": 1,
+ "attempt": "a",
+ "endpoint": "fal-ai/flux-pro/v1/fill",
+ "seed": 1101,
+ "prompt": "Open dusk sky, deep indigo at top fading to rose and amber, soft painted clouds, upper 60% empty. At the bottom edge only the gilded tips of three palace domes and two chhatri cupolas rise into frame. Grand Rajasthani lake-palace wedding at dusk, richly painted cinematic illustration, warm ivory and sandstone architecture, marigold and rose garlands, glowing amber windows, deep indigo-to-rose sky. Clean shapes, crisp edges, high detail, no people, no text, no deity figures or statues, no religious symbols, no crescent moons, no star shapes, no diyas, no lanterns in the sky. Main subject centred in the middle half of the frame. scalloped arches, carved jharokha balconies, small domed chhatri pavilions, mirror-work inlay catching the light, dense marigold and rose garlands, glowing amber windows; clean crisp edges, clear light and shadow shapes, not noisy texture. no people, no text, no deity figures or statues, no religious symbols, no crescent moons, no star shapes, no diyas, no lanterns in the sky.",
+ "params": {
+  "seed": 1101,
+  "num_images": 1,
+  "output_format": "png",
+  "safety_tolerance": "2",
+  "enhance_prompt": false
+ },
+ "canvas": [
+  1792,
+  1344
+ ],
+ "mask": "full",
+ "output_size": [
+  1440,
+  1056
+ ]
+}

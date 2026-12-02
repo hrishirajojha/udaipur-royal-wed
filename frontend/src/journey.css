@@ -1,0 +1,666 @@
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+/* ── Strip ── */
+.journey {
+    position: relative;
+    overflow: clip;
+    background: var(--midnight);
+}
+
+.strip {
+    position: absolute;
+    left: 50%;
+    line-height: 0;
+}
+
+.strip-tile {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border: 0;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.strip-ext {
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+
+.strip-ext-blend {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 140px;
+    pointer-events: none;
+}
+
+.strip-sky {
+    position: absolute;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    background: linear-gradient(to bottom, #1c2760 0%, #1c2760 45%, rgba(28, 39, 96, 0.6) 75%, rgba(28, 39, 96, 0) 100%);
+}
+
+.strip-grain {
+    position: absolute;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 88%, transparent 100%);
+}
+
+/* ── Fixed parallax layers ── */
+.fx,
+.names-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.fx {
+    z-index: 12;
+}
+
+.names-layer {
+    z-index: 11;
+    will-change: transform;
+}
+
+.fx-back {
+    z-index: 10;
+}
+
+.fireworks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.ln-layer {
+    position: absolute;
+    inset: 0;
+}
+
+.ln {
+    position: absolute;
+    top: 0;
+    left: 0;
+    visibility: hidden;
+    will-change: transform;
+}
+
+.ln-float,
+.ln-sway {
+    position: absolute;
+    inset: 0;
+}
+
+.ln-float {
+    animation: ln-float 16s ease-in-out infinite;
+}
+
+.ln-sway {
+    animation: ln-sway 6s ease-in-out infinite alternate;
+}
+
+@keyframes ln-float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -34px, 0); }
+}
+
+@keyframes ln-sway {
+    from { transform: translate3d(-6px, 0, 0) rotate(-1.5deg); }
+    to { transform: translate3d(6px, 0, 0) rotate(1.5deg); }
+}
+
+.ln svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.ln-bloom {
+    opacity: 0.4;
+    transform: scale(1.5);
+    filter: blur(14px);
+}
+
+.ln-back .ln-art {
+    filter: blur(1.5px);
+    opacity: 0.8;
+}
+
+.ln-back .ln-bloom {
+    filter: blur(8px);
+}
+
+.ln-front .ln-bloom {
+    filter: blur(22px);
+}
+
+.ln-guest {
+    visibility: visible;
+    width: 168px;
+    height: 218px;
+}
+
+.layout-desktop .ln-guest {
+    width: 196px;
+    height: 254px;
+}
+
+.ln-guest-text {
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    top: 26%;
+    bottom: 22%;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--f-script);
+    font-size: 40px;
+    line-height: 1.02;
+    color: #f7d58a;
+    text-shadow: 0 1px 0 #5a1230, 0 0 10px rgba(60, 8, 28, 0.85);
+    overflow-wrap: anywhere;
+}
+
+.ln-guest-text.is-long {
+    font-size: 33px;
+}
+
+.layout-desktop .ln-guest-text {
+    font-size: 46px;
+}
+
+.layout-desktop .ln-guest-text.is-long {
+    font-size: 38px;
+}
+
+/* ── Gate on the strip ── */
+.journey .gate {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 100vh;
+    height: 100svh;
+    z-index: 13;
+}
+
+.names-layer .gate-top {
+    height: 30vh;
+    height: 30svh;
+}
+
+.gate[data-state="open"] .scrim-bottom,
+.gate[data-state="open"] .gate-backdrop {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.scrim-bottom {
+    -webkit-mask-image: linear-gradient(to top, transparent 0, #000 18%, #000 100%);
+    mask-image: linear-gradient(to top, transparent 0, #000 18%, #000 100%);
+}
+
+/* ── Carpet moment ── */
+.invitation .monogram-text,
+.invitation .inv-label,
+.invitation .foil-names {
+    will-change: opacity, transform;
+}
+
+/* ── Art overlay (strip coordinates) ── */
+.strip-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.glint {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: glint 7s ease-in-out infinite;
+}
+
+@keyframes glint {
+    0%, 86%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+    91% { opacity: 0.95; transform: scale(1) rotate(12deg); }
+    95% { opacity: 0.4; transform: scale(0.7) rotate(20deg); }
+}
+
+.rg-motif-in {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    transform: scale(0.3);
+    transition: opacity 0.35s ease, transform 0.45s var(--ease-out);
+}
+
+.rg-motif.on .rg-motif-in {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ── Toran ── */
+.toran {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 92px;
+    padding-top: env(safe-area-inset-top, 0px);
+    will-change: transform;
+    filter: drop-shadow(0 3px 4px rgba(11, 18, 48, 0.45));
+}
+
+.toran svg {
+    display: block;
+    overflow: visible;
+}
+
+.toran-swing {
+    transform-box: view-box;
+    animation: toran-sway 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes toran-sway {
+    from { transform: rotate(-0.6deg); }
+    to { transform: rotate(0.6deg); }
+}
+
+.names-layer .gate-top {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 6.5svh + 30px);
+}
+
+/* ── Parakeets ── */
+.flock {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 0;
+    will-change: transform;
+}
+
+.pk {
+    position: absolute;
+    left: 0;
+    width: 64px;
+    height: 32px;
+    opacity: 0;
+    transform: translate3d(-20vw, 0, 0);
+}
+
+.layout-desktop .pk {
+    width: 92px;
+    height: 46px;
+}
+
+.pk svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 2px 3px rgba(11, 18, 48, 0.35));
+}
+
+.pk-wing {
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
+    animation: flap 0.34s ease-in-out infinite alternate;
+}
+
+.pk-wing-far {
+    transform-origin: 50% 100%;
+}
+
+@keyframes flap {
+    from { transform: scaleY(1); }
+    to { transform: scaleY(-0.35); }
+}
+
+.flock.is-flying .pk {
+    animation: fly 7s cubic-bezier(0.35, 0.1, 0.4, 1) forwards;
+}
+
+.pk-0 { top: -40px; }
+.pk-1 { top: -10px; }
+.pk-2 { top: -70px; }
+.pk-3 { top: 18px; }
+.pk-4 { top: -30px; }
+.pk-5 { top: -95px; }
+.flock.is-flying .pk-1 { animation-delay: 0.25s; animation-duration: 7.4s; }
+.flock.is-flying .pk-2 { animation-delay: 0.5s; animation-duration: 6.6s; }
+.flock.is-flying .pk-3 { animation-delay: 0.8s; animation-duration: 7.8s; }
+.flock.is-flying .pk-4 { animation-delay: 1.1s; animation-duration: 7.1s; }
+.flock.is-flying .pk-5 { animation-delay: 1.35s; animation-duration: 6.9s; }
+
+@keyframes fly {
+    0% { opacity: 0; transform: translate3d(-12vw, 20px, 0) rotate(-4deg); }
+    6% { opacity: 1; }
+    30% { transform: translate3d(28vw, -14px, 0) rotate(2deg); }
+    60% { transform: translate3d(64vw, 8px, 0) rotate(-3deg); }
+    94% { opacity: 1; }
+    100% { opacity: 0; transform: translate3d(112vw, -30px, 0) rotate(-6deg); }
+}
+
+/* ── Peacock ── */
+.peacock {
+    position: absolute;
+    z-index: 2;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.peacock svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 4px 6px rgba(40, 20, 10, 0.35));
+}
+
+.pc-head {
+    transform-box: view-box;
+    transform-origin: 92px 154px;
+    transition: transform 0.25s ease-out;
+}
+
+.peacock.is-idle .pc-head {
+    animation: look 6s ease-in-out infinite;
+}
+
+@keyframes look {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    45% { transform: rotate(6deg); }
+    70% { transform: scale(-1, 1) rotate(-4deg); }
+}
+
+.pc-fan {
+    transform-box: view-box;
+    transform-origin: 104px 176px;
+    transform: translate(104px, 176px) scale(0.12, 0.2);
+    opacity: 0;
+    transition: transform 0.7s var(--ease-out), opacity 0.4s ease;
+}
+
+.peacock.is-fanned .pc-fan {
+    transform: translate(104px, 176px) scale(1);
+    opacity: 1;
+}
+
+.pc-train {
+    transition: opacity 0.4s ease;
+}
+
+.peacock.is-fanned .pc-train {
+    opacity: 0.25;
+}
+
+.pc-eye {
+    animation: shimmer-eye 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes shimmer-eye {
+    from { fill: #1c2760; }
+    to { fill: #2f6fd6; }
+}
+
+.peacock:focus-visible {
+    outline: 2px solid var(--marigold);
+    outline-offset: 2px;
+    border-radius: 12px;
+}
+
+/* ── Cursor glow ── */
+.cursor-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(242, 169, 59, 0.2), rgba(242, 169, 59, 0.06) 55%, rgba(242, 169, 59, 0));
+    mix-blend-mode: screen;
+    transition: opacity 0.3s ease;
+    will-change: transform;
+}
+
+/* ── Sound toggle ── */
+.sound-toggle {
+    position: fixed;
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 60;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 162, 75, 0.6);
+    background: rgba(11, 18, 48, 0.72);
+    color: var(--ivory);
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.sound-toggle:hover {
+    transform: translateY(-2px);
+}
+
+.sound-toggle.is-on {
+    background: rgba(201, 162, 75, 0.9);
+    color: var(--midnight);
+}
+
+/* ── Countdown, save the dates, share ── */
+.inv-extras {
+    margin: 30px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+.countdown {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 12px;
+}
+
+.cd-unit {
+    position: relative;
+    width: 66px;
+    height: 84px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 10px;
+}
+
+.cd-arch {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.cd-arch path {
+    fill: rgba(11, 18, 48, 0.22);
+    stroke: var(--gold);
+    stroke-width: 1.2;
+}
+
+.cd-num {
+    position: relative;
+    font-family: var(--f-head);
+    font-size: 30px;
+    line-height: 1;
+    color: var(--ivory);
+    font-variant-numeric: tabular-nums;
+}
+
+.cd-label {
+    position: relative;
+    margin-top: 6px;
+    font-family: var(--f-label);
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(247, 235, 211, 0.75);
+}
+
+.countdown-done {
+    margin: 0;
+    font-family: var(--f-head);
+    font-size: 26px;
+    color: var(--ivory);
+}
+
+.inv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.inv-action {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(201, 162, 75, 0.7);
+    background: rgba(11, 18, 48, 0.25);
+    color: var(--ivory);
+    font-family: var(--f-label);
+    font-size: 12.5px;
+    letter-spacing: 0.16em;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.inv-action:hover {
+    background: var(--gold);
+    color: var(--midnight);
+    transform: translateY(-2px);
+}
+
+/* ── Invitation page shimmer: a slow gold light across each card's inner frame ── */
+.event-card {
+    overflow: hidden;
+}
+
+.event-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, rgba(255, 246, 222, 0) 35%, rgba(242, 196, 107, 0.32) 50%, rgba(255, 246, 222, 0) 65%);
+    background-size: 260% 100%;
+    animation: card-sheen 5s ease-in-out infinite;
+}
+
+.cd-unit {
+    border-radius: 999px 999px 0 0;
+    overflow: hidden;
+}
+
+.cd-unit::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(100deg, rgba(242, 196, 107, 0) 30%, rgba(242, 196, 107, 0.35) 50%, rgba(242, 196, 107, 0) 70%);
+    background-size: 300% 100%;
+    animation: card-sheen 3.2s ease-in-out infinite;
+}
+
+.cd-unit:nth-child(2)::after { animation-delay: -0.8s; }
+.cd-unit:nth-child(3)::after { animation-delay: -1.6s; }
+.cd-unit:nth-child(4)::after { animation-delay: -2.4s; }
+
+.event-card:nth-child(2)::after { animation-delay: -1s; }
+.event-card:nth-child(3)::after { animation-delay: -2s; }
+.event-card:nth-child(4)::after { animation-delay: -3s; }
+.event-card:nth-child(5)::after { animation-delay: -4s; }
+
+@keyframes card-sheen {
+    from { background-position: 130% 0; }
+    to { background-position: -30% 0; }
+}
+
+/* ── Reduced motion ── */
+.is-reduced .ln-float,
+.is-reduced .ln-sway {
+    animation: none;
+}
+
+.is-reduced .glints {
+    display: none;
+}
+
+.is-reduced .toran-swing,
+.is-reduced .pc-eye,
+.is-reduced .pc-head {
+    animation: none;
+    transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ln-float,
+    .ln-sway,
+    .toran-swing,
+    .glint,
+    .pk,
+    .pk-wing,
+    .pc-eye,
+    .peacock .pc-head,
+    .event-card::after,
+    .cd-unit::after {
+        animation: none !important;
+    }
+}

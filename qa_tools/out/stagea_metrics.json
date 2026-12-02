@@ -1,0 +1,82 @@
+{
+ "desktop": {
+  "liveliness_changed_pct_by_point": {
+   "0": 0.84,
+   "10": 1.13,
+   "20": 0.15,
+   "30": 0.84,
+   "40": 0.75,
+   "50": 0.58,
+   "60": 1.01,
+   "70": 1.08,
+   "80": 0.23,
+   "90": 0.79
+  },
+  "static_points": [],
+  "scroll_fps": {
+   "frames": 390,
+   "median_fps": 59.9,
+   "p10_fps": 59.9,
+   "secs": 6.9
+  },
+  "particles": {
+   "live": 101,
+   "peak": 270,
+   "cap": 600
+  },
+  "teal_seam": {
+   "boundary_row": 534,
+   "strip_side": {
+    "mode": "#0F5E5A",
+    "share": 1.0,
+    "delta": 0
+   },
+   "page_side": {
+    "mode": "#0F5E5A",
+    "share": 1.0,
+    "delta": 0
+   },
+   "html_bg": "rgb(15, 94, 90)"
+  }
+ },
+ "mobile": {
+  "liveliness_changed_pct_by_point": {
+   "0": 1.01,
+   "10": 2.84,
+   "20": 1.85,
+   "30": 3.02,
+   "40": 2.24,
+   "50": 1.97,
+   "60": 1.51,
+   "70": 2.16,
+   "80": 0.12,
+   "90": 0.28
+  },
+  "static_points": [],
+  "scroll_fps": {
+   "frames": 306,
+   "median_fps": 59.9,
+   "p10_fps": 30,
+   "secs": 6.2
+  },
+  "particles": {
+   "live": 41,
+   "peak": 95,
+   "cap": 100
+  },
+  "teal_seam": {
+   "boundary_row": 422,
+   "strip_side": {
+    "mode": "#0F5E5A",
+    "share": 0.5,
+    "delta": 0
+   },
+   "page_side": {
+    "mode": "#0F5E5A",
+    "share": 0.5,
+    "delta": 0
+   },
+   "html_bg": "rgb(15, 94, 90)"
+  }
+ }
+}

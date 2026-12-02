@@ -1,0 +1,233 @@
+[
+ {
+  "from": "1440x900",
+  "to": "390x844",
+  "before": {
+   "set": "desktop",
+   "p": 0.45,
+   "plate": 2,
+   "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp",
+   "p2vis": "visible"
+  },
+  "during": [
+   {
+    "set": "mobile",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/m2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "mobile",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/m2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "mobile",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/m2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "mobile",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/m2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "mobile",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/m2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "mobile",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/m2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "mobile",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/m2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "mobile",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/m2.webp",
+    "p2vis": "visible"
+   }
+  ],
+  "back": {
+   "set": "desktop",
+   "p": 0.45,
+   "plate": 2,
+   "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp",
+   "p2vis": "visible"
+  },
+  "errors": []
+ },
+ {
+  "from": "390x844",
+  "to": "1440x900",
+  "before": {
+   "set": "mobile",
+   "p": 0.45,
+   "plate": 2,
+   "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/m2.webp",
+   "p2vis": "visible"
+  },
+  "during": [
+   {
+    "set": "desktop",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "desktop",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "desktop",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "desktop",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "desktop",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "desktop",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "desktop",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "desktop",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp",
+    "p2vis": "visible"
+   }
+  ],
+  "back": {
+   "set": "mobile",
+   "p": 0.45,
+   "plate": 2,
+   "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/m2.webp",
+   "p2vis": "visible"
+  },
+  "errors": []
+ },
+ {
+  "from": "1440x900",
+  "to": "1280x800",
+  "before": {
+   "set": "desktop",
+   "p": 0.45,
+   "plate": 2,
+   "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp",
+   "p2vis": "visible"
+  },
+  "during": [
+   {
+    "set": "desktop",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "desktop",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "desktop",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "desktop",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "desktop",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "desktop",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "desktop",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp",
+    "p2vis": "visible"
+   },
+   {
+    "set": "desktop",
+    "p": 0.45,
+    "plate": 2,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp",
+    "p2vis": "visible"
+   }
+  ],
+  "back": {
+   "set": "desktop",
+   "p": 0.45,
+   "plate": 2,
+   "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp",
+   "p2vis": "visible"
+  },
+  "errors": []
+ }
+]

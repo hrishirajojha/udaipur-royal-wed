@@ -1,0 +1,18 @@
+{
+ "call": "one-shot a",
+ "endpoint": "fal-ai/nano-banana-pro",
+ "seed": 3101,
+ "prompt": "Full-bleed painted background plate, edge to edge, no border, no frame, no typography, no UI. One tall vertical painting: a single straight-on view of a grand Rajasthani palace, the camera looking straight at it and only tilting down the same scene. The central axis is exactly centred left to right: the main dome directly above the grand archway, directly above the three-tier fountain, directly above the centre line of the carpet. Vertical layout from top to bottom: 0-15%: open dusk sky, smooth and empty, deep indigo at the top warming to rose lower down, darker than glowing lanterns, clean space for a title. 15-37%: the palace crown, a large central ivory dome with gold finial flanked by chhatri pavilions and smaller domes, spanning the full width. 37-60%: the palace facade, tiers of scalloped arched galleries, carved jharokha balconies, the grand central archway with crimson curtains tied back, wide marble steps at its base; the wings reach both the left and right edges, slightly darker and quieter at the sides, the richest detail on the central axis. 60-82%: the marble forecourt seen from the same eye level, a three-tier fountain centred under the archway, about 40% of the image width, rose bushes in brass urns on both sides, lamp posts; this is the brightest, warmest light in the image. 82-100%: a deep teal carpet (#0F5E5A) widening toward the viewer, thin gold borders converging on the fountain, a faint woven pattern that fades into plain flat #0F5E5A with no texture at the very bottom. The palace is big and fills the full width, not a small palace floating in the sky. The light warms progressively downward. Grand Rajasthani lake-palace wedding at dusk, richly painted cinematic illustration, warm ivory and sandstone architecture, marigold and rose garlands, glowing amber windows, deep indigo-to-rose sky. Clean shapes, crisp edges, high detail, no people, no text, no deity figures or statues, no religious symbols, no crescent moons, no star shapes, no diyas, no lanterns in the sky. Main subject centred in the middle half of the frame. scalloped arches, carved jharokha balconies, small domed chhatri pavilions, mirror-work inlay catching the light, dense marigold and rose garlands, glowing amber windows; clean crisp edges, clear light and shadow shapes, not noisy texture. no people, no text, no deity figures or statues, no religious symbols, no crescent moons, no star shapes, no diyas, no lanterns in the sky.",
+ "params": {
+  "aspect_ratio": "1:4",
+  "resolution": "4K",
+  "seed": 3101,
+  "num_images": 1,
+  "output_format": "png"
+ },
+ "returned_size": [
+  2048,
+  8256
+ ],
+ "at": "2026-12-02T14:25:54Z"
+}

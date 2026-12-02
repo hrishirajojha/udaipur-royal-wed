@@ -1,0 +1,183 @@
+{
+ "locked_scrollY_after_input": 0,
+ "tabs_to_skip": 2,
+ "skip_focus_outline": "solid rgb(242, 169, 59)",
+ "after_skip": {
+  "y": 4752,
+  "invite_top": 280,
+  "vh": 900,
+  "locked": false
+ },
+ "wheel_after_skip": {
+  "start": 4752,
+  "down": 5079,
+  "up": 2579,
+  "progress_after_up": 0.5731111111111111
+ },
+ "resize": {
+  "before": {
+   "set": "desktop",
+   "p": 0.45,
+   "plate": 2
+  },
+  "to_390": {
+   "set": "mobile",
+   "p": 0,
+   "plate": 1,
+   "img": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/m2.webp"
+  },
+  "back_1440": {
+   "set": "desktop",
+   "p": 0,
+   "plate": 1,
+   "img": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/plates/d2.webp"
+  }
+ },
+ "reload": {
+  "y": 0,
+  "state": "closed",
+  "btn": "visible"
+ },
+ "overflow_390x844": {
+  "overflow_px": 0,
+  "set": "mobile"
+ },
+ "overflow_768x1024": {
+  "overflow_px": 0,
+  "set": "mobile"
+ },
+ "overflow_1440x900": {
+  "overflow_px": 0,
+  "set": "desktop"
+ },
+ "overflow_1920x1080": {
+  "overflow_px": 0,
+  "set": "desktop"
+ },
+ "greeting": [
+  {
+   "q": "?guest=Priya",
+   "text": "Dear Priya & family",
+   "ok": true,
+   "injected": 2,
+   "dialogs_errors": [],
+   "pill_overflow": false
+  },
+  {
+   "q": "",
+   "text": "Dear Guest",
+   "ok": true,
+   "injected": 2,
+   "dialogs_errors": [],
+   "pill_overflow": false
+  },
+  {
+   "q": "?guest=Sharma%20Family",
+   "text": "Dear Sharma Family",
+   "ok": true,
+   "injected": 2,
+   "dialogs_errors": [],
+   "pill_overflow": false
+  },
+  {
+   "q": "?guest=the%20mehtas%20and%20family",
+   "text": "Dear The Mehtas And Family",
+   "ok": true,
+   "injected": 2,
+   "dialogs_errors": [],
+   "pill_overflow": false
+  },
+  {
+   "q": "?guest=priya%20%26%20rahul",
+   "text": "Dear Priya & Rahul & family",
+   "ok": true,
+   "injected": 2,
+   "dialogs_errors": [],
+   "pill_overflow": false
+  },
+  {
+   "q": "?guest=",
+   "text": "Dear Guest",
+   "ok": true,
+   "injected": 2,
+   "dialogs_errors": [],
+   "pill_overflow": false
+  },
+  {
+   "q": "?guest=%20%20",
+   "text": "Dear Guest",
+   "ok": true,
+   "injected": 2,
+   "dialogs_errors": [],
+   "pill_overflow": false
+  },
+  {
+   "q": "?guest=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "text": "Dear Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa & family",
+   "ok": true,
+   "injected": 2,
+   "dialogs_errors": [],
+   "pill_overflow": false
+  },
+  {
+   "q": "?guest=<img src=x onerror=alert(1)>",
+   "text": "Dear <img Src=x Onerror=alert(1)> & family",
+   "ok": true,
+   "injected": 2,
+   "dialogs_errors": [],
+   "pill_overflow": false
+  },
+  {
+   "q": "?guest=<script>alert(1)</script>",
+   "text": "Dear <script>alert(1)</script> & family",
+   "ok": true,
+   "injected": 2,
+   "dialogs_errors": [],
+   "pill_overflow": false
+  }
+ ],
+ "reduced": {
+  "0.2": {
+   "t1": "none",
+   "t3": "none",
+   "lantern": "hidden",
+   "water": 0,
+   "plate": 1
+  },
+  "0.29": {
+   "t1": "none",
+   "t3": "none",
+   "lantern": "hidden",
+   "water": 0,
+   "plate": 2
+  },
+  "0.45": {
+   "t1": "none",
+   "t3": "none",
+   "lantern": "hidden",
+   "water": 0,
+   "plate": 2
+  },
+  "0.64": {
+   "t1": "none",
+   "t3": "none",
+   "lantern": "hidden",
+   "water": 0,
+   "plate": 3
+  },
+  "0.8": {
+   "t1": "none",
+   "t3": "none",
+   "lantern": "hidden",
+   "water": 0,
+   "plate": 3
+  },
+  "0.95": {
+   "t1": "none",
+   "t3": "none",
+   "lantern": "hidden",
+   "water": 0,
+   "plate": 3
+  }
+ }
+}

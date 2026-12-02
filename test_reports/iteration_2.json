@@ -1,0 +1,36 @@
+{
+  "summary": "Stage A strip journey tested end to end with Playwright at 390x844, 768x1024, 1470x708 and 1920x1080, plus curl and pytest of the static meta. Most of the 19 requested checks pass: gate and scroll lock, shutter flash, scrolling both ways after open, no horizontal scroll, tiles stacked with no gap, phone strip 2x viewport, toran lifts out by 30% of a screen, lantern layer counts and different speeds, parakeets fly once, peacock fans for 2.8s, rangoli then monogram then label/names (reverses on scroll up), countdown ticks and shows the done text with a faked clock, ICS file fully correct, WhatsApp link, sound toggle (all sources 'synth'), skip intro, phone particle peak 104 of 110, teal exactly #0F5E5A, reduced motion, OG meta, openapi 200, event cards. Two real bugs: (1) the guest lantern is never visible (computed visibility:hidden at every scroll position, normal and reduced motion); (2) on desktop the peacock head never turns with the mouse. Smaller: gate scrim/backdrop stays after open and leaves a hard line in the sky; fetchpriority React warning; auto fireworks stop while the lower dome is still on screen.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "GuestLantern (Lanterns.jsx / journey.css / useJourney.js)", "issue": "Guest lantern is never shown. journey.css line 108 sets `.ln { visibility: hidden }`. The rAF loop sets visibility:visible only for the field lanterns (r.lanterns[i]), never for r.guest. Computed visibility of [data-testid=guest-lantern] is 'hidden' at every scrollY from 0 to 1000, at 390 and 1470, including reduced motion. The text is right ('Priya', 'With love' fallback, 'Sharma Family' gets is-long at 33px on phone, 38px on desktop), but nobody can see it. Fix: add `.ln-guest { visibility: visible; }` or set r.guest.style.visibility in update().", "selector": "[data-testid=guest-lantern]", "priority": "HIGH"},
+      {"component": "Peacock head tracking (usePointerFx.js aimHead)", "issue": "aimHead(r.peacockHead, r.peacock, ...) returns early because refs.current.peacock is never bound. Invite.jsx passes only headRef, and Peacock.jsx puts no ref on the <button>. Moving the mouse around the peacock left .pc-head style.transform empty. Fix: add a ref prop on the Peacock button, bound with bind('peacock').", "selector": "[data-testid=peacock] .pc-head", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Sky right after opening (desktop and phone)", "issues": ["The gate's .scrim-bottom (12% navy up to 70% height, ending abruptly at the gate's bottom edge) and .gate-backdrop (dark radial blob) keep opacity 1 after data-state=open. This draws a visible hard horizontal seam across the sky at document y = 100vh (e.g. screen y=408 when scrollY=300 at 1470x708), and leaves a dark smudge around the greeting pill, which also stays. Suggest fading the scrim and backdrop on open, or feathering the scrim's bottom edge."]},
+      {"screen": "Fireworks above the dome", "issues": ["Automatic bursts only spawn when y > 0.1*vh, so at 1470x708 they stop at about scrollY 500-600 while the dome is still mid-screen (dome at screen y=421 when scrollY=600). Canvas is empty from 600 onward. Tap-to-launch still works. Minor against 'draws while dome is on screen'."]},
+      {"screen": "Invitation/cards", "issues": ["A damask pattern is drawn over the teal below the invitation (intentional --damask-top). The strip bottom pixels and the body/html background are exactly rgb(15,94,90). Only flagging that the 'no overlays on the teal' requirement may conflict with the damask."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_invite_static_meta.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Make the guest lantern visible: add `.ln-guest{visibility:visible}` in journey.css (or set r.guest.style.visibility='visible' in useJourney update)",
+    "Bind a ref to the peacock button (refs.current.peacock) so aimHead can rotate .pc-head on mouse move",
+    "Fade out .scrim-bottom / .gate-backdrop when the gate opens (or feather the scrim's bottom edge) to remove the hard line in the sky",
+    "Strip.jsx line 16: rename `fetchpriority` to `fetchPriority` to clear the React 'Invalid DOM property' console error",
+    "Optional: let auto fireworks keep spawning while the dome is on screen (relax the y > 0.1*vh limit)"
+  ],
+  "critical_code_review_comments": [
+    "useJourney update(): the guest lantern gets transforms every frame but no visibility toggle, which is the root cause of bug 1",
+    "usePointerFx relies on refs.current.peacock, which no component sets; dead path",
+    "useStripLayout ignores height changes under 120px, which is fine for mobile URL bars, but desktop window resizes under 120px keep a stale vh",
+    "Invite.jsx is 342 lines, with the CONFIG object mixed in; the obsolete CONFIG.plates (v1) entries are still there"
+  ],
+  "updated_files": ["/app/backend/tests/test_invite_static_meta.py"],
+  "success_rate": {"backend": "100% (meta + openapi, 2/2)", "frontend": "about 89% (17 of 19 checks fully pass; guest lantern visibility and peacock head tracking fail)"},
+  "seed_data_creation": "None",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use window.__invite.open() then scrollToY()/scrollToProgress(). Layouts: 1470x708 desktop gives carpet=4285, dome=1021, domeTip=580; 390x844 mobile gives stripW=780, carpet=2658. Rangoli has 14 motifs; they turn on between carpet-0.85vh and carpet-0.5vh, and the monogram is complete by about carpet-0.1vh. Fake the clock with an init script overriding Date. Use textContent, not innerText, for guest-lantern-text, because the element is visibility:hidden. To retest: guest lantern computed visibility and on-screen presence, peacock .pc-head transform after mousemove, the sky seam after open."
+}

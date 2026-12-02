@@ -1,0 +1,194 @@
+[
+ {
+  "file": "mobile-390x844-05.png",
+  "viewport": "390x844",
+  "set": "mobile",
+  "pct": 5,
+  "plate": 1,
+  "measured": 5.0
+ },
+ {
+  "file": "mobile-390x844-20.png",
+  "viewport": "390x844",
+  "set": "mobile",
+  "pct": 20,
+  "plate": 1,
+  "measured": 20.0
+ },
+ {
+  "file": "mobile-390x844-27.png",
+  "viewport": "390x844",
+  "set": "mobile",
+  "pct": 27,
+  "plate": 1,
+  "measured": 26.99
+ },
+ {
+  "file": "mobile-390x844-35.png",
+  "viewport": "390x844",
+  "set": "mobile",
+  "pct": 35,
+  "plate": 2,
+  "measured": 34.99
+ },
+ {
+  "file": "mobile-390x844-45.png",
+  "viewport": "390x844",
+  "set": "mobile",
+  "pct": 45,
+  "plate": 2,
+  "measured": 45.0
+ },
+ {
+  "file": "mobile-390x844-55.png",
+  "viewport": "390x844",
+  "set": "mobile",
+  "pct": 55,
+  "plate": 2,
+  "measured": 55.0
+ },
+ {
+  "file": "mobile-390x844-63.png",
+  "viewport": "390x844",
+  "set": "mobile",
+  "pct": 63,
+  "plate": 2,
+  "measured": 62.99
+ },
+ {
+  "file": "mobile-390x844-72.png",
+  "viewport": "390x844",
+  "set": "mobile",
+  "pct": 72,
+  "plate": 3,
+  "measured": 72.0
+ },
+ {
+  "file": "mobile-390x844-80.png",
+  "viewport": "390x844",
+  "set": "mobile",
+  "pct": 80,
+  "plate": 3,
+  "measured": 80.0
+ },
+ {
+  "file": "mobile-390x844-88.png",
+  "viewport": "390x844",
+  "set": "mobile",
+  "pct": 88,
+  "plate": "wash",
+  "measured": 87.99
+ },
+ {
+  "file": "mobile-390x844-95.png",
+  "viewport": "390x844",
+  "set": "mobile",
+  "pct": 95,
+  "plate": "wash",
+  "measured": 95.0
+ },
+ {
+  "file": "seam-mobile-390x844-85-86.png",
+  "viewport": "390x844",
+  "set": "mobile",
+  "pct": "86 (seam crop, bottom 30%)",
+  "plate": "wash",
+  "measured": 86.0
+ },
+ {
+  "file": "desktop-1470x708-05.png",
+  "viewport": "1470x708",
+  "set": "desktop",
+  "pct": 5,
+  "plate": 1,
+  "measured": 4.99
+ },
+ {
+  "file": "desktop-1470x708-20.png",
+  "viewport": "1470x708",
+  "set": "desktop",
+  "pct": 20,
+  "plate": 1,
+  "measured": 20.01
+ },
+ {
+  "file": "desktop-1470x708-27.png",
+  "viewport": "1470x708",
+  "set": "desktop",
+  "pct": 27,
+  "plate": 2,
+  "measured": 27.0
+ },
+ {
+  "file": "desktop-1470x708-35.png",
+  "viewport": "1470x708",
+  "set": "desktop",
+  "pct": 35,
+  "plate": 2,
+  "measured": 35.0
+ },
+ {
+  "file": "desktop-1470x708-45.png",
+  "viewport": "1470x708",
+  "set": "desktop",
+  "pct": 45,
+  "plate": 2,
+  "measured": 45.01
+ },
+ {
+  "file": "desktop-1470x708-55.png",
+  "viewport": "1470x708",
+  "set": "desktop",
+  "pct": 55,
+  "plate": 2,
+  "measured": 54.99
+ },
+ {
+  "file": "desktop-1470x708-63.png",
+  "viewport": "1470x708",
+  "set": "desktop",
+  "pct": 63,
+  "plate": 2,
+  "measured": 62.99
+ },
+ {
+  "file": "desktop-1470x708-72.png",
+  "viewport": "1470x708",
+  "set": "desktop",
+  "pct": 72,
+  "plate": 3,
+  "measured": 72.01
+ },
+ {
+  "file": "desktop-1470x708-80.png",
+  "viewport": "1470x708",
+  "set": "desktop",
+  "pct": 80,
+  "plate": 3,
+  "measured": 79.99
+ },
+ {
+  "file": "desktop-1470x708-88.png",
+  "viewport": "1470x708",
+  "set": "desktop",
+  "pct": 88,
+  "plate": "wash",
+  "measured": 87.99
+ },
+ {
+  "file": "desktop-1470x708-95.png",
+  "viewport": "1470x708",
+  "set": "desktop",
+  "pct": 95,
+  "plate": "wash",
+  "measured": 95.01
+ },
+ {
+  "file": "seam-desktop-1470x708-85-86.png",
+  "viewport": "1470x708",
+  "set": "desktop",
+  "pct": "86 (seam crop, bottom 30%)",
+  "plate": "wash",
+  "measured": 85.99
+ }
+]

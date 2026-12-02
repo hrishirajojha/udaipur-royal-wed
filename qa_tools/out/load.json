@@ -1,0 +1,71 @@
+{
+ "mobile": {
+  "runs": [
+   {
+    "visible_ms": 2257,
+    "lcp_ms": 2548,
+    "plate_requests_at_visible": [
+     "m1.webp",
+     "m1.webp",
+     "m2.webp",
+     "m3.webp"
+    ]
+   },
+   {
+    "visible_ms": 2066,
+    "lcp_ms": 2096,
+    "plate_requests_at_visible": [
+     "m1.webp",
+     "m1.webp",
+     "m2.webp",
+     "m3.webp"
+    ]
+   },
+   {
+    "visible_ms": 2374,
+    "lcp_ms": 2620,
+    "plate_requests_at_visible": [
+     "m1.webp",
+     "m1.webp",
+     "m2.webp",
+     "m3.webp"
+    ]
+   }
+  ],
+  "median_visible_ms": 2257
+ },
+ "desktop": {
+  "runs": [
+   {
+    "visible_ms": 623,
+    "lcp_ms": 704,
+    "plate_requests_at_visible": [
+     "d1.webp",
+     "d2.webp",
+     "d3.webp"
+    ]
+   },
+   {
+    "visible_ms": 518,
+    "lcp_ms": 740,
+    "plate_requests_at_visible": [
+     "d1.webp",
+     "d1.webp",
+     "d2.webp",
+     "d3.webp"
+    ]
+   },
+   {
+    "visible_ms": 1044,
+    "lcp_ms": 1224,
+    "plate_requests_at_visible": [
+     "d1.webp",
+     "d1.webp",
+     "d2.webp",
+     "d3.webp"
+    ]
+   }
+  ],
+  "median_visible_ms": 623
+ }
+}

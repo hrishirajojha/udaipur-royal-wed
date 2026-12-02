@@ -1,0 +1,614 @@
+{
+ "mobile": {
+  "frames": [
+   {
+    "wipe": 1,
+    "p": 0.25,
+    "plates": [
+     1
+    ],
+    "covered": false,
+    "top": 1098,
+    "bottom": 3123
+   },
+   {
+    "wipe": 1,
+    "p": 0.255,
+    "plates": [
+     1
+    ],
+    "covered": false,
+    "top": 858,
+    "bottom": 2883
+   },
+   {
+    "wipe": 1,
+    "p": 0.26,
+    "plates": [
+     1
+    ],
+    "covered": false,
+    "top": 618,
+    "bottom": 2643
+   },
+   {
+    "wipe": 1,
+    "p": 0.265,
+    "plates": [
+     1
+    ],
+    "covered": false,
+    "top": 378,
+    "bottom": 2403
+   },
+   {
+    "wipe": 1,
+    "p": 0.27,
+    "plates": [
+     1
+    ],
+    "covered": false,
+    "top": 138,
+    "bottom": 2163
+   },
+   {
+    "wipe": 1,
+    "p": 0.275,
+    "plates": [
+     1
+    ],
+    "covered": true,
+    "top": -114,
+    "bottom": 1912
+   },
+   {
+    "wipe": 1,
+    "p": 0.28,
+    "plates": [
+     1
+    ],
+    "covered": true,
+    "top": -354,
+    "bottom": 1672
+   },
+   {
+    "wipe": 1,
+    "p": 0.285,
+    "plates": [
+     2
+    ],
+    "covered": true,
+    "top": -594,
+    "bottom": 1432
+   },
+   {
+    "wipe": 1,
+    "p": 0.29,
+    "plates": [
+     2
+    ],
+    "covered": true,
+    "top": -834,
+    "bottom": 1192
+   },
+   {
+    "wipe": 1,
+    "p": 0.295,
+    "plates": [
+     2
+    ],
+    "covered": true,
+    "top": -1074,
+    "bottom": 952
+   },
+   {
+    "wipe": 1,
+    "p": 0.3,
+    "plates": [
+     2
+    ],
+    "covered": false,
+    "top": -1314,
+    "bottom": 712
+   },
+   {
+    "wipe": 1,
+    "p": 0.305,
+    "plates": [
+     2
+    ],
+    "covered": false,
+    "top": -1554,
+    "bottom": 472
+   },
+   {
+    "wipe": 1,
+    "p": 0.31,
+    "plates": [
+     2
+    ],
+    "covered": false,
+    "top": -1794,
+    "bottom": 231
+   },
+   {
+    "wipe": 1,
+    "p": 0.315,
+    "plates": [
+     2
+    ],
+    "covered": false,
+    "top": -2034,
+    "bottom": -9
+   },
+   {
+    "wipe": 1,
+    "p": 0.32,
+    "plates": [
+     2
+    ],
+    "covered": false,
+    "top": -2274,
+    "bottom": -249
+   },
+   {
+    "wipe": 2,
+    "p": 0.6,
+    "plates": [
+     2
+    ],
+    "covered": false,
+    "top": 1098,
+    "bottom": 3123
+   },
+   {
+    "wipe": 2,
+    "p": 0.605,
+    "plates": [
+     2
+    ],
+    "covered": false,
+    "top": 858,
+    "bottom": 2883
+   },
+   {
+    "wipe": 2,
+    "p": 0.61,
+    "plates": [
+     2
+    ],
+    "covered": false,
+    "top": 618,
+    "bottom": 2643
+   },
+   {
+    "wipe": 2,
+    "p": 0.615,
+    "plates": [
+     2
+    ],
+    "covered": false,
+    "top": 378,
+    "bottom": 2403
+   },
+   {
+    "wipe": 2,
+    "p": 0.62,
+    "plates": [
+     2
+    ],
+    "covered": false,
+    "top": 138,
+    "bottom": 2163
+   },
+   {
+    "wipe": 2,
+    "p": 0.625,
+    "plates": [
+     2
+    ],
+    "covered": true,
+    "top": -114,
+    "bottom": 1912
+   },
+   {
+    "wipe": 2,
+    "p": 0.63,
+    "plates": [
+     2
+    ],
+    "covered": true,
+    "top": -354,
+    "bottom": 1672
+   },
+   {
+    "wipe": 2,
+    "p": 0.635,
+    "plates": [
+     3
+    ],
+    "covered": true,
+    "top": -594,
+    "bottom": 1432
+   },
+   {
+    "wipe": 2,
+    "p": 0.64,
+    "plates": [
+     3
+    ],
+    "covered": true,
+    "top": -834,
+    "bottom": 1192
+   },
+   {
+    "wipe": 2,
+    "p": 0.645,
+    "plates": [
+     3
+    ],
+    "covered": true,
+    "top": -1074,
+    "bottom": 952
+   },
+   {
+    "wipe": 2,
+    "p": 0.65,
+    "plates": [
+     3
+    ],
+    "covered": false,
+    "top": -1314,
+    "bottom": 712
+   },
+   {
+    "wipe": 2,
+    "p": 0.655,
+    "plates": [
+     3
+    ],
+    "covered": false,
+    "top": -1554,
+    "bottom": 472
+   },
+   {
+    "wipe": 2,
+    "p": 0.66,
+    "plates": [
+     3
+    ],
+    "covered": false,
+    "top": -1794,
+    "bottom": 231
+   },
+   {
+    "wipe": 2,
+    "p": 0.665,
+    "plates": [
+     3
+    ],
+    "covered": false,
+    "top": -2034,
+    "bottom": -9
+   },
+   {
+    "wipe": 2,
+    "p": 0.67,
+    "plates": [
+     3
+    ],
+    "covered": false,
+    "top": -2274,
+    "bottom": -249
+   }
+  ],
+  "violations": [],
+  "multi_plate_frames": []
+ },
+ "desktop": {
+  "frames": [
+   {
+    "wipe": 1,
+    "p": 0.25,
+    "plates": [
+     1
+    ],
+    "covered": false,
+    "top": 1171,
+    "bottom": 3331
+   },
+   {
+    "wipe": 1,
+    "p": 0.255,
+    "plates": [
+     1
+    ],
+    "covered": false,
+    "top": 908,
+    "bottom": 3068
+   },
+   {
+    "wipe": 1,
+    "p": 0.26,
+    "plates": [
+     1
+    ],
+    "covered": false,
+    "top": 656,
+    "bottom": 2816
+   },
+   {
+    "wipe": 1,
+    "p": 0.265,
+    "plates": [
+     1
+    ],
+    "covered": false,
+    "top": 393,
+    "bottom": 2553
+   },
+   {
+    "wipe": 1,
+    "p": 0.27,
+    "plates": [
+     1
+    ],
+    "covered": false,
+    "top": 142,
+    "bottom": 2302
+   },
+   {
+    "wipe": 1,
+    "p": 0.275,
+    "plates": [
+     1
+    ],
+    "covered": true,
+    "top": -121,
+    "bottom": 2039
+   },
+   {
+    "wipe": 1,
+    "p": 0.28,
+    "plates": [
+     1
+    ],
+    "covered": true,
+    "top": -372,
+    "bottom": 1788
+   },
+   {
+    "wipe": 1,
+    "p": 0.285,
+    "plates": [
+     2
+    ],
+    "covered": true,
+    "top": -635,
+    "bottom": 1525
+   },
+   {
+    "wipe": 1,
+    "p": 0.29,
+    "plates": [
+     2
+    ],
+    "covered": true,
+    "top": -887,
+    "bottom": 1273
+   },
+   {
+    "wipe": 1,
+    "p": 0.295,
+    "plates": [
+     2
+    ],
+    "covered": true,
+    "top": -1150,
+    "bottom": 1010
+   },
+   {
+    "wipe": 1,
+    "p": 0.3,
+    "plates": [
+     2
+    ],
+    "covered": false,
+    "top": -1401,
+    "bottom": 759
+   },
+   {
+    "wipe": 1,
+    "p": 0.305,
+    "plates": [
+     2
+    ],
+    "covered": false,
+    "top": -1664,
+    "bottom": 496
+   },
+   {
+    "wipe": 1,
+    "p": 0.31,
+    "plates": [
+     2
+    ],
+    "covered": false,
+    "top": -1916,
+    "bottom": 244
+   },
+   {
+    "wipe": 1,
+    "p": 0.315,
+    "plates": [
+     2
+    ],
+    "covered": false,
+    "top": -2179,
+    "bottom": -19
+   },
+   {
+    "wipe": 1,
+    "p": 0.32,
+    "plates": [
+     2
+    ],
+    "covered": false,
+    "top": -2430,
+    "bottom": -270
+   },
+   {
+    "wipe": 2,
+    "p": 0.6,
+    "plates": [
+     2
+    ],
+    "covered": false,
+    "top": 1171,
+    "bottom": 3331
+   },
+   {
+    "wipe": 2,
+    "p": 0.605,
+    "plates": [
+     2
+    ],
+    "covered": false,
+    "top": 908,
+    "bottom": 3068
+   },
+   {
+    "wipe": 2,
+    "p": 0.61,
+    "plates": [
+     2
+    ],
+    "covered": false,
+    "top": 656,
+    "bottom": 2816
+   },
+   {
+    "wipe": 2,
+    "p": 0.615,
+    "plates": [
+     2
+    ],
+    "covered": false,
+    "top": 393,
+    "bottom": 2553
+   },
+   {
+    "wipe": 2,
+    "p": 0.62,
+    "plates": [
+     2
+    ],
+    "covered": false,
+    "top": 142,
+    "bottom": 2302
+   },
+   {
+    "wipe": 2,
+    "p": 0.625,
+    "plates": [
+     2
+    ],
+    "covered": true,
+    "top": -121,
+    "bottom": 2039
+   },
+   {
+    "wipe": 2,
+    "p": 0.63,
+    "plates": [
+     2
+    ],
+    "covered": true,
+    "top": -372,
+    "bottom": 1788
+   },
+   {
+    "wipe": 2,
+    "p": 0.635,
+    "plates": [
+     3
+    ],
+    "covered": true,
+    "top": -635,
+    "bottom": 1525
+   },
+   {
+    "wipe": 2,
+    "p": 0.64,
+    "plates": [
+     3
+    ],
+    "covered": true,
+    "top": -887,
+    "bottom": 1273
+   },
+   {
+    "wipe": 2,
+    "p": 0.645,
+    "plates": [
+     3
+    ],
+    "covered": true,
+    "top": -1150,
+    "bottom": 1010
+   },
+   {
+    "wipe": 2,
+    "p": 0.65,
+    "plates": [
+     3
+    ],
+    "covered": false,
+    "top": -1401,
+    "bottom": 759
+   },
+   {
+    "wipe": 2,
+    "p": 0.655,
+    "plates": [
+     3
+    ],
+    "covered": false,
+    "top": -1664,
+    "bottom": 496
+   },
+   {
+    "wipe": 2,
+    "p": 0.66,
+    "plates": [
+     3
+    ],
+    "covered": false,
+    "top": -1916,
+    "bottom": 244
+   },
+   {
+    "wipe": 2,
+    "p": 0.665,
+    "plates": [
+     3
+    ],
+    "covered": false,
+    "top": -2179,
+    "bottom": -19
+   },
+   {
+    "wipe": 2,
+    "p": 0.67,
+    "plates": [
+     3
+    ],
+    "covered": false,
+    "top": -2430,
+    "bottom": -270
+   }
+  ],
+  "violations": [],
+  "multi_plate_frames": []
+ }
+}
