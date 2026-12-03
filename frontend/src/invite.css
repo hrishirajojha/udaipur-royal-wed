@@ -16,16 +16,19 @@
     --damask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='144' viewBox='0 0 96 144'%3E%3Cg fill='none' stroke='%23F7EBD3' stroke-width='1.4'%3E%3Cpath d='M48 0C78 24 78 48 48 72C18 96 18 120 48 144M48 0C18 24 18 48 48 72C78 96 78 120 48 144M0 0C30 24 30 48 0 72C30 96 30 120 0 144M96 0C66 24 66 48 96 72C66 96 66 120 96 144'/%3E%3Cpath d='M48 28c-9 8-9 18 0 28c9-10 9-20 0-28zM0 100c-9 8-9 18 0 28c9-10 9-20 0-28zM96 100c-9 8-9 18 0 28c9-10 9-20 0-28z'/%3E%3Cpath d='M38 72c4-6 16-6 20 0M38 72c4 6 16 6 20 0'/%3E%3C/g%3E%3Cg fill='%23F7EBD3'%3E%3Ccircle cx='48' cy='72' r='2.4'/%3E%3Ccircle cx='0' cy='0' r='2.4'/%3E%3Ccircle cx='96' cy='0' r='2.4'/%3E%3Ccircle cx='0' cy='144' r='2.4'/%3E%3Ccircle cx='96' cy='144' r='2.4'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-html.gate-locked,
-html.gate-locked body {
-    overflow: hidden;
-    overscroll-behavior: none;
-}
-
 .invite {
     position: relative;
     overflow-x: clip;
     background: var(--teal);
+    /* the live sky sits under #root: taps on the journey fall through to it */
+    pointer-events: none;
+}
+
+.invite > :not(.journey):not(.fx):not(.names-layer),
+.journey button,
+.journey a,
+.journey input {
+    pointer-events: auto;
 }
 
 :focus-visible {
@@ -164,138 +167,16 @@ html.gate-locked body {
 .scrim-bottom {
     bottom: 0;
     height: 100%;
-    background: linear-gradient(to top, rgba(11, 18, 48, 0.12) 0%, rgba(11, 18, 48, 0.12) 70%, rgba(11, 18, 48, 0) 100%);
+    background: linear-gradient(to top, rgba(11, 18, 48, 0.5) 0%, rgba(11, 18, 48, 0.32) 55%, rgba(11, 18, 48, 0) 100%);
 }
 
 .gate-backdrop {
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    width: min(620px, 120vw);
-    margin-left: calc(min(620px, 120vw) / -2);
-    height: calc(240px + 5.5svh);
-    pointer-events: none;
-    background: radial-gradient(closest-side, rgba(11, 18, 48, 0.62) 0%, rgba(11, 18, 48, 0.5) 50%, rgba(11, 18, 48, 0) 100%);
-}
-
-.greeting-pill {
-    position: relative;
-    margin: 0;
-    max-width: min(100%, 560px);
-    padding: 10px 22px;
-    font-family: var(--f-names);
-    font-weight: 500;
-    font-size: 19px;
-    line-height: 1.3;
-    text-align: center;
-    overflow-wrap: anywhere;
-    color: var(--ivory);
-    background: rgba(11, 18, 48, 0.88);
-    border: 1px solid rgba(201, 162, 75, 0.6);
-    border-radius: 999px;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    animation: rise 1.1s 0.25s var(--ease-out) both;
-}
-
-.open-button {
-    position: relative;
-    pointer-events: auto;
-    cursor: pointer;
-    border: 0;
-    border-radius: 999px;
-    padding: 16px 36px;
-    font-family: var(--f-label);
-    font-size: 14px;
-    letter-spacing: 0.22em;
-    color: var(--midnight);
-    background: linear-gradient(180deg, #f2a93b 0%, #c9a24b 100%);
-    box-shadow: 0 10px 30px -10px rgba(11, 18, 48, 0.8), inset 0 0 0 1px rgba(247, 235, 211, 0.45);
-    transition: transform 0.3s var(--ease-out), opacity 0.45s ease, visibility 0s linear 0s;
-    animation: rise 1.1s 0.4s var(--ease-out) both;
-}
-
-.open-button::after {
-    content: "";
-    position: absolute;
-    inset: -6px;
-    border-radius: inherit;
-    border: 1px solid rgba(242, 169, 59, 0.7);
-    opacity: 0;
-    animation: halo 2.6s 1.4s ease-out infinite;
-    pointer-events: none;
-}
-
-.open-button:hover {
-    transform: translateY(-2px);
-}
-
-.open-button:active {
-    transform: translateY(1px) scale(0.98);
-}
-
-.open-button:focus-visible {
-    outline: 2px solid var(--ivory);
-    outline-offset: 5px;
-}
-
-.open-button.is-gone {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.45s ease, visibility 0s linear 0.45s;
-}
-
-@keyframes halo {
-    0% { opacity: 0.8; transform: scale(1); }
-    100% { opacity: 0; transform: scale(1.18, 1.4); }
-}
-
-.skip-link {
-    position: relative;
-    pointer-events: auto;
-    font-family: var(--f-label);
-    font-size: 12px;
-    letter-spacing: 0.2em;
-    color: var(--ivory);
-    text-decoration: none;
-    padding: 6px 10px;
-    border-bottom: 1px solid rgba(247, 235, 211, 0.4);
-    transition: color 0.2s ease, border-color 0.2s ease;
-    animation: rise 1.1s 0.55s var(--ease-out) both;
-}
-
-.skip-link.is-gone {
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.45s ease, visibility 0s linear 0.45s;
-}
-
-.skip-link:hover {
-    color: var(--marigold);
-    border-color: var(--marigold);
+    display: none;
 }
 
 @keyframes rise {
     from { opacity: 0; transform: translate3d(0, 14px, 0); }
     to { opacity: 1; transform: none; }
-}
-
-.shutter-flash {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: #ffffff;
-    pointer-events: none;
-    opacity: 0;
-    animation: flash 0.5s ease-out forwards;
-}
-
-@keyframes flash {
-    0% { opacity: 0; }
-    10% { opacity: 1; }
-    100% { opacity: 0; }
 }
 
 /* ── Invitation ── */
@@ -305,7 +186,7 @@ html.gate-locked body {
     isolation: isolate;
     padding: 0 20px 16vh;
     padding: 0 20px 16svh;
-    background: transparent;
+    background: linear-gradient(to bottom, transparent var(--damask-top, 0px), var(--teal) var(--damask-top, 0px));
     color: var(--ivory);
     overflow: hidden;
 }
@@ -580,16 +461,8 @@ html.gate-locked body {
 /* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
     .gate-names,
-    .greeting-pill,
-    .open-button,
-    .skip-link,
-    .open-button::after,
     .foil-names.sweep {
         animation: none !important;
-    }
-
-    .shutter-flash {
-        animation-duration: 0.3s;
     }
 
     .event-card {

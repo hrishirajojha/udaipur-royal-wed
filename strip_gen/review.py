@@ -66,7 +66,7 @@ h1,h2{{color:#e8c77a;font-weight:500}} img{{max-width:100%;display:block;border:
 figure{{margin:0 0 28px}} figcaption{{padding:6px 0;color:#bbb}} .status{{background:#3a1d1d;border-left:4px solid #d55;padding:12px 16px}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}}
 </style></head><body>
-<h1>Kabir &amp; Ira: painted strip review (Step 1A)</h1>
+<h1>Vihaan &amp; Tara: painted strip review (Step 1A)</h1>
 <p class="status"><b>Status: STOPPED at tile 3.</b> Tiles 1 and 2 pass QC. Tile 3 failed 2 attempts (hard seam / no continuous courtyard), so tiles 3 to 5, the full 5-tile strip and the teal correction were not produced, as the brief requires. Nothing is wired into the invite.</p>
 <h2>Accepted tiles</h2>
 <figure><img src="img/strip-01.webp" alt="tile 1"><figcaption><b>strip-01</b> 1792x1344, {kb['strip-01']} KB. fal-ai/flux-2-pro text-to-image, seed 777.</figcaption></figure>

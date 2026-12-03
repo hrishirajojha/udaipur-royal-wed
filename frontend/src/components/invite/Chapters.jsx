@@ -1,0 +1,203 @@
+import React from "react";
+import { useEffect, useRef, useState } from "react";
+import { drawSplat, growDrips, makeSplat } from "@/lib/splash";
+import { playDhol } from "@/lib/dhol";
+import { Backdrop, BackdropSprites, Boats } from "./Backdrop";
+import { SpriteLantern } from "./SpriteLantern";
+
+// Lazy art: the real src is set by useChapters about one screen ahead.
+const Art = ({ src, alt, className, testId }) => <img data-src={src} alt={alt} className={`ch-img ${className}`} decoding="async" data-testid={testId} />;
+
+// Static colour splats, painted once into images (no live canvases).
+const splashUrls = () =>
+  [0, 1, 2, 3, 4, 5, 6].map((i) => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 360;
+    const g = c.getContext("2d");
+    const s = makeSplat(180, 160, 1.7 + (i % 3) * 0.25);
+    drawSplat(g, s);
+    growDrips(g, s, 99);
+    return c.toDataURL("image/png");
+  });
+
+const Splashes = () => {
+  const [urls] = useState(splashUrls);
+  return (
+    <div className="ch-splashes" aria-hidden="true">
+      {urls.map((u, i) => (
+        <img key={i} className={`ch-splash s${i}`} src={u} alt="" />
+      ))}
+    </div>
+  );
+};
+
+const Palm = ({ palmRef }) => {
+  const [data, setData] = useState(null);
+  useEffect(() => {
+    const el = palmRef.current;
+    const io = new IntersectionObserver(
+      (es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        fetch("/chapters/palm.json")
+          .then((r) => r.json())
+          .then(setData);
+      },
+      { rootMargin: "100% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [palmRef]);
+  return (
+    <div className="ch-palm" ref={palmRef} data-testid="mehendi-palm">
+      {data && (
+        <svg viewBox={`40 140 ${data.w - 60} ${data.h - 140}`} role="img" aria-label="An open palm with henna being drawn on it">
+          <g className="pm-skin">{data.sil.map((d, i) => <path key={i} d={d} />)}</g>
+          <g className="pm-outline">{data.outline.map((d, i) => <path key={i} d={d} />)}</g>
+          {data.groups.map((g) => (
+            <g key={g.name} className="pm-group" data-group={g.name}>
+              <g className="pm-fills">
+                {g.fills.map(([d, e], i) => (
+                  <path key={i} d={d} style={{ "--e": e }} />
+                ))}
+              </g>
+              <g className="pm-strokes">
+                {g.strokes.map(([d, s, e], i) => (
+                  <path key={i} d={d} pathLength="1" style={{ "--s": s, "--r": (1 / Math.max(0.01, e - s)).toFixed(3) }} />
+                ))}
+              </g>
+            </g>
+          ))}
+        </svg>
+      )}
+    </div>
+  );
+};
+
+const Petals = () => (
+  <div className="ch-petals" aria-hidden="true">
+    {Array.from({ length: 32 }, (_, i) => (
+      <span key={i} className={`ch-petal p${i % 3}${i >= 28 ? " is-wide" : ""}`} />
+    ))}
+  </div>
+);
+
+const RiseLanterns = () => (
+  <div className="ch-rise" aria-hidden="true">
+    {Array.from({ length: 14 }, (_, i) => (
+      <span key={i} className="ch-rise-l" style={{ left: `${6 + ((i * 37) % 88)}%`, "--s": 0.55 + ((i * 7) % 5) * 0.12 }}>
+        <SpriteLantern w={64} />
+      </span>
+    ))}
+  </div>
+);
+
+const Spotlights = () => (
+  <div className="ch-spots" aria-hidden="true">
+    <span className="spot a" />
+    <span className="spot b" />
+    <span className="spot c" />
+  </div>
+);
+
+const Dhol = ({ c }) => {
+  const [beat, setBeat] = useState(0);
+  return (
+    <button
+      type="button"
+      className={`ch-dhol${beat ? (beat % 2 ? " beat-a" : " beat-b") : ""}`}
+      data-beat={beat}
+      onClick={() => {
+        playDhol();
+        setBeat((b) => b + 1);
+      }}
+      aria-label={c.dholLabel}
+      data-testid="sangeet-dhol-button"
+    >
+      <Art src={c.art.dhol} alt="" className="ch-dhol-img" testId="sangeet-dhol-art" />
+    </button>
+  );
+};
+
+const Hero = ({ c, palmRef }) => {
+  if (c.slug === "haldi")
+    return (
+      <>
+        <Splashes />
+        <Art src={c.art.urn} alt={c.alt} className="ch-urn" testId="haldi-urn" />
+      </>
+    );
+  if (c.slug === "mehendi") return <Palm palmRef={palmRef} />;
+  if (c.slug === "sangeet")
+    return (
+      <>
+        <div className="ch-disco-wrap">
+          <Art src={c.art.disco} alt={c.alt} className="ch-disco" testId="sangeet-disco" />
+        </div>
+        <Dhol c={c} />
+      </>
+    );
+  if (c.slug === "wedding")
+    return (
+      <>
+        <Petals />
+        <Art src={c.art.car} alt={c.alt} className="ch-car" testId="wedding-car" />
+      </>
+    );
+  return (
+    <>
+      <Art src={c.art.palace} alt={c.alt} className="ch-palace" testId="reception-palace" />
+      <Boats />
+      <RiseLanterns />
+    </>
+  );
+};
+
+export const Chapters = ({ chapters, labels, rootRef, palmRef }) => (
+  <div className="chapters" ref={rootRef} data-testid="chapters">
+    <BackdropSprites />
+    {chapters.map((c, i) => (
+      <section
+        key={c.slug}
+        id={`chapter-${c.slug}`}
+        className={`chapter ch-${c.slug}`}
+        data-chapter={c.slug}
+        style={{ "--ch-bg": c.bg, "--ch-ink": c.ink, "--ch-soft": c.soft, zIndex: 10 + i }}
+        aria-labelledby={`ch-name-${c.slug}`}
+        data-testid={`chapter-${c.slug}`}
+      >
+        <div className="ch-bg" aria-hidden="true">
+          <Backdrop slug={c.slug} />
+          {c.slug === "wedding" && <canvas className="bd-fx" data-testid="wedding-fx" />}
+          {c.slug === "sangeet" && (
+            <>
+              <span className="ch-glow" />
+              <Spotlights />
+              <canvas className="ch-confetti" data-testid="sangeet-confetti" />
+            </>
+          )}
+        </div>
+        <div className="ch-copy">
+          <h2 className="ch-name" id={`ch-name-${c.slug}`} data-testid={`chapter-name-${c.slug}`}>
+            {c.name}
+          </h2>
+          <p className="ch-when" data-testid={`chapter-when-${c.slug}`}>
+            {c.when.split(" · ").map((part, k, all) => (
+              <React.Fragment key={k}>
+                {k ? " · " : ""}
+                <span className={k === all.length - 1 ? "ch-when-part ch-venue" : "ch-when-part"}>{part}</span>
+              </React.Fragment>
+            ))}
+          </p>
+          <p className="ch-dress" data-testid={`chapter-dress-${c.slug}`}>
+            <span className="ch-dress-label">{labels.dress}</span> {c.dress}
+          </p>
+        </div>
+        <div className="ch-hero" data-testid={`chapter-hero-${c.slug}`}>
+          <Hero c={c} palmRef={palmRef} />
+        </div>
+        {c.slug !== "wedding" && c.slug !== "sangeet" && <canvas className="bd-fx" aria-hidden="true" data-testid={`${c.slug}-fx`} />}
+      </section>
+    ))}
+  </div>
+);

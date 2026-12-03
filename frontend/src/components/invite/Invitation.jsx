@@ -45,8 +45,21 @@ const FoilNames = ({ children, reduced }) => {
   );
 };
 
-const EventCard = ({ event }) => (
-  <li className="event-card" data-testid={`event-card-${event.id}`}>
+const EventCard = ({ event, onCard }) => (
+  <li
+    className="event-card"
+    role="button"
+    tabIndex={0}
+    aria-label={`${event.name}: go to the ${event.name} chapter`}
+    onClick={() => onCard(event.id)}
+    onKeyDown={(e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        onCard(event.id);
+      }
+    }}
+    data-testid={`event-card-${event.id}`}
+  >
     <h4 className="event-name">{event.name}</h4>
     <span className="event-rule" aria-hidden="true" />
     <p className="event-when">
@@ -61,7 +74,7 @@ const EventCard = ({ event }) => (
   </li>
 );
 
-export const Invitation = ({ config, reduced, sectionRef, monoRef, damaskRef, extras, children }) => (
+export const Invitation = ({ config, reduced, sectionRef, monoRef, damaskRef, extras, onCard, children }) => (
   <section id="invitation" className="invitation" ref={sectionRef} data-testid="invitation-block" aria-labelledby="invite-label">
     <div className="damask" ref={damaskRef} aria-hidden="true" />
     <div className="inv-column">
@@ -84,7 +97,7 @@ export const Invitation = ({ config, reduced, sectionRef, monoRef, damaskRef, ex
     <h3 className="inv-heading">{config.invitation.eventsHeading}</h3>
     <ol className="event-cards" data-testid="event-cards">
       {config.events.map((e) => (
-        <EventCard key={e.id} event={e} />
+        <EventCard key={e.id} event={e} onCard={onCard} />
       ))}
     </ol>
     {children}

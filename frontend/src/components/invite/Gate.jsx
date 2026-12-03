@@ -1,9 +1,10 @@
 export const GateTop = ({ config, topRef, titleRef, datesRef }) => (
   <div className="gate-top" ref={topRef}>
-    <div className="scrim scrim-top" aria-hidden="true" />
     <div className="gate-title" ref={titleRef}>
       <h1 className="gate-names" data-testid="gate-names">
-        {config.couple.first} <span className="amp">&amp;</span> {config.couple.second}
+        {config.couple.first}
+        <b className="amp">&amp;</b>
+        {config.couple.second}
       </h1>
       <p className="dates-line" ref={datesRef} data-testid="dates-line">
         {config.datesLine}
@@ -12,31 +13,14 @@ export const GateTop = ({ config, topRef, titleRef, datesRef }) => (
   </div>
 );
 
-export const GateBottom = ({ config, greeting, opened, onOpen, onSkip, bottomRef }) => (
-  <div className="gate-bottom" ref={bottomRef}>
-    <div className="scrim scrim-bottom" aria-hidden="true" />
-    <div className="gate-backdrop" aria-hidden="true" />
-    <p className="greeting-pill" data-testid="greeting-pill">{greeting}</p>
-    <button
-      type="button"
-      className={`open-button${opened ? " is-gone" : ""}`}
-      data-testid="open-button"
-      onClick={onOpen}
-      tabIndex={opened ? -1 : 0}
-      aria-hidden={opened ? "true" : undefined}
-    >
-      {config.gate.openLabel}
-    </button>
-    <a
-      href="#invitation"
-      className={`skip-link${opened ? " is-gone" : ""}`}
-      data-testid="skip-intro-link"
-      onClick={onSkip}
-      tabIndex={opened ? -1 : 0}
-      aria-hidden={opened ? "true" : undefined}
-    >
-      {config.gate.skipLabel}
-    </a>
+// Reference .cue: guest pill, "SCROLL TO ENTER" and the dripping gold line.
+export const Cue = ({ greeting, label, bottomRef }) => (
+  <div className="gate-bottom cue" ref={bottomRef} data-testid="scroll-cue">
+    <span className="dear" data-testid="greeting-pill">
+      {greeting}
+    </span>
+    {label}
+    <i aria-hidden="true" />
   </div>
 );
 

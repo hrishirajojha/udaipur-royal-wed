@@ -1,0 +1,22 @@
+{
+ "call": "opening sky plate a",
+ "endpoint": "fal-ai/nano-banana-pro/edit",
+ "seed": 8101,
+ "prompt": "Create a brand-new image. The reference image is ONLY a painting-style reference (the same soft hand-painted brushwork, smooth gradients and warm light); do not copy its palace or any building. Paint ONLY an open dusk SKY, edge to edge, with no land, no buildings, no horizon objects: deep indigo at the very top, then layered soft painterly clouds in long horizontal bands across the middle, their undersides lit rose-pink and warm amber, and a soft glowing orange-gold and rose band of light near the bottom edge, as if the sun has just set below it. Keep the top third calm and fairly plain deep indigo. Absolutely NO lanterns, NO fireworks, NO moon, NO stars, NO birds, NO sparkles or lens flares, no people, no text, no letters, no symbols.",
+ "params": {
+  "aspect_ratio": "3:2",
+  "resolution": "4K",
+  "seed": 8101,
+  "num_images": 1,
+  "output_format": "png"
+ },
+ "references": [
+  "/strip/strip-01.webp (top tile of the live strip: sky + domes), resized to 1024x768"
+ ],
+ "returned_size": [
+  5056,
+  3392
+ ],
+ "secs": 61,
+ "at": "2026-12-02T18:09:37Z"
+}

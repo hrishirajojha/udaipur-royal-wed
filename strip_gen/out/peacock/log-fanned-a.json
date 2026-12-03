@@ -1,0 +1,20 @@
+{
+ "call": "peacock fanned a",
+ "endpoint": "fal-ai/nano-banana-pro/edit",
+ "seed": 4111,
+ "prompt": "The image is a peacock. Paint the SAME peacock in the same painted style, same size, same position of the body, legs and head, facing left, but now with its tail fully fanned open behind it in a wide upright semicircle of long feathers with iridescent eye-spots (gold ring, teal, deep blue centre), the fan centred behind the body. The background is a single flat pure magenta colour #FF00FF, edge to edge. Bird only: no text, no rail, no stairs, no plants, no other objects, no shadow on the background. Clean crisp edges.",
+ "params": {
+  "aspect_ratio": "1:1",
+  "resolution": "2K",
+  "seed": 4111,
+  "num_images": 1,
+  "output_format": "png"
+ },
+ "references": [
+  "folded peacock output (folded-b)"
+ ],
+ "returned_size": [
+  2048,
+  2048
+ ]
+}

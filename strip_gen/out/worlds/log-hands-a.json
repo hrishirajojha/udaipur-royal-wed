@@ -1,0 +1,20 @@
+{
+ "call": "world hands a",
+ "endpoint": "fal-ai/nano-banana-pro",
+ "seed": 5301,
+ "prompt": "Fine black ink line-art illustration on a pure white background: a pair of elegant open palms side by side, palms facing the viewer, fingers relaxed and slightly apart, anatomically correct slender graceful hands with natural thumbs, wrists and the lower forearms leaving the bottom edge of the frame. Hands only, nothing else. Each palm is covered with an intricate traditional bridal mehendi design in fine thin black lines: a solid filled cap on every fingertip, small paisleys and dotted bands along each finger, flowing floral and leafy lattice motifs across the centre of the palm (no mandala, no circular medallion, no star shapes), a peacock-feather motif at the base of the palm, and delicate vines climbing up the wrist. Leave some small open gaps between motifs in the palm. Clean, crisp, even line weight, pure black on pure white, no grey, no shading, no colour, no text, no letters, no jewellery, no rings, no bangles, no shadows.",
+ "params": {
+  "aspect_ratio": "4:5",
+  "resolution": "4K",
+  "seed": 5301,
+  "num_images": 1,
+  "output_format": "png"
+ },
+ "references": [],
+ "returned_size": [
+  3712,
+  4608
+ ],
+ "secs": 77,
+ "at": "2026-12-02T15:34:42Z"
+}

@@ -65,3 +65,21 @@ superseded: [JRN-9, JRN-10, JRN-11, JRN-12, JRN-13, JRN-14, JRN-16, JRN-22, JRN-
 - **JRN-101** · steps: read the countdown · expected: days, hours, minutes and seconds to 12 Feb 2027 11:00 IST, correct for the device's own timezone (check by faking 2 timezones); Italiana numerals on small gold arches; it ticks every second.
 - **JRN-102** · steps: fake a clock after the target · expected: "The celebrations have begun".
 - **JRN-103** · steps: tap "Save the dates" · expected: an .ics downloads with 5 VEVENTs at the exact times in Asia/Kolkata (Reception ending 15 Feb 01:00), each with the venue location; it imports cleanly into Google and Apple Calendar (human check).
+
+## Opening v5 journeys
+superseded: [JRN-17, JRN-18, JRN-19, JRN-20, JRN-21, JRN-56, JRN-75, JRN-86]
+- **JRN-175** · steps: load /?guest=Priya at 390x844 and 1470x800 and wait 2s · expected: no gate; a painted dusk sky (or the reference SVG clouds as fallback) with far and near lantern swarms and big fireworks already bursting (opening salvo); "Kabir & Ira" with a gold Pinyon "&"; the date pill; at the bottom "Dear Priya & family", "SCROLL TO ENTER" and a dripping gold line; "Tap the sky" top-right; sound toggle bottom-right and OFF.
+- **JRN-176** · steps: scroll immediately with wheel and touch · expected: the page scrolls at once; the palace rises from below as before, names fade up, fireworks and lanterns continue behind until the palace takes over; no seam between the new sky and the strip's sky.
+- **JRN-177** · steps: tap the sky at two points · expected: a shell launches toward each tapped spot.
+- **JRN-178** · steps: scroll the hero fully out of view, then back · expected: the fireworks pause (no rAF work) while it is out of view and resume when it returns.
+- **JRN-179** · steps: load /#mehendi and /?guest=Priya#reception · expected: the page lands straight on that chapter; the greeting still applies.
+- **JRN-180** · steps: check the fireworks file · expected: fireworks.js is byte-identical to the user's file (sha256 match); the old fireworks code is gone.
+- **JRN-181** · steps: check the Reception chapter at 1470x800 · expected: no rectangular box or hard vertical edges around the palace.
+- **JRN-182** · steps: check the Mehendi chapter on phone · expected: "Garden Pavilion" does not split across lines.
+
+## Opening v6 journeys
+- **JRN-183** · steps: at 1470x800 and 390x844, scroll slowly from the top to the Haldi chapter and back up, screenshotting at 10%, 25%, 40% and 55% of that stretch · expected: one sky only; no streaks or smears; no horizontal or vertical seam; fireworks stay sharp; the domes rise in front of the live sky; the sky stack fades out as the crown fills the screen and back in on the way up.
+- **JRN-184** · steps: inspect the DOM and running loops · expected: no canvas with class "fireworks" and no other firework loop in the opening or journey region; only RoyalFireworks on .sky-fw; the sky stack is one sticky 100svh container; the canvases match its size.
+- **JRN-185** · steps: resize the window across sizes (e.g. 1920, 1470, 1024, 768, 390) and wait 40s at each · expected: the cloud plate's edges never come into view.
+- **JRN-186** · steps: on a throttled phone (9 Mbps / 170 ms / CPU 4x, production build), try to scroll at 0.8s · expected: the page scrolls before React has loaded; when React takes over there is no jump, flash or re-layout.
+- **JRN-187** · steps: scroll the hero out of view and back · expected: fw.pause() is called once the sky is hidden, and fw.play() when it returns.

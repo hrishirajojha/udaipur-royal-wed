@@ -1,0 +1,462 @@
+{
+"desktop-pre-react": {
+"react": false,
+"canvases": [
+{
+"cls": "sky-layer",
+"parent": "opening-sky",
+"pos": "absolute",
+"css": [
+1470,
+800
+],
+"backing": [
+1470,
+800
+],
+"aspectOk": true,
+"filter": "blur(0.6px)",
+"transform": "none",
+"top": 0
+},
+{
+"cls": "sky-layer sky-fw fw-smoke",
+"parent": "opening-sky",
+"pos": "absolute",
+"css": [
+1470,
+800
+],
+"backing": [
+1470,
+800
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": 0
+},
+{
+"cls": "sky-layer sky-fw",
+"parent": "opening-sky",
+"pos": "absolute",
+"css": [
+1470,
+800
+],
+"backing": [
+1470,
+800
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": 0
+},
+{
+"cls": "sky-layer",
+"parent": "opening-sky",
+"pos": "absolute",
+"css": [
+1470,
+800
+],
+"backing": [
+1470,
+800
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": 0
+}
+]
+},
+"desktop-top": [
+{
+"cls": "sky-layer",
+"parent": "opening-sky",
+"pos": "absolute",
+"css": [
+1470,
+800
+],
+"backing": [
+1470,
+800
+],
+"aspectOk": true,
+"filter": "blur(0.6px)",
+"transform": "none",
+"top": 0
+},
+{
+"cls": "sky-layer sky-fw fw-smoke",
+"parent": "opening-sky",
+"pos": "absolute",
+"css": [
+1470,
+800
+],
+"backing": [
+1470,
+800
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": 0
+},
+{
+"cls": "sky-layer sky-fw",
+"parent": "opening-sky",
+"pos": "absolute",
+"css": [
+1470,
+800
+],
+"backing": [
+1470,
+800
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": 0
+},
+{
+"cls": "sky-layer",
+"parent": "opening-sky",
+"pos": "absolute",
+"css": [
+1470,
+800
+],
+"backing": [
+1470,
+800
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": 0
+},
+{
+"cls": "fairy-lights",
+"parent": "strip",
+"pos": "absolute",
+"css": [
+1470,
+332
+],
+"backing": [
+1470,
+332
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": 1466
+},
+{
+"cls": "art-fx",
+"parent": "fx fx-back",
+"pos": "absolute",
+"css": [
+1470,
+800
+],
+"backing": [
+1470,
+800
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": 0
+}
+],
+"desktop-25": [
+{
+"cls": "sky-layer",
+"parent": "opening-sky",
+"pos": "absolute",
+"css": [
+1470,
+800
+],
+"backing": [
+1470,
+800
+],
+"aspectOk": true,
+"filter": "blur(0.6px)",
+"transform": "none",
+"top": -496
+},
+{
+"cls": "sky-layer sky-fw fw-smoke",
+"parent": "opening-sky",
+"pos": "absolute",
+"css": [
+1470,
+800
+],
+"backing": [
+1470,
+800
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": -496
+},
+{
+"cls": "sky-layer sky-fw",
+"parent": "opening-sky",
+"pos": "absolute",
+"css": [
+1470,
+800
+],
+"backing": [
+1470,
+800
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": -496
+},
+{
+"cls": "sky-layer",
+"parent": "opening-sky",
+"pos": "absolute",
+"css": [
+1470,
+800
+],
+"backing": [
+1470,
+800
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": -496
+},
+{
+"cls": "fairy-lights",
+"parent": "strip",
+"pos": "absolute",
+"css": [
+1470,
+332
+],
+"backing": [
+1470,
+332
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": 20
+},
+{
+"cls": "art-fx",
+"parent": "fx fx-back",
+"pos": "absolute",
+"css": [
+1470,
+800
+],
+"backing": [
+1470,
+800
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": 0
+}
+],
+"mobile-pre-react": {
+"react": false,
+"canvases": [
+{
+"cls": "sky-layer",
+"parent": "opening-sky",
+"pos": "absolute",
+"css": [
+390,
+844
+],
+"backing": [
+390,
+844
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": 0
+},
+{
+"cls": "sky-layer sky-fw",
+"parent": "opening-sky",
+"pos": "absolute",
+"css": [
+390,
+844
+],
+"backing": [
+390,
+844
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": 0
+}
+]
+},
+"mobile-top": [
+{
+"cls": "sky-layer",
+"parent": "opening-sky",
+"pos": "absolute",
+"css": [
+390,
+844
+],
+"backing": [
+390,
+844
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": 0
+},
+{
+"cls": "sky-layer sky-fw",
+"parent": "opening-sky",
+"pos": "absolute",
+"css": [
+390,
+844
+],
+"backing": [
+390,
+844
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": 0
+},
+{
+"cls": "fairy-lights",
+"parent": "strip",
+"pos": "absolute",
+"css": [
+780,
+176
+],
+"backing": [
+780,
+176
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": 1189
+},
+{
+"cls": "art-fx",
+"parent": "fx fx-back",
+"pos": "absolute",
+"css": [
+390,
+844
+],
+"backing": [
+390,
+844
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": 0
+}
+],
+"mobile-25": [
+{
+"cls": "sky-layer",
+"parent": "opening-sky",
+"pos": "absolute",
+"css": [
+390,
+844
+],
+"backing": [
+390,
+844
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": 0
+},
+{
+"cls": "sky-layer sky-fw",
+"parent": "opening-sky",
+"pos": "absolute",
+"css": [
+390,
+844
+],
+"backing": [
+390,
+844
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": 0
+},
+{
+"cls": "fairy-lights",
+"parent": "strip",
+"pos": "absolute",
+"css": [
+780,
+176
+],
+"backing": [
+780,
+176
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": 319
+},
+{
+"cls": "art-fx",
+"parent": "fx fx-back",
+"pos": "absolute",
+"css": [
+390,
+844
+],
+"backing": [
+390,
+844
+],
+"aspectOk": true,
+"filter": "none",
+"transform": "none",
+"top": 0
+}
+]
+}

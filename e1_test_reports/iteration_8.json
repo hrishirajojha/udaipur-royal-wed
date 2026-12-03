@@ -1,0 +1,22 @@
+{
+ "passed": 10, "failed": 0,
+ "bugs": [],
+ "action_items": [
+  {"type":"human_required","severity":"low","detail":"iOS URL-bar smear, silent switch and iOS fade behaviour need a real iPhone (per spec_deviations)."},
+  {"type":"stale_checks_updated","severity":"low","detail":"Legacy checks foldins-countdown-ics-share and v5-fireworks-tap-behaviour still expected the old 'Kabir & Ira' title and the old fireworks sha. I updated both to the new values and they pass. p2-perf-rules points at localhost:5056, which is dead, so it was not used. p2v-phone-budget replaces it."},
+  {"type":"coverage_note","severity":"low","detail":"Not covered by an automated assertion: the touch-drag smear at 390x844, the dhol/trumpet 'painted, not flat' look, the canopy seam, 4.5:1 contrast, the 320x640 finale, reduced-motion spin, and tapping each event card to scroll. These were checked from screenshots only, or come from earlier iterations."}
+ ],
+ "retest_needed": false,
+ "checks": [
+  {"criterion":"JRN-213/195/214 Opening + scroll","name":"p2v-opening-scroll-smear","lane":"browser","status":"passed","evidence":"1470x800, 40 wheel steps, 388 CDP screencast frames saved and checked with PIL. Teal (#0F5E5A) edge rows show up only in frames 194+, which is the teal carpet artwork at the palace steps, not a smear. Frames from the sky-to-dome transition are clean. 'Dear Priya & family' and 'SCROLL TO ENTER' are visible."},
+  {"criterion":"JRN-213 sky tap/swipe","name":"v5-fireworks-tap-behaviour","lane":"browser","status":"passed","evidence":"afterSwipe=0 afterDrag=0, taps=2 -> particles 14400->42382, flashes=1; fireworks.js sha 06757828...fec"},
+  {"criterion":"JRN-194/REQ-460/532 Rename","name":"p2v-player-rename","lane":"browser","status":"passed","evidence":"Title includes 'Vihaan & Tara'. Body text and head contain none of Kabir(non-a), 'K & I', KabirWeds or \\bIra\\b. Share-card canvas screenshot shows 'V & T', 'Priya is invited', 'Vihaan & Tara · 12-14 Feb 2027 · Udaipur' and '#VihaanWedsTara'. The .ics SUMMARY lines read 'Vihaan & Tara'. The localStorage key is still 'kabir-ira-wish', but it is internal and never shown."},
+  {"criterion":"JRN-197..208 Now Playing player","name":"p2v-player-rename","lane":"browser","status":"passed","evidence":"Pill sits above the cue with no overlap. 0 audio requests before play. After play: label 'Pause Kabira', mediaSession 'Kabira (Encore)'. Scrolling folds it to the mini vinyl. Reopen + pause -> paused. After reload, not playing. curl: m4a audio/mp4, mp3 audio/mpeg, png image/png."},
+  {"criterion":"JRN-204/206/209 Player edge cases","name":"p2v-player-edge","lane":"browser","status":"passed","evidence":"At 390x667 the player starts minimised. With /audio/* aborted, Space on the focused play button hides now-playing. 0 page errors and no error text. Focus ring is box-shadow 0 0 0 3px."},
+  {"criterion":"JRN-216..219 Finale v3 + wish","name":"p2v-finale-wish","lane":"browser","status":"passed","evidence":"Card shows 'Send a wish to' and 'Vihaan & Tara'. Empty Release focuses wish-input and stores nothing. The XSS string renders literally with no dialog, and no request carries the wish. Share card is correct. Released state survives reload. Footer href matches exactly. Mini vinyl (y772) sits below the footer link (bottom 738)."},
+  {"criterion":"JRN-221..224 Baraat & Wedding v2","name":"p2v-wedding-car","lane":"browser","status":"passed","evidence":"Car height / space below the wheels: 1470x800 56vh/10vh, 1920x1080 56vh/10vh, 390x844 44vh/12vh, 390x667 43.9vh/12vh. Pigeons on desktop only. Phone dhol top (777) is below the car bottom (743)."},
+  {"criterion":"Chapters + hashes regression","name":"v5-chapter-hash-links","lane":"browser","status":"passed","evidence":"#mehendi and #reception land on their chapters, with top=0."},
+  {"criterion":"Save the dates .ics + WhatsApp","name":"foldins-countdown-ics-share","lane":"browser","status":"passed","evidence":"5 events, TZID=Asia/Kolkata, Reception DTEND 20270215T010000. WhatsApp URL keeps ?guest=Priya. og:title is 'Vihaan & Tara · 12-14 Feb 2027 · Udaipur'."},
+  {"criterion":"REQ-463/JRN-220 Phone budget","name":"p2v-phone-budget","lane":"browser","status":"passed","evidence":"390x844, 26 samples from top to bottom: max loops 2, max canvases 2. 25 images, 0 downloaded twice."}
+ ]
+}

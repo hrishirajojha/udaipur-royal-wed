@@ -3,7 +3,7 @@ from playwright.async_api import async_playwright
 
 # Usage: python3 og.py <strip base url path> <art crop top px> ; renders /app/frontend/public/og/og-image.jpg (1200x630)
 BASE = os.environ.get("QA_BASE", "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/").rstrip("/")
-STRIP = sys.argv[1] if len(sys.argv) > 1 else "/strip-placeholder/"
+STRIP = sys.argv[1] if len(sys.argv) > 1 else "/strip/"
 TOP = int(sys.argv[2]) if len(sys.argv) > 2 else 300
 EXE = "/usr/local/bin/browser-use-chromium"
 K = 1200 / 1792
@@ -22,7 +22,7 @@ p{{position:absolute;top:222px;left:50%;transform:translateX(-50%);margin:0;padd
 background:rgba(11,18,48,.8);border:1px solid rgba(201,162,75,.6);border-radius:999px;white-space:nowrap}}
 </style></head><body>
 <div class="art"><img src="{BASE}{STRIP}strip-01.webp"><img src="{BASE}{STRIP}strip-02.webp"></div>
-<div class="scrim"></div><h1>Kabir <span>&amp;</span> Ira</h1><p>12 – 14 February 2027 · Udaipur</p>
+<div class="scrim"></div><h1>Vihaan <span>&amp;</span> Tara</h1><p>12 – 14 February 2027 · Udaipur</p>
 </body></html>"""
 
 

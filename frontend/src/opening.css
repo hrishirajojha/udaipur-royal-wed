@@ -1,0 +1,267 @@
+/* ── Opening v5: real sky stage behind the strip, reference type and cue ── */
+.opening-slot {
+    display: contents;
+}
+
+.opening-sky {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 16px;
+    z-index: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    touch-action: pan-y;
+    background: linear-gradient(180deg, #070c26 0%, #121a4a 30%, #3a2b6b 52%, #8a3d6e 68%, #d9714f 82%, #f3a55a 92%, #f7c27a 100%);
+}
+
+.journey .strip {
+    z-index: 1;
+    pointer-events: none;
+}
+
+.journey .strip button {
+    pointer-events: auto;
+}
+
+.sky-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.sky-drift {
+    position: absolute;
+    inset: 0;
+    animation: sky-drift 40s ease-in-out infinite alternate;
+}
+
+.sky-layer.sky-plate {
+    left: -5%;
+    width: 110%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 100%;
+}
+
+.sky-clouds {
+    opacity: 0.95;
+}
+
+.sky-tip {
+    position: absolute;
+    right: 16px;
+    top: calc(env(safe-area-inset-top, 0px) + 16px);
+    font: 12px var(--f-label);
+    letter-spacing: 0.12em;
+    opacity: 0.7;
+    color: var(--ivory);
+    pointer-events: none;
+    text-shadow: 0 2px 10px rgba(7, 12, 38, 0.7);
+}
+
+/* the plate overhangs 5% each side; the drift never exceeds ±3%, so its edges never show */
+@keyframes sky-drift {
+    from { transform: translateX(-3%); }
+    to { transform: translateX(3%); }
+}
+
+/* strip-01's own painted sky fades out; the domes rise in front of the live sky (REQ-426) */
+.strip-tile-1 {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 45%, #000 70%);
+    mask-image: linear-gradient(to bottom, transparent 0%, transparent 45%, #000 70%);
+}
+
+.fairy-lights {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+}
+
+/* names + date pill, as the reference */
+.gate-top {
+    height: auto;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 7vh);
+    padding-top: calc(env(safe-area-inset-top, 0px) + 7svh);
+}
+
+.names-layer .gate-top {
+    height: auto;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 7svh);
+}
+
+.gate-top .scrim-top {
+    display: none;
+}
+
+.gate-names,
+.set-desktop .gate-names {
+    font: italic 300 clamp(54px, 9vw, 120px) / 1 var(--f-names);
+    letter-spacing: 0;
+    text-shadow: 0 4px 40px rgba(7, 12, 38, 0.8);
+}
+
+.gate-names .amp {
+    font: 400 1em var(--f-script);
+    font-style: normal;
+    color: #e8b95a;
+    padding: 0 0.1em;
+    text-shadow: 0 4px 40px rgba(7, 12, 38, 0.8);
+}
+
+.dates-line,
+.set-desktop .dates-line {
+    margin-top: 18px;
+    padding: 9px 20px;
+    font: 13px var(--f-label);
+    letter-spacing: 0.24em;
+    border: 1px solid rgba(232, 185, 90, 0.6);
+    border-radius: 99px;
+    background: rgba(7, 12, 38, 0.45);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+/* scroll cue, as the reference .cue */
+.journey .gate-bottom.cue {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    top: auto;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 4.5vh);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 4.5svh);
+    height: auto;
+    display: block;
+    padding: 0;
+    text-align: center;
+    pointer-events: none;
+    font: 12px var(--f-label);
+    letter-spacing: 0.34em;
+    color: var(--ivory);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.cue .dear {
+    display: block;
+    font: italic 300 22px var(--f-names);
+    letter-spacing: 0;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.cue i {
+    display: block;
+    width: 1px;
+    height: 46px;
+    margin: 12px auto 0;
+    background: linear-gradient(#e8b95a, transparent);
+    animation: drip 1.8s ease-in-out infinite;
+}
+
+@keyframes drip {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cue i,
+    .sky-drift {
+        animation: none;
+    }
+}
+
+/* Chapter venues never break inside a name */
+.ch-when-part {
+    white-space: nowrap;
+}
+
+.cue {
+    transition: opacity 0.6s ease, visibility 0s linear 0s;
+}
+
+.cue.is-gone {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+}
+
+.shutter-flash {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #fff;
+    pointer-events: none;
+    animation: shutter-flash 120ms ease-out forwards;
+}
+
+@keyframes shutter-flash {
+    0% { opacity: 0.92; }
+    100% { opacity: 0; }
+}
+
+/* One lantern design: the reference sprite. Its box is the body; the glow spills outside. */
+.sprite-lantern {
+    position: absolute;
+    left: -50%;
+    top: -55%;
+    width: 200%;
+    height: 200%;
+    max-width: none;
+    pointer-events: none;
+    user-select: none;
+}
+
+.ln-back .sprite-lantern {
+    filter: blur(0.6px);
+}
+
+.ln-float,
+.ln-sway {
+    position: absolute;
+    inset: 0;
+}
+
+.ln-guest,
+.layout-desktop .ln-guest {
+    width: 90px;
+    height: 117px;
+}
+
+.layout-desktop .ln-guest {
+    width: 120px;
+    height: 156px;
+}
+
+.ln-guest .ln-guest-text {
+    left: 6%;
+    right: 6%;
+    top: 8%;
+    bottom: 8%;
+    font-size: 35px;
+    color: #ffd889;
+    /* deep maroon outline + halo under the gold script so it reads on the bright body */
+    text-shadow:
+        1.5px 0 0 #3a0c05, -1.5px 0 0 #3a0c05, 0 1.5px 0 #3a0c05, 0 -1.5px 0 #3a0c05,
+        1px 1px 0 #3a0c05, -1px -1px 0 #3a0c05, 1px -1px 0 #3a0c05, -1px 1px 0 #3a0c05,
+        0 0 6px rgba(58, 12, 5, 0.95), 0 0 16px rgba(58, 12, 5, 0.7);
+    background: radial-gradient(ellipse 62% 42% at 50% 52%, rgba(74, 16, 6, 0.42), rgba(74, 16, 6, 0) 78%);
+}
+
+.ln-guest .ln-guest-text.is-long { font-size: 25px; }
+.layout-desktop .ln-guest .ln-guest-text { font-size: 46px; }
+.layout-desktop .ln-guest .ln-guest-text.is-long { font-size: 33px; }
+
+.ch-rise-l {
+    aspect-ratio: 100 / 130;
+}
+
+.ch-rise-l .sprite-lantern {
+    filter: none;
+}

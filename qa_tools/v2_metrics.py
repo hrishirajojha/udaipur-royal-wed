@@ -35,6 +35,9 @@ async def seam(b, key):
     return {"boundary_screen_row": row, **out}
 
 
+OPAQUE = []
+
+
 async def load_once(b):
     ctx = await b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=3, is_mobile=True, has_touch=True)
     page = await ctx.new_page()
@@ -51,6 +54,9 @@ async def load_once(b):
         " return t && t.complete && t.naturalWidth > 0 && b && document.fonts.status === 'loaded' && parseFloat(getComputedStyle(b).opacity) > 0.05; })()",
         timeout=30000, polling=50)
     t = await page.evaluate("performance.now()")
+    await page.wait_for_function("['greeting-pill', 'open-button'].every(id => getComputedStyle(document.querySelector(`[data-testid=${id}]`)).opacity === '1')", timeout=30000, polling=50)
+    t_full = await page.evaluate("performance.now()")
+    OPAQUE.append(round(t_full / 1000, 2))
     await page.wait_for_timeout(300)
     early = list(reqs)
     await ctx.close()
@@ -65,6 +71,8 @@ async def main():
         res["load_runs_s"] = [r[0] for r in runs]
         res["load_median_s"] = statistics.median(res["load_runs_s"])
         res["webp_requested_at_first_screen"] = runs[-1][1]
+        res["pill_button_fully_opaque_s"] = OPAQUE
+        res["opaque_median_s"] = statistics.median(OPAQUE)
         await b.close()
     print(json.dumps(res, indent=1))
 

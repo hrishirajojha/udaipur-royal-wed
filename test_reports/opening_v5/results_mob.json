@@ -1,0 +1,183 @@
+{
+ "mobile_no_gate": {
+  "ok": true,
+  "info": {
+   "openBtn": false,
+   "toran": 0,
+   "clickOpen": false,
+   "greet": "Dear Priya & family",
+   "cue": "Dear Priya & familySCROLL TO ENTER",
+   "cueVis": true,
+   "tip": {
+    "t": "Tap the sky",
+    "vis": true,
+    "op": "0.7"
+   },
+   "sound": {
+    "right": 16,
+    "bottom": 16,
+    "on": false
+   },
+   "sky": {
+    "running": true,
+    "lanterns": [
+     17,
+     8
+    ],
+    "fireworks": true
+   },
+   "q": {
+    "fps": 34,
+    "far": 17,
+    "reduced": true
+   },
+   "svg": 0,
+   "sprites": 25,
+   "overflow": "visible/visible",
+   "names": "Kabir&Ira",
+   "dates": "Fri 12 \u2013 Sun 14 February 2027"
+  }
+ },
+ "mobile_greeting": {
+  "ok": true,
+  "info": "Dear Priya & family"
+ },
+ "mobile_cue_visible": {
+  "ok": true,
+  "info": "Dear Priya & familySCROLL TO ENTER"
+ },
+ "mobile_tip_visible": {
+  "ok": true,
+  "info": {
+   "t": "Tap the sky",
+   "vis": true,
+   "op": "0.7"
+  }
+ },
+ "mobile_sound_br_off": {
+  "ok": true,
+  "info": {
+   "right": 16,
+   "bottom": 16,
+   "on": false
+  }
+ },
+ "mobile_sky_running_lanterns": {
+  "ok": true,
+  "info": {
+   "sky": {
+    "running": true,
+    "lanterns": [
+     17,
+     8
+    ],
+    "fireworks": true
+   },
+   "q": {
+    "fps": 34,
+    "far": 17,
+    "reduced": true
+   }
+  }
+ },
+ "mobile_no_svg_lanterns": {
+  "ok": true,
+  "info": {
+   "svg": 0,
+   "sprites": 25
+  }
+ },
+ "mobile_fireworks_sha": {
+  "ok": true,
+  "info": "51c82e83447174888fc2c707c43525f8b2ca9e96cbc14df485eb6f469d981de8"
+ },
+ "mobile_swipe_no_launch": {
+  "ok": true,
+  "info": {
+   "taps": "0",
+   "flashes": 0,
+   "scrollY": 285
+  }
+ },
+ "mobile_swipe_scrolls": {
+  "ok": true,
+  "info": 285
+ },
+ "mobile_cue_is_gone_after_scroll": {
+  "ok": true,
+  "info": "gate-bottom cue is-gone"
+ },
+ "mobile_first_tap_launch_flash": {
+  "ok": true,
+  "info": {
+   "t": "1",
+   "f": 1,
+   "life": [
+    220
+   ],
+   "left": 0
+  }
+ },
+ "mobile_second_tap_no_flash": {
+  "ok": true,
+  "info": {
+   "t": "2",
+   "f": 1
+  }
+ },
+ "mobile_guest_lantern_priya": {
+  "ok": true,
+  "info": {
+   "t": "Priya",
+   "r": [
+    173,
+    389,
+    90,
+    117
+   ],
+   "op": "1",
+   "font": "\"Pinyon Script\", cursive",
+   "color": "rgb(244, 207, 122)",
+   "sprite": true
+  }
+ },
+ "mobile_finale_card_flash": {
+  "ok": true,
+  "info": {
+   "phase": 3,
+   "flashes": 2,
+   "before": 1,
+   "card": true
+  }
+ },
+ "mobile_regression_elements": {
+  "ok": true,
+  "info": {
+   "cd": true,
+   "cdText": "71days10hours56minutes40seconds",
+   "ics": true,
+   "wa": "BUTTON",
+   "peacock": true,
+   "chapters": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "cards": 5,
+   "swa": null
+  }
+ },
+ "mobile_ics_download": {
+  "ok": true,
+  "info": {
+   "name": "kabir-ira-celebrations.ics",
+   "events": 5
+  }
+ },
+ "mobile_console_errors": {
+  "ok": true,
+  "info": []
+ }
+}

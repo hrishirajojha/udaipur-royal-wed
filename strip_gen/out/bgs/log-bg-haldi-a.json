@@ -1,0 +1,23 @@
+{
+ "call": "chapter background bg-haldi a",
+ "endpoint": "fal-ai/nano-banana-pro/edit",
+ "seed": 7010,
+ "prompt": "Create a brand-new image. Do not copy any object from the reference images: they are only painting-style references (the same lavish hand-painted brushwork, fine ornamental detail, clean crisp edges). Paint it as a LAYERED PAPER-CUT COLLAGE: 2 to 3 layers of cut paper stacked in depth, each layer casting a soft drop shadow on the layer behind, subtle painted paper texture, the cut edges crisp, fine painted ornament on each paper layer. Paint a sunlit Rajasthani courtyard in cut paper, base colour warm turmeric mustard yellow #E8B400: scalloped cusped arches and carved jharokha balcony windows in deeper ochre and mustard tones at the left and right sides, layered in depth, a low cut-paper parapet along the bottom, and a soft warm sun glow in the top-right corner. Wide 16:9 backdrop. The CENTRE THIRD of the image, top to bottom, is a calm, plain, almost empty area of flat paper in the base colour with only a very faint texture, so that it can sit behind a centred object; all the detail is in the left and right thirds and along the edges. Keep it LOW CONTRAST and tone-on-tone: every element is a slightly lighter or deeper tone of the same colour family, no bright highlights, no white, no saturated accents, so that a hero object and text placed on top stay clear. Absolutely no people, no faces, no hands, no animals, no figures, no text, no letters or numbers, no deity figures or statues, no religious symbols, no crescent moons, no star shapes, no sparkles or lens flares, no diyas or oil lamps, no candles.",
+ "params": {
+  "aspect_ratio": "16:9",
+  "resolution": "2K",
+  "seed": 7010,
+  "num_images": 1,
+  "output_format": "png"
+ },
+ "references": [
+  "crop (300,2500)-(1500,4700) of the LIVE main strip /strip/, resized to 1024 wide",
+  "chapter hero source urn-a.png"
+ ],
+ "returned_size": [
+  2752,
+  1536
+ ],
+ "secs": 76,
+ "at": "2026-12-02T17:01:43Z"
+}

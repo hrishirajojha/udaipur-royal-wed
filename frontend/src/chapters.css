@@ -1,0 +1,473 @@
+/* ── Colour chapters ── */
+.chapters {
+    position: relative;
+    z-index: 6;
+    background: var(--teal);
+}
+
+.chapter {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    background: var(--ch-bg);
+    color: var(--ch-ink);
+}
+
+.chapter::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -16svh;
+    height: 16svh;
+    background: linear-gradient(180deg, transparent, var(--ch-bg));
+    pointer-events: none;
+}
+
+.ch-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ch-copy {
+    position: absolute;
+    z-index: 3;
+    top: calc(8svh + env(safe-area-inset-top, 0px));
+    left: 20px;
+    right: 20px;
+    text-align: center;
+}
+
+.ch-name {
+    margin: 0;
+    font-family: var(--f-head);
+    font-weight: 400;
+    font-size: clamp(52px, 14vw, 112px);
+    line-height: 1;
+    letter-spacing: 0.02em;
+}
+
+.ch-when {
+    margin: 14px 0 0;
+    font-family: var(--f-label);
+    font-size: clamp(12px, 3.3vw, 15px);
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+}
+
+.ch-dress {
+    margin: 8px 0 0;
+    font-family: var(--f-names);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 19px;
+}
+
+.ch-dress-label {
+    font-family: var(--f-label);
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-right: 6px;
+}
+
+.ch-hero {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    top: 36svh;
+    height: 58svh;
+    width: min(92vw, 720px);
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+    will-change: transform;
+}
+
+.ch-hero > * {
+    min-height: 0;
+    max-height: 100%;
+}
+
+.ch-img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.ch-img:not([src]) {
+    visibility: hidden;
+}
+
+/* Haldi */
+.ch-urn {
+    filter: drop-shadow(0 26px 22px rgba(90, 50, 0, 0.32));
+}
+
+.ch-splashes {
+    position: absolute;
+    inset: -6% -10%;
+}
+
+.ch-splash {
+    position: absolute;
+    width: 46%;
+    aspect-ratio: 1;
+    mix-blend-mode: multiply;
+    opacity: 0;
+}
+
+.ch-splash.s0 { left: -4%; top: 6%; }
+.ch-splash.s1 { right: -4%; top: 0; }
+.ch-splash.s2 { left: 22%; top: -14%; width: 40%; }
+.ch-splash.s3 { left: 6%; bottom: 0; width: 38%; }
+.ch-splash.s4 { right: 4%; bottom: 4%; width: 40%; }
+.ch-splash.s5 { left: 34%; top: 30%; width: 34%; }
+.ch-splash.s6 { right: 26%; top: 8%; width: 30%; }
+
+/* Mehendi */
+.ch-mehendi .ch-hero {
+    top: 31svh;
+    height: 66svh;
+}
+
+.ch-mehendi .ch-hero::before {
+    content: "";
+    position: absolute;
+    inset: 4% 18%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(247, 235, 211, 0.22), rgba(247, 235, 211, 0));
+}
+
+.ch-palm {
+    position: relative;
+    height: 100%;
+    aspect-ratio: 640 / 1598;
+    max-width: 100%;
+}
+
+.ch-palm svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 98%);
+    mask-image: linear-gradient(180deg, #000 78%, transparent 98%);
+    --henna: rgb(92, 84, 38);
+}
+
+.pm-skin path {
+    fill: #f3dcc0;
+}
+
+.pm-outline path {
+    fill: #6b4a2e;
+}
+
+.pm-strokes path {
+    fill: none;
+    stroke: var(--henna);
+    stroke-width: 1.1;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: calc(1 - clamp(0, (var(--gp, 0) - var(--s)) * var(--r), 1));
+}
+
+.pm-fills path {
+    fill: var(--henna);
+    fill-opacity: clamp(0, calc((var(--gp, 0) - var(--e) + 0.1) * 10), 1);
+}
+
+.is-reduced .pm-group {
+    --gp: 1;
+}
+
+/* Sangeet */
+.ch-glow {
+    position: absolute;
+    left: 50%;
+    top: 66%;
+    width: 130vmax;
+    height: 90vmax;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgba(194, 64, 111, 0.62), rgba(194, 64, 111, 0.18) 55%, rgba(194, 64, 111, 0));
+}
+
+.ch-spots {
+    position: absolute;
+    inset: 0;
+    mix-blend-mode: screen;
+}
+
+.spot {
+    position: absolute;
+    top: -12%;
+    width: 34vmax;
+    height: 130%;
+    margin-left: -17vmax;
+    background: linear-gradient(180deg, rgba(247, 235, 211, 0.5), rgba(242, 169, 59, 0.12) 70%, rgba(242, 169, 59, 0));
+    clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+    transform-origin: 50% 0;
+    opacity: 0.55;
+    animation: spot-sweep 6.5s ease-in-out infinite alternate;
+}
+
+.spot.a { left: 18%; animation-duration: 5.8s; }
+.spot.b { left: 50%; animation-duration: 7.2s; animation-delay: -2.4s; background: linear-gradient(180deg, rgba(194, 64, 111, 0.7), rgba(194, 64, 111, 0.1) 70%, transparent); }
+.spot.c { left: 82%; animation-duration: 6.4s; animation-delay: -4.1s; animation-direction: alternate-reverse; }
+
+.ch-confetti {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.ch-disco-wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 44%;
+    display: grid;
+    place-items: center;
+    transform-origin: 50% 0;
+    animation: disco-sway 4.8s ease-in-out infinite alternate;
+}
+
+.ch-disco,
+.ch-dhol .ch-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: contain;
+}
+
+.ch-disco {
+    object-position: 50% 100%;
+}
+
+.ch-dhol .ch-img {
+    object-position: 50% 0;
+}
+
+.ch-disco {
+    filter: drop-shadow(0 0 28px rgba(242, 169, 59, 0.35));
+}
+
+.ch-dhol {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0 auto;
+    height: 54%;
+    width: 100%;
+    overflow: visible;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    pointer-events: auto;
+    touch-action: manipulation;
+}
+
+.ch-dhol .ch-img {
+    filter: drop-shadow(0 20px 18px rgba(0, 0, 0, 0.45));
+}
+
+.ch-dhol:focus-visible {
+    outline: 2px solid var(--marigold);
+    outline-offset: 6px;
+    border-radius: 24px;
+}
+
+.ch-dhol.beat-a .ch-img { animation: dhol-a 0.95s ease-out; }
+.ch-dhol.beat-b .ch-img { animation: dhol-b 0.95s ease-out; }
+
+/* Wedding: the whole car (tyres and bottom garland) always fits, with clear space under the wheels */
+.ch-wedding .ch-hero {
+    top: 34svh;
+    height: 56svh;
+    max-height: 58vh;
+}
+
+.ch-car {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
+    filter: drop-shadow(0 18px 16px rgba(40, 0, 8, 0.35));
+}
+
+/* soft contact shadow under the tyres */
+.ch-wedding .ch-hero::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    bottom: -2.2%;
+    width: calc(56svh * 1.08);
+    max-width: 96%;
+    height: 7%;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(25, 0, 8, 0.6), rgba(25, 0, 8, 0.25) 60%, rgba(25, 0, 8, 0));
+    pointer-events: none;
+}
+
+@media (max-width: 699px) {
+    .ch-wedding .ch-hero {
+        top: 44svh;
+        height: 44svh;
+        max-height: 46vh;
+        width: 84vw;
+    }
+
+    .ch-wedding .ch-hero::after {
+        width: 92%;
+    }
+}
+
+.ch-petals {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 0;
+    height: 0;
+}
+
+.ch-petal {
+    position: absolute;
+    width: 16px;
+    height: 22px;
+    margin: -11px 0 0 -8px;
+    border-radius: 80% 10% 80% 10%;
+    background: #e8a0b4;
+    opacity: 0;
+}
+
+.ch-petal.p1 { background: #f2a93b; }
+.ch-petal.p2 { background: #f7ebd3; width: 12px; height: 17px; }
+
+/* Reception */
+.ch-reception .ch-hero {
+    top: 40svh;
+    height: 60svh;
+    width: 100%;
+    max-width: 1600px;
+    place-items: end center;
+}
+
+.ch-palace {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, #000 80%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, #000 80%, transparent);
+    mask-composite: intersect;
+}
+
+.ch-rise {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 12%;
+    height: 0;
+}
+
+.ch-rise-l {
+    position: absolute;
+    bottom: 0;
+    width: calc(34px * var(--s));
+    opacity: 0;
+}
+
+.ch-rise-l svg {
+    width: 100%;
+    display: block;
+    filter: drop-shadow(0 0 10px rgba(242, 169, 59, 0.7));
+}
+
+@media (min-width: 900px) {
+    .ch-copy { top: 7svh; }
+    .ch-hero { top: 33svh; height: 62svh; }
+    .ch-rise-l { width: calc(48px * var(--s)); }
+}
+
+@keyframes spot-sweep {
+    from { transform: rotate(-28deg); }
+    to { transform: rotate(28deg); }
+}
+
+@keyframes disco-sway {
+    from { transform: rotate(-3deg); }
+    to { transform: rotate(3deg); }
+}
+
+@keyframes dhol-a {
+    0%, 100% { transform: none; }
+    10%, 40%, 70% { transform: scale(1.05) rotate(-1.5deg); }
+    25%, 55%, 85% { transform: scale(0.98) rotate(1deg); }
+}
+
+@keyframes dhol-b {
+    0%, 100% { transform: none; }
+    10%, 40%, 70% { transform: scale(1.05) rotate(1.5deg); }
+    25%, 55%, 85% { transform: scale(0.98) rotate(-1deg); }
+}
+
+.sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.event-card[role="button"] {
+    cursor: pointer;
+}
+
+.event-card[role="button"]:focus {
+    outline: none;
+}
+
+.event-card[role="button"]:focus-visible {
+    outline: 2px solid var(--marigold);
+    outline-offset: 4px;
+}
+
+.is-reduced .chapter *,
+.is-reduced .finale * {
+    animation: none !important;
+}
+
+.is-reduced .spot,
+.is-reduced .ch-confetti {
+    display: none;
+}
+
+.is-reduced .ch-splash,
+.is-reduced .ch-rise-l {
+    opacity: 0;
+}

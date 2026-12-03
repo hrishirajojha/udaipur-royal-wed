@@ -95,6 +95,23 @@ if (isDevServer && process.env.DISABLE_EMERGENT_OVERLAY !== "true") {
   }
 }
 
+class LoadAfterFirstPaint {
+  apply(compiler) {
+    compiler.hooks.compilation.tap("LoadAfterFirstPaint", (compilation) => {
+      const HtmlWebpackPlugin = require("html-webpack-plugin");
+      HtmlWebpackPlugin.getHooks(compilation).alterAssetTagGroups.tap("LoadAfterFirstPaint", (data) => {
+        const isApp = (t) => t.tagName === "script" && t.attributes && t.attributes.src;
+        const srcs = data.headTags.filter(isApp).map((t) => t.attributes.src);
+        if (!srcs.length) return data;
+        data.headTags = data.headTags.filter((t) => !isApp(t));
+        const load = `(function(){var go=function(){${JSON.stringify(srcs)}.forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.head.appendChild(s)})};if(document.readyState==="complete")setTimeout(go,0);else addEventListener("load",function(){setTimeout(go,0)})})()`;
+        data.bodyTags.push({ tagName: "script", voidTag: false, meta: { plugin: "LoadAfterFirstPaint" }, attributes: {}, innerHTML: load });
+        return data;
+      });
+    });
+  }
+}
+
 let webpackConfig = {
   eslint: {
     configure: {
@@ -128,6 +145,9 @@ let webpackConfig = {
       if (config.enableHealthCheck && healthPluginInstance) {
         webpackConfig.plugins.push(healthPluginInstance);
       }
+
+      // Production: the app bundle is requested once the static first screen has loaded (REQ-470), not during parse.
+      if (!isDevServer) webpackConfig.plugins.push(new LoadAfterFirstPaint());
 
       // Overlay's HTML injection + compile-error capture; self-gates on mode !== development.
       if (emergentOverlay) {

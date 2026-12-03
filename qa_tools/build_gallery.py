@@ -36,7 +36,7 @@ crows = "".join(f"<tr><td>{s}</td><td>{k}</td><td>{x['ratio_vs_brightest']}:1</t
 
 page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>QA · Kabir &amp; Ira · Phase 1</title>
+<meta name="robots" content="noindex, nofollow"><title>QA · Vihaan &amp; Tara · Phase 1</title>
 <style>
 body{{margin:0;background:#0B1230;color:#F7EBD3;font:16px/1.5 Georgia,serif;padding:32px 20px 80px}}
 h1{{font-weight:400;font-size:28px;margin:0 0 4px}} h2{{font-weight:400;font-size:18px;margin:44px 0 14px;color:#F2A93B}}

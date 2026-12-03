@@ -1,0 +1,155 @@
+{
+ "noguest_with_love": {
+  "ok": true,
+  "info": [
+   "With love",
+   "Dear Guest"
+  ]
+ },
+ "mobile_hash_mehendi": {
+  "ok": true,
+  "info": {
+   "c": "mehendi",
+   "y": 7435
+  }
+ },
+ "mobile_hash_reception": {
+  "ok": true,
+  "info": {
+   "c": "reception",
+   "y": 13765
+  }
+ },
+ "mobile_hash_haldi": {
+  "ok": true,
+  "info": {
+   "c": "haldi",
+   "y": 5325
+  }
+ },
+ "mobile_hash_unknown_top": {
+  "ok": true,
+  "info": {
+   "c": null,
+   "y": 0
+  }
+ },
+ "desktop_hash_mehendi": {
+  "ok": true,
+  "info": {
+   "c": "mehendi",
+   "y": 7836
+  }
+ },
+ "desktop_hash_reception": {
+  "ok": true,
+  "info": {
+   "c": "reception",
+   "y": 13836
+  }
+ },
+ "desktop_hash_haldi": {
+  "ok": true,
+  "info": {
+   "c": "haldi",
+   "y": 5836
+  }
+ },
+ "desktop_hash_unknown_top": {
+  "ok": true,
+  "info": {
+   "c": null,
+   "y": 0
+  }
+ },
+ "venue_one_line_360": {
+  "ok": false,
+  "info": [
+   {
+    "t": " \u00b7 Sun Courtyard",
+    "lines": 2,
+    "h": 15,
+    "lh": 19,
+    "ws": "nowrap",
+    "overflow": false
+   },
+   {
+    "t": " \u00b7 Garden Pavilion",
+    "lines": 2,
+    "h": 15,
+    "lh": 19,
+    "ws": "nowrap",
+    "overflow": false
+   },
+   {
+    "t": " \u00b7 Mirror Hall",
+    "lines": 2,
+    "h": 15,
+    "lh": 19,
+    "ws": "nowrap",
+    "overflow": false
+   },
+   {
+    "t": " \u00b7 Lake Lawn",
+    "lines": 2,
+    "h": 15,
+    "lh": 19,
+    "ws": "nowrap",
+    "overflow": false
+   },
+   {
+    "t": " \u00b7 Lake Terrace",
+    "lines": 2,
+    "h": 15,
+    "lh": 19,
+    "ws": "nowrap",
+    "overflow": false
+   }
+  ]
+ },
+ "venue_one_line_390": {
+  "ok": false,
+  "info": [
+   {
+    "t": " \u00b7 Sun Courtyard",
+    "lines": 2,
+    "h": 16,
+    "lh": 21,
+    "ws": "nowrap",
+    "overflow": false
+   },
+   {
+    "t": " \u00b7 Garden Pavilion",
+    "lines": 2,
+    "h": 16,
+    "lh": 21,
+    "ws": "nowrap",
+    "overflow": false
+   },
+   {
+    "t": " \u00b7 Mirror Hall",
+    "lines": 2,
+    "h": 16,
+    "lh": 21,
+    "ws": "nowrap",
+    "overflow": false
+   },
+   {
+    "t": " \u00b7 Lake Lawn",
+    "lines": 2,
+    "h": 16,
+    "lh": 21,
+    "ws": "nowrap",
+    "overflow": false
+   },
+   {
+    "t": " \u00b7 Lake Terrace",
+    "lines": 2,
+    "h": 16,
+    "lh": 21,
+    "ws": "nowrap",
+    "overflow": false
+   }
+  ]
+ }
+}

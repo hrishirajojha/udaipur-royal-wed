@@ -1,0 +1,23 @@
+{
+ "call": "chapter background side-mehendi a",
+ "endpoint": "fal-ai/nano-banana-pro/edit",
+ "seed": 7070,
+ "prompt": "Create a brand-new image. Do not copy any object from the reference images: they are only painting-style references (the same lavish hand-painted brushwork, fine ornamental detail, clean crisp edges). Paint it as a LAYERED PAPER-CUT COLLAGE: 2 to 3 layers of cut paper stacked in depth, each layer casting a soft drop shadow on the layer behind, subtle painted paper texture, the cut edges crisp, fine painted ornament on each paper layer. Paint ONE lush cluster of cut-paper tropical leaves, two banana leaves and three monstera leaves overlapping, in deep greens and olive tones, growing up from the bottom edge, with a few small pink rose buds. The ENTIRE background, edge to edge, is one single flat pure magenta colour #FF00FF with nothing else in it. The whole object inside the frame, no shadow on the background. Absolutely no people, no faces, no hands, no animals, no figures, no text, no letters or numbers, no deity figures or statues, no religious symbols, no crescent moons, no star shapes, no sparkles or lens flares, no diyas or oil lamps, no candles.",
+ "params": {
+  "aspect_ratio": "1:1",
+  "resolution": "2K",
+  "seed": 7070,
+  "num_images": 1,
+  "output_format": "png"
+ },
+ "references": [
+  "crop (300,2500)-(1500,4700) of the LIVE main strip /strip/, resized to 1024 wide",
+  "chapter hero source urn-a.png"
+ ],
+ "returned_size": [
+  2048,
+  2048
+ ],
+ "secs": 92,
+ "at": "2026-12-02T17:02:00Z"
+}

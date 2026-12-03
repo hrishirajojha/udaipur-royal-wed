@@ -1,0 +1,23 @@
+{
+ "call": "chapter background side-wedding a",
+ "endpoint": "fal-ai/nano-banana-pro/edit",
+ "seed": 7090,
+ "prompt": "Create a brand-new image. Do not copy any object from the reference images: they are only painting-style references (the same lavish hand-painted brushwork, fine ornamental detail, clean crisp edges). Paint it as a LAYERED PAPER-CUT COLLAGE: 2 to 3 layers of cut paper stacked in depth, each layer casting a soft drop shadow on the layer behind, subtle painted paper texture, the cut edges crisp, fine painted ornament on each paper layer. Paint ONE wide floral canopy edge: a horizontal gold rail along the very top edge with many strings of red roses and orange marigolds hanging down from it in a gentle row of swags and drops, the strings of different lengths, the lower half of the image empty. The ENTIRE background, edge to edge, is one single flat pure magenta colour #FF00FF with nothing else in it. The whole object inside the frame, no shadow on the background. Absolutely no people, no faces, no hands, no animals, no figures, no text, no letters or numbers, no deity figures or statues, no religious symbols, no crescent moons, no star shapes, no sparkles or lens flares, no diyas or oil lamps, no candles.",
+ "params": {
+  "aspect_ratio": "21:9",
+  "resolution": "2K",
+  "seed": 7090,
+  "num_images": 1,
+  "output_format": "png"
+ },
+ "references": [
+  "crop (300,2500)-(1500,4700) of the LIVE main strip /strip/, resized to 1024 wide",
+  "chapter hero source car-a.png"
+ ],
+ "returned_size": [
+  3168,
+  1344
+ ],
+ "secs": 81,
+ "at": "2026-12-02T17:01:49Z"
+}

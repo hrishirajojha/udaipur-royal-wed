@@ -1,0 +1,20 @@
+{
+ "call": "peacock folded b",
+ "endpoint": "fal-ai/nano-banana-pro/edit",
+ "seed": 4102,
+ "prompt": "Create a brand-new image. Do not reuse or keep any part of the first image: it is only a painting-style reference. Using the first image only as the painting-style reference (same painted brushwork, warm dusk lighting, palette and level of detail), paint ONE elegant Indian peacock, full body seen from the side, facing left, standing perched as if on a handrail, slender curved neck, small crest of fine feathers with blue tips, jewel royal-blue neck and breast, bronze-green wings, a long folded train of green and gold feathers with small eye-spots hanging straight down below its feet. Centred, the whole bird including the full train inside the frame with margin. The ENTIRE background, top to bottom and edge to edge, is one single flat pure magenta colour #FF00FF with nothing else in it. Bird only: no text, no rail, no stairs, no plants, no other objects, no shadow on the background. Clean crisp edges.",
+ "params": {
+  "aspect_ratio": "1:1",
+  "resolution": "2K",
+  "seed": 4102,
+  "num_images": 1,
+  "output_format": "png"
+ },
+ "references": [
+  "strip crop (900,3950)-(1600,4650) of the LIVE strip"
+ ],
+ "returned_size": [
+  2048,
+  2048
+ ]
+}

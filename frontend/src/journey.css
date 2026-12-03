@@ -15,7 +15,7 @@ html.lenis body {
 .journey {
     position: relative;
     overflow: clip;
-    background: var(--midnight);
+    pointer-events: none;
 }
 
 .strip {
@@ -65,8 +65,9 @@ html.lenis body {
     right: 0;
     pointer-events: none;
     opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 180px 180px;
+    /* tiny tiling noise PNG (6KB) instead of an SVG feTurbulence filter (REQ-465) */
+    background-image: url("./assets/noise.png");
+    background-size: 160px 160px;
     -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 88%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 0, #000 88%, transparent 100%);
 }
@@ -93,7 +94,7 @@ html.lenis body {
     z-index: 10;
 }
 
-.fireworks {
+.art-fx {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -220,15 +221,9 @@ html.lenis body {
     height: 30svh;
 }
 
-.gate[data-state="open"] .scrim-bottom,
-.gate[data-state="open"] .gate-backdrop {
-    opacity: 0;
-    transition: opacity 0.8s ease;
-}
-
-.scrim-bottom {
-    -webkit-mask-image: linear-gradient(to top, transparent 0, #000 18%, #000 100%);
-    mask-image: linear-gradient(to top, transparent 0, #000 18%, #000 100%);
+.journey .gate-bottom {
+    height: 35%;
+    will-change: opacity, transform;
 }
 
 /* ── Carpet moment ── */
@@ -387,19 +382,26 @@ html.lenis body {
     background: none;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    filter: drop-shadow(0 6px 8px rgba(40, 20, 10, 0.35));
 }
 
-.peacock svg {
+.pc-layer {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    overflow: visible;
-    filter: drop-shadow(0 4px 6px rgba(40, 20, 10, 0.35));
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
 }
 
 .pc-head {
-    transform-box: view-box;
-    transform-origin: 92px 154px;
-    transition: transform 0.25s ease-out;
+    transform-origin: 33.28% 16.68%;
+    transition: transform 0.25s ease-out, opacity 0.35s ease;
+}
+
+.pc-body {
+    transition: opacity 0.35s ease;
 }
 
 .peacock.is-idle .pc-head {
@@ -408,39 +410,41 @@ html.lenis body {
 
 @keyframes look {
     0%, 100% { transform: rotate(0deg); }
-    25% { transform: rotate(-10deg); }
-    45% { transform: rotate(6deg); }
-    70% { transform: scale(-1, 1) rotate(-4deg); }
+    25% { transform: rotate(-9deg); }
+    50% { transform: rotate(6deg); }
+    75% { transform: rotate(-3deg); }
 }
 
 .pc-fan {
-    transform-box: view-box;
-    transform-origin: 104px 176px;
-    transform: translate(104px, 176px) scale(0.12, 0.2);
     opacity: 0;
-    transition: transform 0.7s var(--ease-out), opacity 0.4s ease;
+    transform: scale(0.82, 0.7);
+    transform-origin: 40% 47%;
+    transition: transform 0.75s var(--ease-out), opacity 0.4s ease;
 }
 
-.peacock.is-fanned .pc-fan {
-    transform: translate(104px, 176px) scale(1);
-    opacity: 1;
-}
-
-.pc-train {
+.pc-shimmer {
+    opacity: 0;
+    background: linear-gradient(110deg, rgba(255, 255, 255, 0) 38%, rgba(190, 255, 240, 0.55) 50%, rgba(255, 255, 255, 0) 62%);
+    background-size: 260% 100%;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    mix-blend-mode: screen;
     transition: opacity 0.4s ease;
 }
 
-.peacock.is-fanned .pc-train {
-    opacity: 0.25;
+.peacock.is-fanned .pc-fan {
+    opacity: 1;
+    transform: scale(1);
 }
 
-.pc-eye {
-    animation: shimmer-eye 1.4s ease-in-out infinite alternate;
+.peacock.is-fanned .pc-shimmer {
+    opacity: 1;
+    animation: card-sheen 1.3s ease-in-out 0.35s 2;
 }
 
-@keyframes shimmer-eye {
-    from { fill: #1c2760; }
-    to { fill: #2f6fd6; }
+.peacock.is-fanned .pc-body,
+.peacock.is-fanned .pc-head {
+    opacity: 0;
 }
 
 .peacock:focus-visible {
@@ -459,37 +463,9 @@ html.lenis body {
     border-radius: 50%;
     background: radial-gradient(closest-side, rgba(242, 169, 59, 0.2), rgba(242, 169, 59, 0.06) 55%, rgba(242, 169, 59, 0));
     mix-blend-mode: screen;
+    opacity: 0;
     transition: opacity 0.3s ease;
     will-change: transform;
-}
-
-/* ── Sound toggle ── */
-.sound-toggle {
-    position: fixed;
-    right: calc(16px + env(safe-area-inset-right, 0px));
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    z-index: 60;
-    width: 48px;
-    height: 48px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    border: 1px solid rgba(201, 162, 75, 0.6);
-    background: rgba(11, 18, 48, 0.72);
-    color: var(--ivory);
-    cursor: pointer;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    transition: background-color 0.25s ease, transform 0.2s ease;
-}
-
-.sound-toggle:hover {
-    transform: translateY(-2px);
-}
-
-.sound-toggle.is-on {
-    background: rgba(201, 162, 75, 0.9);
-    color: var(--midnight);
 }
 
 /* ── Countdown, save the dates, share ── */
@@ -644,7 +620,6 @@ html.lenis body {
 }
 
 .is-reduced .toran-swing,
-.is-reduced .pc-eye,
 .is-reduced .pc-head {
     animation: none;
     transition: none;
@@ -657,10 +632,33 @@ html.lenis body {
     .glint,
     .pk,
     .pk-wing,
-    .pc-eye,
     .peacock .pc-head,
+    .pc-shimmer,
     .event-card::after,
     .cd-unit::after {
         animation: none !important;
     }
+}
+
+/* ── Lite mode (phone / low-end, REQ-462..466): no grain, no CSS blur or backdrop-filter, static glows ── */
+.is-lite .strip-grain {
+    display: none;
+}
+
+.is-lite *,
+.is-lite *::before,
+.is-lite *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+.is-lite .lantern-bloom,
+.is-lite .sky-layer,
+.is-lite .ln-back .sprite-lantern,
+.is-lite .ln-mid .sprite-lantern {
+    filter: none !important;
+}
+
+.strip-pic {
+    display: block;
 }

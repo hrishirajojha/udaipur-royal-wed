@@ -1,0 +1,22 @@
+{
+ "call": "world swing a",
+ "endpoint": "fal-ai/nano-banana-pro/edit",
+ "seed": 5401,
+ "prompt": "Using the reference image only as the painting-style reference (same painted brushwork, morning light, palette and level of detail), paint ONE empty Indian jhoola swing seen from the front: a carved wooden plank seat with a yellow and white cushion and small tassels, hanging from two thick ropes completely wrapped in orange and yellow marigold flowers and white jasmine; the two flower ropes run straight up and leave the top edge of the frame. Centred, the seat in the lower half with margin below. The ENTIRE background, edge to edge, is one single flat pure magenta colour #FF00FF with nothing else in it. Swing only: no people, no text, no floor, no shadow on the background, no other objects. Clean crisp edges.",
+ "params": {
+  "aspect_ratio": "2:3",
+  "resolution": "2K",
+  "seed": 5401,
+  "num_images": 1,
+  "output_format": "png"
+ },
+ "references": [
+  "crop of the Haldi strip (ref-swing.png)"
+ ],
+ "returned_size": [
+  1696,
+  2528
+ ],
+ "secs": 40,
+ "at": "2026-12-02T15:37:26Z"
+}

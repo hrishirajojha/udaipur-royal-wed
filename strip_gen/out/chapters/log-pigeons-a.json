@@ -1,0 +1,22 @@
+{
+ "call": "chapter pigeons a",
+ "endpoint": "fal-ai/nano-banana-pro/edit",
+ "seed": 11,
+ "prompt": "Create a brand-new image. Do not reuse or keep any part of the first image: it is only a painting-style reference. Using it only for style (the same lavish painted brushwork, fine detail, warm gold light, rich marigold and rose decoration, clean crisp edges), paint EXACTLY THREE small realistic white pigeons in flight, side view facing right, evenly spaced in one horizontal row with wide empty gaps between them, all the same size: the first with both wings raised high above its back, the second with wings level and spread out to the sides, the third with wings pushed down below its body. Soft white feathers with pale grey wing tips, pink feet tucked in, small dark eye. These are three animation frames of the same bird. The ENTIRE background, edge to edge, is one single flat pure magenta colour #FF00FF with nothing else in it. Centred, the whole object inside the frame with a clear margin. Absolutely no people, no faces, no hands, no figures, no text, no letters or numbers, no deity figures or statues, no religious symbols, no crescent moons, no star shapes, no sparkles or lens flares, no diyas or oil lamps. Clean crisp edges, no shadow on the background.",
+ "params": {
+  "aspect_ratio": "16:9",
+  "resolution": "2K",
+  "seed": 11,
+  "num_images": 1,
+  "output_format": "png"
+ },
+ "references": [
+  "crop (300,2500)-(1500,4700) of the LIVE main strip /strip/, resized to 1024 wide"
+ ],
+ "returned_size": [
+  2752,
+  1536
+ ],
+ "secs": 88,
+ "at": "2026-12-03T08:59:50Z"
+}

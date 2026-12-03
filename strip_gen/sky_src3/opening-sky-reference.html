@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kabir &amp; Ira opening sky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300&family=Pinyon+Script&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+/* VOICE: grand, euphoric wedding night
+   IDEA: the first second of a royal celebration, a sky already on fire with colour
+   PICTURE: dusk sky with real clouds, lantern swarm in depth, huge fireworks
+   COLOUR and TYPE: indigo to rose dusk, gold and pink light; Cormorant italic names, Pinyon ampersand, Tenor labels
+   LAYOUT: full-bleed stage, names top, scroll cue bottom, nothing else */
+:root{color-scheme:dark;--gold:#E8B95A;--ivory:#F7EBD3}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0b1230;color:var(--ivory);overflow-x:clip}
+.stage{position:relative;height:100vh;height:100svh;overflow:hidden;
+  background:linear-gradient(180deg,#070c26 0%,#121a4a 30%,#3a2b6b 52%,#8a3d6e 68%,#d9714f 82%,#f3a55a 92%,#f7c27a 100%)}
+.layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+svg.clouds{opacity:.95}
+.horizon{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,rgba(20,14,40,0),rgba(20,14,40,.85));pointer-events:none}
+#fw{pointer-events:auto;touch-action:pan-y}
+.titles{position:absolute;left:0;right:0;top:7vh;text-align:center;pointer-events:none}
+.names{margin:0;font:italic 300 clamp(54px,9vw,120px)/1 "Cormorant Garamond",serif;text-shadow:0 4px 40px rgba(7,12,38,.8)}
+.names b{font:400 1em "Pinyon Script",cursive;color:var(--gold);padding:0 .1em}
+.date{display:inline-block;margin-top:18px;font:13px "Tenor Sans",sans-serif;letter-spacing:.24em;padding:9px 20px;border:1px solid rgba(232,185,90,.6);border-radius:99px;background:rgba(7,12,38,.45);backdrop-filter:blur(6px)}
+.cue{position:absolute;left:50%;bottom:4.5vh;transform:translateX(-50%);text-align:center;pointer-events:none;font:12px "Tenor Sans",sans-serif;letter-spacing:.34em;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.cue .dear{display:block;font:italic 300 22px "Cormorant Garamond",serif;letter-spacing:0;margin-bottom:12px}
+.cue i{display:block;width:1px;height:46px;margin:12px auto 0;background:linear-gradient(var(--gold),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.tip{position:absolute;right:16px;top:16px;font:12px "Tenor Sans",sans-serif;letter-spacing:.12em;opacity:.7;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.cue i{animation:none}}
+</style>
+</head>
+<body>
+<section class="stage" id="stage">
+  <svg class="layer clouds" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <filter id="cl" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.006 0.016" numOctaves="5" seed="7" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 0.78  0 0 0 0 0.72  0 0 0 -2.2 1.35" result="m"/>
+        <feGaussianBlur in="m" stdDeviation="1.2" result="b"/>
+        <feComposite in="b" in2="SourceGraphic" operator="in"/>
+      </filter>
+      <filter id="cl2" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.004 0.012" numOctaves="5" seed="21" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.42  0 0 0 0 0.75  0 0 0 -2 1.25" result="m"/>
+        <feComposite in="m" in2="SourceGraphic" operator="in"/>
+      </filter>
+      <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <rect x="-100" y="180" width="1800" height="380" fill="url(#band)" filter="url(#cl2)" opacity=".55"/>
+    <rect x="-100" y="420" width="1800" height="420" fill="url(#band)" filter="url(#cl)" opacity=".8"/>
+    <rect x="-100" y="640" width="1800" height="300" fill="url(#band)" filter="url(#cl)" opacity=".6"/>
+  </svg>
+  <canvas class="layer" id="lanFar"></canvas>
+  <canvas class="layer" id="fw" aria-label="Fireworks. Tap the sky to launch one."></canvas>
+  <canvas class="layer" id="lanNear"></canvas>
+  <div class="horizon"></div>
+  <div class="titles">
+    <h1 class="names">Kabir<b>&amp;</b>Ira</h1>
+    <div class="date">Fri 12 – Sun 14 February 2027</div>
+  </div>
+  <div class="cue"><span class="dear">Dear Priya &amp; family</span>SCROLL TO ENTER<i></i></div>
+  <div class="tip">Tap the sky</div>
+</section>
+
+<script src="fireworks.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* lantern swarm: far layer behind fireworks, near layer in front */
+function lanternSprite(w){
+  const h=Math.round(w*1.3), c=document.createElement('canvas'); c.width=w*2; c.height=h*2; const g=c.getContext('2d');
+  const cx=w, cy=h*1.05;
+  const glow=g.createRadialGradient(cx,cy,0,cx,cy,w); glow.addColorStop(0,'rgba(255,180,80,.55)'); glow.addColorStop(1,'rgba(255,120,60,0)');
+  g.fillStyle=glow; g.fillRect(0,0,c.width,c.height);
+  const bx=w*0.5, by=h*0.55, bw=w, bh=h;
+  const body=g.createRadialGradient(cx,by+bh*0.6,2,cx,by+bh*0.55,bw*0.75);
+  body.addColorStop(0,'#fff1c4'); body.addColorStop(.35,'#ffb347'); body.addColorStop(.8,'#e0603a'); body.addColorStop(1,'#a8324a');
+  g.fillStyle=body; g.beginPath();
+  g.moveTo(bx+bw*0.18,by); g.lineTo(bx+bw*0.82,by); g.quadraticCurveTo(bx+bw*1.02,by+bh*0.55,bx+bw*0.86,by+bh);
+  g.lineTo(bx+bw*0.14,by+bh); g.quadraticCurveTo(bx-bw*0.02,by+bh*0.55,bx+bw*0.18,by); g.fill();
+  g.strokeStyle='rgba(150,60,30,.25)'; g.lineWidth=Math.max(1,w/30);
+  for(let i=1;i<4;i++){ const x=bx+bw*(0.2+i*0.15); g.beginPath(); g.moveTo(x,by+2); g.lineTo(x+(i-2)*bw*0.04,by+bh-2); g.stroke(); }
+  g.fillStyle='#d9a441'; g.fillRect(bx+bw*0.2,by-bh*0.05,bw*0.6,bh*0.07);
+  return c;
+}
+function swarm(canvas, n, minW, maxW, speed, blur){
+  const ctx=canvas.getContext('2d'); let W=0,H=0,dpr=1;
+  const size=()=>{dpr=Math.min(devicePixelRatio||1,1.5);W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);};
+  new ResizeObserver(size).observe(canvas); size();
+  const L=[]; for(let i=0;i<n;i++){ const w=Math.round(minW+Math.random()**1.6*(maxW-minW));
+    L.push({w,spr:lanternSprite(Math.max(8,w)),x:Math.random(),y:Math.random()*1.1,v:(0.6+Math.random()*0.8)*speed*(0.5+w/maxW),ph:Math.random()*6.3,a:0.55+Math.random()*0.45}); }
+  if(blur) canvas.style.filter='blur('+blur+'px)';
+  function frame(t){ requestAnimationFrame(frame); ctx.clearRect(0,0,W,H);
+    for(const o of L){ if(!reduce){ o.y-=o.v/H; if(o.y<-0.15){o.y=1.1;o.x=Math.random();} }
+      const fl=0.85+0.15*Math.sin(t/180+o.ph*5); const sx=Math.sin(t/1600+o.ph)*8;
+      ctx.globalAlpha=o.a*fl; const w=o.spr.width/2*(o.w/Math.max(8,o.w));
+      ctx.drawImage(o.spr, o.x*W+sx-w, o.y*H, w*2, o.spr.height/o.spr.width*w*2); }
+  }
+  requestAnimationFrame(frame);
+}
+const phone = innerWidth < 700;
+swarm(document.getElementById('lanFar'), phone?34:60, 6, 22, 0.35, 0.6);
+swarm(document.getElementById('lanNear'), phone?8:14, 26, phone?52:72, 0.55, 0);
+RoyalFireworks.mount(document.getElementById('fw'), { autoplay:true, openingSalvo:5, tapTarget:document.getElementById('stage') });
+}
+</script>
+</body>
+</html>

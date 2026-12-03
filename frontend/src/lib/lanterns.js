@@ -5,7 +5,7 @@ export const LANTERN_LAYERS = [
   { name: "front", count: 8, speed: 1.5, size: [90, 150] },
 ];
 export const PHONE_SHARE = 0.6;
-export const GUEST_SPEED = 1.25;
+export const GUEST_SPEED = 1.08;
 
 const rng = (seed) => () => {
   seed = (seed * 1664525 + 1013904223) % 4294967296;
@@ -24,7 +24,7 @@ export function makeLanterns(phone) {
   const r = rng(phone ? 41 : 97);
   const out = [];
   LANTERN_LAYERS.forEach((layer) => {
-    const n = Math.round(layer.count * (phone ? PHONE_SHARE : 1));
+    const n = Math.round(layer.count * (phone ? PHONE_SHARE : 1) * 0.5);
     const openers = OPENERS.filter((o) => o[0] === layer.name);
     for (let i = 0; i < n; i++) {
       const op = openers[i];

@@ -38,6 +38,8 @@ export function computeLayout(cfg) {
     dome: y(cfg.dome),
     courtyard: y(cfg.courtyard),
     carpet: y(cfg.carpet),
+    // the sky stack fades over one screen once strip-01's opaque line (70%) is 60% up the screen
+    skyFade: offset + 0.7 * tileH - 0.6 * vh,
   };
 }
 

@@ -2,8 +2,8 @@ import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import { clamp01 } from "@/lib/strip";
 import { anchorLantern, GUEST_SPEED } from "@/lib/lanterns";
-import { Fireworks } from "@/lib/fireworks";
 import { ArtFx } from "@/lib/artfx";
+import { addTask } from "@/lib/scheduler";
 
 const NAMES_SPEED = 0.7;
 const MONO_RANGE = 0.32;
@@ -15,7 +15,7 @@ const monoParts = (inv) => {
     p.style.strokeDasharray = `${len}`;
     return { p, len };
   });
-  return { paths, text: inv.querySelector(".monogram-text"), rest: [inv.querySelector(".inv-label"), inv.querySelector(".foil-names")] };
+  return { paths, text: inv.querySelector(".monogram-text"), rest: [".inv-label", ".foil-names", ".inv-lede", ".inv-meta"].map((q) => inv.querySelector(q)) };
 };
 
 const rangoliParts = (svg) => ({
@@ -39,15 +39,15 @@ const setRangoli = (R, p) => {
 };
 
 // One rAF loop: Lenis smoothing, parallax, sky deepening, detail layers, carpet moment, fireworks and sound zones.
-export function useJourney({ cfg, L, reduced, items, refs, apiRef, ambientRef, openedRef }) {
+export function useJourney({ cfg, L, reduced, items, refs, apiRef, openedRef, coverRef }) {
   const lenisRef = useRef(null);
   const state = useRef({});
   state.current = { cfg, L, reduced, items };
 
   useEffect(() => {
-    if (reduced) return undefined;
+    // Touch devices scroll natively; Lenis smooths desktop wheels only (REQ-535).
+    if (reduced || window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0) return undefined;
     const lenis = new Lenis({ lerp: 0.08, smoothWheel: true, syncTouch: false, autoRaf: false });
-    if (document.documentElement.classList.contains("gate-locked")) lenis.stop();
     lenisRef.current = lenis;
     return () => {
       lenis.destroy();
@@ -58,14 +58,15 @@ export function useJourney({ cfg, L, reduced, items, refs, apiRef, ambientRef, o
   useEffect(() => {
     const r = refs.current;
     const phone = state.current.L.mode === "mobile";
-    const fw = !reduced && r.canvas ? new Fireworks(r.canvas, phone) : null;
     const art = !reduced && r.artCanvas ? new ArtFx(r.artCanvas, state.current.cfg.art, phone) : null;
+    // The viewport canvas sizes to its own CSS box (fixed layer), never to innerHeight or the page (REQ-494).
+    const artRO = art && new ResizeObserver(() => art.resize(r.artCanvas.clientWidth, r.artCanvas.clientHeight));
+    if (artRO) artRO.observe(r.artCanvas);
     const cap = PARTICLE_CAP[state.current.L.mode];
     let mono = null;
     let R = null;
     let last = -1;
     let prevT = 0;
-    let raf = 0;
     let peak = 0;
     let flown = false;
     let liveCount = 0;
@@ -78,7 +79,8 @@ export function useJourney({ cfg, L, reduced, items, refs, apiRef, ambientRef, o
     let A = anchors();
     let layoutKey = null;
 
-    const countLive = () => (fw ? fw.count() : 0) + (art ? art.count() : 0);
+    let covered = false;
+    const countLive = () => (covered ? 0 : art ? art.count() : 0);
 
     const update = (s, force) => {
       const { L: l, reduced: red, cfg: c } = state.current;
@@ -86,16 +88,17 @@ export function useJourney({ cfg, L, reduced, items, refs, apiRef, ambientRef, o
       if (key !== layoutKey) {
         layoutKey = key;
         A = anchors();
-        if (fw) fw.resize(l.vw, l.vh);
-        if (art) art.resize(l.vw, l.vh);
         force = true;
       }
       if (!force && s === last) return;
       last = s;
       const vh = l.vh;
       if (r.names) r.names.style.transform = `translate3d(0,${(-s * (red ? 1 : NAMES_SPEED)).toFixed(1)}px,0)`;
-      if (r.toran) r.toran.style.transform = `translate3d(0,${(red ? -s : -clamp01(s / (0.28 * vh)) * 110).toFixed(1)}px,0)`;
-      if (r.sky) r.sky.style.opacity = (0.35 * clamp01(s / (0.25 * l.stripH))).toFixed(3);
+      // The scroll cue fades out on the first scroll and stays gone.
+      if (r.bottom && s > 2 && !r.bottom.classList.contains("is-gone")) r.bottom.classList.add("is-gone");
+      // One owner for the sky stack's fade, visibility and pause/play.
+      const B = window.__bootSky;
+      if (B && B.setSky) B.setSky(clamp01(1 - (s - l.skyFade) / vh));
       const { items: its } = state.current;
       for (let i = 0; i < its.length; i++) {
         const el = r.lanterns[i];
@@ -145,66 +148,43 @@ export function useJourney({ cfg, L, reduced, items, refs, apiRef, ambientRef, o
         });
         r.invitation.dataset.monogram = p >= 1 ? "complete" : p > 0 ? "drawing" : "idle";
       }
-      const amb = ambientRef.current;
-      if (amb && amb.on) {
-        const skyW = clamp01(1 - s / (l.dome - vh * 0.2));
-        const top = (s - l.offset) / l.k;
-        const bot = top + vh / l.k;
-        const [f0, f1] = c.art.forecourt;
-        const waterW = clamp01(Math.min(bot - f0, f1 + 400 - top) / (vh / l.k / 2));
-        amb.zones(skyW, waterW);
-        if (domeY < vh * 0.55 && domeY > 0) amb.dhol();
-      }
     };
 
+    // Journey (Lenis + parallax) and the .art-fx canvas both run on the shared scheduler. In lite mode the art canvas
+    // only runs once the sky stack is hidden, so the phone never has more than 2 live canvases.
+    const B = window.__bootSky;
+    const lite = !!(B && B.lite);
+    let artDt = 0.016;
+    let artTask = null;
     const loop = (t) => {
-      if (document.hidden) {
-        raf = 0;
-        return;
-      }
       const dt = prevT ? Math.min(0.05, (t - prevT) / 1000) : 0.016;
       prevT = t;
       if (lenisRef.current) lenisRef.current.raf(t);
       const s = window.scrollY;
       update(s, false);
-      const { L: l } = state.current;
-      liveCount = countLive();
-      const room = cap - liveCount;
-      if (art) art.frame(dt, s, l, room);
-      if (fw) {
-        const top = l.domeTip - s;
-        fw.frame(dt, { x: l.vw / 2, top }, top < l.vh * 0.98 && l.dome + 0.35 * l.tileH - s > 0, cap - countLive(), s);
-      }
-      liveCount = countLive();
+      // Under the opaque colour chapters the journey canvases are hidden: freeze them (no simulation, no draw).
+      covered = s >= coverRef.current;
+      artDt = dt;
+      if (artTask) artTask.setGate(!covered && !(lite && B.visible));
+      liveCount = covered ? 0 : countLive();
       if (liveCount > peak) peak = liveCount;
-      raf = requestAnimationFrame(loop);
     };
-    const onVis = () => {
-      if (document.hidden) {
-        if (ambientRef.current) ambientRef.current.pause();
-        return;
-      }
-      if (ambientRef.current) ambientRef.current.resume();
-      if (!raf) {
-        prevT = 0;
-        raf = requestAnimationFrame(loop);
-      }
-    };
-    document.addEventListener("visibilitychange", onVis);
-    raf = requestAnimationFrame(loop);
+    // journey first, so the art canvas always draws with this frame's scroll position
+    const task = addTask({ name: "journey", tick: loop });
+    if (art) artTask = addTask({ name: "art-fx", canvases: 1, gate: false, tick: () => art.frame(artDt, window.scrollY, state.current.L, cap - countLive()), onStop: () => art.clear() });
     apiRef.current = {
       update: (s) => update(s, true),
       lenis: () => lenisRef.current,
-      launch: (x, y) => fw && fw.launch(x, y, cap - countLive()),
       trail: (x, y) => art && art.addTrail(x, y, cap - countLive()),
       particles: () => ({ live: countLive(), peak, cap }),
-      running: () => raf !== 0,
+      running: () => task.isOn(),
     };
     return () => {
-      cancelAnimationFrame(raf);
-      document.removeEventListener("visibilitychange", onVis);
+      task.remove();
+      if (artTask) artTask.remove();
+      if (artRO) artRO.disconnect();
     };
-  }, [reduced, refs, apiRef, ambientRef, openedRef, L.mode]);
+  }, [reduced, refs, apiRef, openedRef, coverRef, L.mode]);
 
   return lenisRef;
 }

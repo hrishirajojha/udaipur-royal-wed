@@ -1,0 +1,14 @@
+{
+ "call": "cutout disco-a.png",
+ "endpoint": "fal-ai/birefnet/v2",
+ "params": {
+  "model": "General Use (Heavy)",
+  "operating_resolution": "2048x2048",
+  "refine_foreground": true,
+  "output_format": "png"
+ },
+ "returned_size": [
+  2048,
+  2048
+ ]
+}

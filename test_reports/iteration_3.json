@@ -1,0 +1,31 @@
+{
+  "summary": "OPENING v5 frontend test (Playwright, chromium headless) at 390x844 mobile-touch, 360/390 phone widths and 1470x800 desktop. 47/49 automated checks pass; the 2 'failures' (venue one-line) were a test artifact: 2 client rects = 2 React text nodes on the same line, so the venue really is on one line. Verified: no gate, open button, 'Click to open', 'Skip intro' or .toran; page scrolls straight away (CDP touch swipe gives scrollY 285, wheel gives 389); greeting 'Dear Priya & family' ('Dear Guest' with no guest); SCROLL TO ENTER cue and 'Tap the sky' hint visible; sound toggle 16px from bottom-right, sound().on false; sky() running:true; lanterns [17,8] on phone and [30,14] on desktop (auto-quality kicked in, which is expected in headless: quality() gave {fps:34,far:17,reduced:true} on phone and {fps:8,far:30,reduced:true} on desktop); 0 SVG lantern nodes and 25-32 img.sprite-lantern; fireworks.js sha256 matches; 3 touch swipes in a row and a 60px desktop drag gave taps 0 and no flash; a 450ms long-press does not launch; first tap gives taps 1 and exactly one .shutter-flash, removed after 220ms; second tap gives taps 2 with no new flash; reduced motion gives taps 1 with 0 flashes; scroll cue gets 'is-gone'; guest lantern 'Priya' in gold Pinyon Script is on screen at dome-0.55vh ('With love' with no guest); #mehendi, #reception and #haldi land on the right chapter on mobile and desktop, #nope stays at scrollY 0; finale reaches phase 3 with the share card and exactly 1 more flash (2 in total); countdown ticking, 5 event cards, 5 chapters, peacock present; ICS download has 5 VEVENTs; WhatsApp opens a wa.me link with the guest URL; JS-disabled static boot frame shows sky, names and date; no console errors; /api/openapi.json returns 200. Problem found: the Reception background art /chapters/bg/reception.webp has hard straight streaks and a seam baked into the image.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Reception chapter background (/chapters/bg/reception.webp)", "issue": "The source image has thin hard straight lines baked in. Horizontal bright streaks are at image rows ~656, ~765 and ~834 of 1920x1080, and there is a 1px dark vertical seam at image x~1328 in the sky. On desktop 1470x800 (#reception) this shows as a 1px vertical line at page x~1041, y 250-350, above the right side of the palace, plus a horizontal light line at y~363 across the palace roofline. On phone 390x844 the horizontal streaks are clearly visible across the sky above the hills (y~380-450). The canvas is not the cause: hiding it changes nothing. This conflicts with the carry-over 'no visible rectangular hard edges'. The palace.webp radial mask itself looks soft.", "selector": ".bd-reception img.bd-img", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Reception chapter, phone 390", "issues": ["The when-line breaks inside the time: 'Sun 14 Feb · 9:00 PM–1:00' / 'AM · Lake Terrace'. The venue stays on one line as required, but the time range should be nowrap too (wrap each ' · ' part in its own nowrap span, not just the venue)."]},
+      {"screen": "No-JS boot frame", "issues": ["The <noscript> message 'You need to enable JavaScript...' is default black serif text on the dark navy sky, which is almost unreadable. Only matters with JS disabled."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/opening_v5_test.py", "/app/tests/opening_v5_extras.py", "/app/tests/venue_check.py", "/app/tests/recep_check.py", "/app/tests/recep_mobile.py"],
+  "action_items": [
+    "Clean the horizontal streaks (rows ~656/765/834) and the vertical seam (x~1328) out of /chapters/bg/reception.webp, or mask/feather them, so the Reception scene has no hard straight edges on desktop or phone",
+    "Optional: make each part of .ch-when nowrap (not only .ch-venue) so '1:00 AM' doesn't split on phones",
+    "Optional: style the <noscript> text in index.html (light colour)"
+  ],
+  "critical_code_review_comments": [
+    "OpeningSky: burstListener runs drawImage + getImageData on every 2nd frame while sound is on (willReadFrequently is set). That is fine, but it keeps running under auto-quality reduced mode. Consider throttling it when quality.reduced is true.",
+    "Invite.jsx: requestGyro is wired both in the global first click/touchend listener and in firstTapShutterOnce. It is harmless, but it is a duplicate permission path.",
+    "Invite.jsx still renders the wrapper as <div class='gate' data-testid='gate'> although the gate is gone. Naming leftover only, no functional effect."
+  ],
+  "updated_files": ["/app/tests/opening_v5_test.py", "/app/tests/opening_v5_extras.py", "/app/tests/venue_check.py", "/app/tests/recep_check.py", "/app/tests/recep_edges.py", "/app/tests/recep_mobile.py"],
+  "success_rate": {"backend": "N/A (openapi 200)", "frontend": "~96% (all requested behaviours pass; 1 visual carry-over issue on Reception)"},
+  "seed_data_creation": "None. The finale wish 'TEST_ Rooftop chai at sunrise' was stored only in the throwaway browser context's localStorage. Nothing was written to the server.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: python /app/tests/opening_v5_test.py [mob|desk|misc] and python /app/tests/opening_v5_extras.py. The flash is counted with a MutationObserver added via an init script. Swipes are driven with CDP Input.dispatchTouchEvent. Auto-quality always reduces lanterns in headless runs (low FPS), so [17,8] and [30,14] are accepted. The venue_one_line check in opening_v5_test.py over-counts because getClientRects gives 2 rects per span (2 text nodes); use venue_check.py, which compares rect tops (all on the same top). Screenshots are in /app/test_reports/opening_v5/. Pass 2 was not tested, as requested."
+}

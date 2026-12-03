@@ -1,0 +1,22 @@
+{
+ "call": "world haldi a",
+ "endpoint": "fal-ai/nano-banana-pro/edit",
+ "seed": 5101,
+ "prompt": "Using the reference image only as the painting-style reference (same painted brushwork, clean crisp edges, clear light and shadow shapes, the same level of rich architectural detail and the same warm illustrated look), create a brand-new image; do not copy its subject or composition. Full-bleed painted plate, edge to edge, no border, no frame, no typography, no UI. One tall vertical painting seen straight on, the camera tilting straight down the same scene; the key subject is exactly centred left to right. A Rajasthani palace courtyard on a sunlit wedding morning for a haldi celebration, bright golden morning light. Vertical layout from top to bottom: 0-18%: a soft warm pale-gold morning sky seen through a dense canopy of hanging marigold strings in orange and yellow, sun rays slanting through; 18-45%: carved ivory sandstone courtyard walls and scalloped arches draped in flowing yellow and marigold-orange fabric, garlands of marigolds, a central arch on the axis; 45-80%: the open marble courtyard floor scattered with marigold petals; on the centre axis a large polished brass urn piled high with yellow turmeric paste and marigold heads, on a low carved platform; around it banana-leaf plates holding small brass bowls of turmeric paste, low floor cushions and bolsters in yellow and white, more brass urns of marigolds on both sides; in the right third of the courtyard under an arch, an open empty patch of marble floor with nothing on it; 80-100%: the marble floor softly fades into a plain flat warm ivory colour (#F7EBD3) with no detail at the very bottom. Palette of turmeric yellow, marigold orange, ivory and fresh leaf green. Cheerful, sunny, joyful. Absolutely no people, no faces, no hands, no figures, no text or lettering, no deity figures or statues, no religious symbols, no crescent moons, no star shapes (also none in lattice or patterns), no diyas or oil lamps, no lanterns in the sky.",
+ "params": {
+  "aspect_ratio": "9:16",
+  "resolution": "4K",
+  "seed": 5101,
+  "num_images": 1,
+  "output_format": "png"
+ },
+ "references": [
+  "crop (300,2500)-(1500,4700) of the LIVE main strip /strip/, resized to 1024 wide"
+ ],
+ "returned_size": [
+  3072,
+  5504
+ ],
+ "secs": 66,
+ "at": "2026-12-02T15:34:32Z"
+}

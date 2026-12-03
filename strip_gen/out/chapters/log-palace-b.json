@@ -1,0 +1,22 @@
+{
+ "call": "chapter palace b",
+ "endpoint": "fal-ai/nano-banana-pro/edit",
+ "seed": 6502,
+ "prompt": "Create a brand-new image. Do not reuse or keep any part of the first image: it is only a painting-style reference. Using it only for style (the same lavish painted brushwork, fine detail, warm gold light, rich marigold and rose decoration, clean crisp edges), paint a grand ivory Rajasthani lake palace at night seen across a calm lake: domes, chhatri pavilions and scalloped arcades with hundreds of glowing warm amber windows, the palace occupying the middle band of the image, its golden lights reflected as long shimmering reflections in the dark indigo lake water that fills the lower 40% of the image to the bottom edge. The SKY above the palace is one single flat pure magenta colour #FF00FF with nothing in it: no moon, no stars, no clouds, no fireworks, no lanterns. Only ONE palace, its silhouette crisp against the flat magenta with no glow, no haze, no mist and no halo in the sky. Absolutely no people, no faces, no hands, no figures, no text, no letters or numbers, no deity figures or statues, no religious symbols, no crescent moons, no star shapes, no sparkles or lens flares, no diyas or oil lamps. Clean crisp edges, no shadow on the background.",
+ "params": {
+  "aspect_ratio": "4:3",
+  "resolution": "2K",
+  "seed": 6502,
+  "num_images": 1,
+  "output_format": "png"
+ },
+ "references": [
+  "crop (300,2500)-(1500,4700) of the LIVE main strip /strip/, resized to 1024 wide"
+ ],
+ "returned_size": [
+  2400,
+  1792
+ ],
+ "secs": 40,
+ "at": "2026-12-02T16:09:04Z"
+}

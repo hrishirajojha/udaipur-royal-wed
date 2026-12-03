@@ -13,7 +13,7 @@ export function buildIcs(config) {
   const now = stamp();
   const events = config.events.map((e) => [
     "BEGIN:VEVENT",
-    `UID:${e.id}-2027@kabir-weds-ira`,
+    `UID:${e.id}-2027@vihaan-weds-tara`,
     `DTSTAMP:${now}`,
     `DTSTART;TZID=${tz}:${local(e.start)}`,
     `DTEND;TZID=${tz}:${local(e.end)}`,
@@ -24,7 +24,7 @@ export function buildIcs(config) {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Kabir & Ira//Invitation//EN",
+    "PRODID:-//Vihaan & Tara//Invitation//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VTIMEZONE",
@@ -51,7 +51,7 @@ export function downloadIcs(config) {
     return;
   }
   a.href = url;
-  a.download = "kabir-ira-celebrations.ics";
+  a.download = "vihaan-tara-celebrations.ics";
   document.body.appendChild(a);
   a.click();
   a.remove();

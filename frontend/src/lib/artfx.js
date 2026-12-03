@@ -1,16 +1,7 @@
-// Canvas layers drawn in strip-art pixel space (1792-wide art): fairy lights, fountain, gold dust, petal rain, cursor petals.
+// Viewport canvas (.art-fx): fountain, gold dust, petal rain, cursor petals. Fairy lights live on the strip (fairylights.js).
 const TAU = Math.PI * 2;
 const PETAL_COLORS = ["#F2A93B", "#E8892B", "#F7C35A", "#C2406F", "#E86A9A"];
 const rand = (a, b) => a + Math.random() * (b - a);
-
-const catenary = ([x1, y1, x2, y2, sag], step) => {
-  const len = Math.hypot(x2 - x1, y2 - y1);
-  const n = Math.max(4, Math.round(len / step));
-  return Array.from({ length: n + 1 }, (_, i) => {
-    const t = i / n;
-    return { x: x1 + (x2 - x1) * t, y: y1 + (y2 - y1) * t + sag * 4 * t * (1 - t), ph: Math.random() * TAU, sp: rand(1.2, 3.4), hue: Math.random() };
-  });
-};
 
 export class ArtFx {
   constructor(canvas, A, phone) {
@@ -18,7 +9,6 @@ export class ArtFx {
     this.g = canvas.getContext("2d");
     this.A = A;
     this.phone = phone;
-    this.strings = A.lights.map((s) => catenary(s, 30));
     this.dust = Array.from({ length: phone ? 22 : 56 }, () => ({ x: Math.random(), y: Math.random(), vx: rand(-6, 6), vy: rand(-10, -3), r: rand(0.6, 1.6), ph: Math.random() * TAU }));
     this.drops = [];
     this.rings = [];
@@ -28,6 +18,10 @@ export class ArtFx {
     this.settled = [];
     this.trail = [];
     this.t = 0;
+  }
+
+  clear() {
+    if (this.w) this.g.clearRect(0, 0, this.w, this.h);
   }
 
   resize(w, h) {
@@ -77,30 +71,7 @@ export class ArtFx {
     const Y = (ay) => oy + ay * k;
     const onScreen = (a, b) => Y(b) > -40 && Y(a) < this.h + 40;
     g.clearRect(0, 0, this.w, this.h);
-
-    // Fairy lights
     g.globalCompositeOperation = "lighter";
-    this.strings.forEach((bulbs) => {
-      const ys = bulbs.map((b) => b.y);
-      if (!onScreen(Math.min(...ys), Math.max(...ys))) return;
-      g.strokeStyle = "rgba(60,36,20,0.55)";
-      g.lineWidth = Math.max(0.6, 1.4 * k);
-      g.beginPath();
-      bulbs.forEach((b, i) => (i ? g.lineTo(X(b.x), Y(b.y)) : g.moveTo(X(b.x), Y(b.y))));
-      g.stroke();
-      bulbs.forEach((b) => {
-        const tw = 0.45 + 0.55 * Math.max(0, Math.sin(this.t * b.sp + b.ph)) ** 3;
-        const r = Math.max(1.1, 3.2 * k);
-        g.fillStyle = `rgba(255,${b.hue > 0.7 ? 170 : 206},${b.hue > 0.7 ? 120 : 130},${0.16 * tw})`;
-        g.beginPath();
-        g.arc(X(b.x), Y(b.y) + r, r * 3.2, 0, TAU);
-        g.fill();
-        g.fillStyle = `rgba(255,236,190,${0.55 + 0.45 * tw})`;
-        g.beginPath();
-        g.arc(X(b.x), Y(b.y) + r, r, 0, TAU);
-        g.fill();
-      });
-    });
 
     // Fountain: droplet arcs, ripple rings, petals on the pool
     const F = A.fountain;

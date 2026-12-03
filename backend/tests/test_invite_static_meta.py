@@ -1,4 +1,4 @@
-# Static HTML OG/Twitter meta + openapi reachability for the Kabir & Ira invite
+# Static HTML OG/Twitter meta + openapi reachability for the Vihaan & Tara invite
 import os
 import re
 import requests
@@ -13,7 +13,7 @@ def _meta(html, key):
 
 def test_og_meta():
     html = requests.get(f"{BASE_URL}/?guest=Priya", timeout=20).text
-    assert _meta(html, "og:title") == "Kabir &amp; Ira · 12-14 Feb 2027 · Udaipur"
+    assert _meta(html, "og:title") == "Vihaan &amp; Tara · 12-14 Feb 2027 · Udaipur"
     assert _meta(html, "og:description") == "You're invited to three days of colour, music and celebration by the lake."
     assert _meta(html, "twitter:card") == "summary_large_image"
     img = _meta(html, "og:image")

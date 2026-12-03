@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vihaan &amp; Tara finale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Italiana&family=Pinyon+Script&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+/* VOICE: joyous, glowing, intimate end of the celebration
+   IDEA: a glowing ivory palace arch that holds your wish, under a sky full of lanterns and fireworks
+   PICTURE: dusk-to-amber sky, lantern swarm, fireworks, sparkling arch card with a marigold garland
+   COLOUR and TYPE: indigo > plum > rani pink > amber; ivory card, plum text, gold foil; Pinyon names, Italiana, Tenor, Cormorant
+   LAYOUT: one centred arch card, closing line and footer close below; no empty gaps */
+:root{--plum:#3A1F4F;--gold:#E8B95A;--ivory:#F7EBD3;--rani:#C2406F}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#141C4A;color:var(--ivory);overflow-x:clip}
+body{font:17px/1.55 "Cormorant Garamond",Georgia,serif}
+
+.finale{position:relative;overflow:hidden;padding:12vh 16px 4vh;
+  background:linear-gradient(180deg,#141C4A 0%,#2A1E55 22%,#4A2156 45%,#8A2F5E 70%,#D46A47 88%,#F0A04B 100%)}
+@media (max-width:600px){.finale{padding-top:8vh}}
+.layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.twinkles i{position:absolute;border-radius:50%;background:#fff;opacity:.2;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
+.horizon{position:absolute;left:0;right:0;bottom:0;height:22%;pointer-events:none;
+  background:radial-gradient(60% 100% at 50% 100%,rgba(255,190,110,.55),rgba(255,140,80,0) 70%)}
+
+/* the arch card: the curve is a true semicircle of the card's own width, and the content starts below it */
+.arch{--w:min(560px,92vw);position:relative;z-index:3;width:var(--w);margin:0 auto;
+  border-radius:calc(var(--w) / 2) calc(var(--w) / 2) 22px 22px;
+  padding:calc(var(--w) * .30) clamp(22px,6vw,48px) 34px;text-align:center;color:var(--plum);
+  background:radial-gradient(120% 70% at 50% 0%,#FFF8EA 0%,#F7EBD3 45%,#EFD6AA 100%);
+  box-shadow:0 0 0 2px #C9A24B,0 0 0 7px rgba(201,162,75,.0),0 0 0 8px #C9A24B,0 30px 80px rgba(20,10,40,.55),0 0 90px rgba(255,190,110,.35)}
+.arch::before{content:"";position:absolute;inset:12px;border-radius:inherit;border:1px solid rgba(160,120,50,.55);pointer-events:none}
+.garland{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none;overflow:visible}
+.glints{position:absolute;inset:-6px;pointer-events:none;border-radius:inherit}
+.glints b{position:absolute;width:7px;height:7px;margin:-3.5px;border-radius:50%;
+  background:radial-gradient(circle,#fff 0 25%,rgba(255,215,140,.9) 40%,rgba(255,200,120,0) 70%);
+  animation:glint 2.4s ease-in-out infinite;opacity:0}
+@keyframes glint{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.6)}}
+
+.kicker{font:13px "Tenor Sans",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#8A5A1E;margin:0}
+.names{margin:6px 0 4px;font:400 clamp(46px,11vw,76px)/1.05 "Pinyon Script",cursive;
+  background:linear-gradient(100deg,#8E5F14 0%,#C9922E 30%,#F2CF7A 45%,#C9922E 60%,#8E5F14 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s linear infinite}
+@keyframes foil{from{background-position:120% 0}to{background-position:-120% 0}}
+.sub{margin:0 auto 22px;max-width:30ch;font-style:italic;font-size:18px;color:#5B3A5E}
+label{display:block;font:12px "Tenor Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#8A5A1E;margin-bottom:8px}
+.field{position:relative}
+input{width:100%;height:54px;border-radius:14px;border:1.5px solid #D8B876;background:#fff;padding:0 16px;
+  font:400 18px "Cormorant Garamond",serif;color:var(--plum);outline:none;transition:box-shadow .2s,border-color .2s}
+input::placeholder{color:#9B8496;font-style:italic}
+input:focus{border-color:#C9A24B;box-shadow:0 0 0 4px rgba(232,185,90,.35)}
+.count{text-align:right;font:12px "Tenor Sans",sans-serif;color:#8A6E7E;margin:6px 2px 16px}
+.btn{position:relative;overflow:hidden;width:100%;height:58px;border:0;border-radius:999px;cursor:pointer;
+  font:15px "Tenor Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--plum);
+  background:linear-gradient(180deg,#F8D57E 0%,#F2B54F 55%,#E8892B 100%);
+  box-shadow:0 8px 24px rgba(232,137,43,.45),0 0 0 1px rgba(160,100,20,.35) inset,0 2px 0 rgba(255,255,255,.6) inset;transition:transform .15s,filter .2s}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);animation:sheen 3.2s ease-in-out infinite}
+@keyframes sheen{0%,55%{left:-60%}100%{left:130%}}
+.btn:active{transform:translateY(2px)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.idle{filter:saturate(.85) brightness(.97)}
+.note{margin:14px 0 0;font-style:italic;font-size:16px;color:#6B5070}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+.closing{position:relative;z-index:3;text-align:center;margin-top:6vh}
+.closing p{margin:0;font:400 clamp(34px,6vw,62px)/1.15 "Pinyon Script",cursive;
+  background:linear-gradient(100deg,#E8B95A,#FFF1C1 45%,#E8B95A);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 30px rgba(255,200,120,.25)}
+.closing a{display:inline-block;margin-top:3vh;font:13px "Tenor Sans",sans-serif;letter-spacing:.2em;color:#FFE3A6;text-decoration:none;border-bottom:1px solid rgba(255,227,166,.6);padding:10px 0}
+.myl{position:absolute;z-index:4;left:50%;width:70px;height:92px;margin-left:-35px;pointer-events:none;transition:transform 4.5s cubic-bezier(.3,.1,.2,1),opacity 4.5s}
+.myl span{position:absolute;left:0;right:0;top:34px;text-align:center;font:22px "Pinyon Script",cursive;color:#5A1E1E}
+@media (prefers-reduced-motion:reduce){.names,.btn::after,.glints b,.twinkles i{animation:none}}
+</style>
+</head>
+<body>
+<section class="finale" id="finale">
+  <div class="layer twinkles" id="tw" aria-hidden="true"></div>
+  <canvas class="layer" id="lan" aria-hidden="true"></canvas>
+  <canvas class="layer" id="fw" aria-hidden="true"></canvas>
+  <div class="horizon" aria-hidden="true"></div>
+
+  <form class="arch" id="card" autocomplete="off">
+    <svg class="garland" id="garland" aria-hidden="true"></svg>
+    <div class="glints" id="glints" aria-hidden="true"></div>
+    <p class="kicker">Send a wish to</p>
+    <h2 class="names">Vihaan &amp; Tara</h2>
+    <p class="sub">Write a few words and set your lantern free over the lake.</p>
+    <label for="wish">Your wish</label>
+    <div class="field"><input id="wish" maxlength="80" placeholder="Write a wish for the couple"></div>
+    <div class="count" id="count">0/80</div>
+    <button class="btn idle" id="go" type="submit">Release your lantern</button>
+    <p class="note">Your wish stays on your phone.</p>
+  </form>
+
+  <div class="closing">
+    <p>Two people. One very long celebration.</p>
+    <a href="https://app.emergent.sh/?utm_source=viral_build&amp;utm_medium=organic_viral_build" target="_blank" rel="noopener">Made with Emergent. Build yours in minutes</a>
+  </div>
+</section>
+
+<script src="fireworks.js"></script>
+<script>
+{
+const card = document.getElementById('card'), sec = document.getElementById('finale');
+/* twinkles: random round dots */
+const tw = document.getElementById('tw'); let h = '';
+for (let i = 0; i < 70; i++) { const s = (Math.random() * 2.2 + 0.8).toFixed(1);
+  h += `<i style="left:${(Math.random()*100).toFixed(2)}%;top:${(Math.random()*70).toFixed(2)}%;width:${s}px;height:${s}px;animation-delay:${(Math.random()*3).toFixed(2)}s"></i>`; }
+tw.innerHTML = h;
+
+/* garland of marigolds + roses along the arch curve, and gold glints on the border */
+function dress() {
+  const w = card.offsetWidth, r = w / 2, g = document.getElementById('garland');
+  g.setAttribute('viewBox', `0 0 ${w} ${r}`); g.style.height = r + 'px';
+  let s = '';
+  const n = Math.round(w / 22);
+  for (let i = 0; i <= n; i++) {
+    const a = Math.PI + (i / n) * Math.PI, rr = r - 2;
+    const x = r + Math.cos(a) * rr, y = r + Math.sin(a) * rr;
+    if (y > r * 0.62) continue;
+    const rose = i % 4 === 2, col = rose ? '#C2406F' : (i % 2 ? '#F2A93B' : '#E8892B'), rad = rose ? 7 : 8.5;
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad}" fill="${col}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rad*.45).toFixed(1)}" fill="${rose?'#E36A95':'#FFD27A'}"/>`;
+    if (i % 3 === 0) s += `<ellipse cx="${(x+Math.cos(a+1.4)*11).toFixed(1)}" cy="${(y+Math.sin(a+1.4)*11).toFixed(1)}" rx="7" ry="3" fill="#4F7A2E" transform="rotate(${(a*57.3+90).toFixed(0)} ${(x+Math.cos(a+1.4)*11).toFixed(1)} ${(y+Math.sin(a+1.4)*11).toFixed(1)})"/>`;
+  }
+  g.innerHTML = s;
+  const gl = document.getElementById('glints'); let b = '';
+  for (let i = 0; i < 16; i++) {
+    const t = Math.random();
+    let x, y;
+    if (t < 0.6) { const a = Math.PI + Math.random() * Math.PI; x = r + Math.cos(a) * (r + 4); y = r + Math.sin(a) * (r + 4); }
+    else { x = Math.random() < .5 ? -2 : w + 2; y = r + Math.random() * (card.offsetHeight - r); }
+    b += `<b style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;animation-delay:${(Math.random()*2.4).toFixed(2)}s"></b>`;
+  }
+  gl.innerHTML = b;
+}
+new ResizeObserver(dress).observe(card);
+
+/* lantern swarm (same sprite as the opening) */
+function sprite(w){const h=Math.round(w*1.3),c=document.createElement('canvas');c.width=w*2;c.height=h*2;const g=c.getContext('2d'),cx=w,cy=h*1.05;
+  const gl=g.createRadialGradient(cx,cy,0,cx,cy,w);gl.addColorStop(0,'rgba(255,180,80,.55)');gl.addColorStop(1,'rgba(255,120,60,0)');g.fillStyle=gl;g.fillRect(0,0,c.width,c.height);
+  const bx=w*.5,by=h*.55,bw=w,bh=h,bd=g.createRadialGradient(cx,by+bh*.6,2,cx,by+bh*.55,bw*.75);
+  bd.addColorStop(0,'#fff1c4');bd.addColorStop(.35,'#ffb347');bd.addColorStop(.8,'#e0603a');bd.addColorStop(1,'#a8324a');g.fillStyle=bd;g.beginPath();
+  g.moveTo(bx+bw*.18,by);g.lineTo(bx+bw*.82,by);g.quadraticCurveTo(bx+bw*1.02,by+bh*.55,bx+bw*.86,by+bh);g.lineTo(bx+bw*.14,by+bh);g.quadraticCurveTo(bx-bw*.02,by+bh*.55,bx+bw*.18,by);g.fill();
+  g.fillStyle='#d9a441';g.fillRect(bx+bw*.2,by-bh*.05,bw*.6,bh*.07);return c;}
+const lc=document.getElementById('lan'),lx=lc.getContext('2d');let LW=0,LH=0;
+const phone=innerWidth<700, L=[];
+for(let i=0;i<(phone?18:34);i++){const w=Math.round(8+Math.random()**1.6*(phone?34:50));L.push({w,s:sprite(w),x:Math.random(),y:Math.random()*1.1,v:(.25+Math.random()*.5)*(.5+w/50),ph:Math.random()*6.3,a:.55+Math.random()*.45});}
+function lsize(){const d=Math.min(devicePixelRatio||1,phone?1:1.5);LW=lc.clientWidth;LH=lc.clientHeight;lc.width=LW*d;lc.height=LH*d;lx.setTransform(d,0,0,d,0,0);}
+new ResizeObserver(lsize).observe(lc);lsize();
+let on=true;
+function lloop(t){requestAnimationFrame(lloop);if(!on||!LW)return;lx.clearRect(0,0,LW,LH);
+  for(const o of L){o.y-=o.v/LH;if(o.y<-.15){o.y=1.1;o.x=Math.random();}const w=o.s.width/2;lx.globalAlpha=o.a*(.85+.15*Math.sin(t/180+o.ph*5));
+  lx.drawImage(o.s,o.x*LW+Math.sin(t/1600+o.ph)*8-w,o.y*LH,w*2,o.s.height);}}
+requestAnimationFrame(lloop);
+
+/* fireworks: calmer than the opening, big salvo on release */
+const fw = RoyalFireworks.mount(document.getElementById('fw'), phone
+  ? { maxParticles: 600, trailScale: 0.7, maxDpr: 1, smoke: false, glow: false, interval: [1600, 3000], openingSalvo: 1, minY: 0.06, maxY: 0.3, titleBottom: 0 , interactive:false}
+  : { interval: [1600, 3000], openingSalvo: 2, minY: 0.06, maxY: 0.3, titleBottom: 0, interactive:false });
+new IntersectionObserver(([e]) => { on = e.isIntersecting; on ? fw.play() : fw.pause(); }).observe(sec);
+
+/* wish */
+const inp = document.getElementById('wish'), cnt = document.getElementById('count'), go = document.getElementById('go');
+inp.addEventListener('input', () => { cnt.textContent = inp.value.length + '/80'; go.classList.toggle('idle', !inp.value.trim()); });
+card.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!inp.value.trim()) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); inp.focus(); return; }
+  const lan = document.createElement('div'); lan.className = 'myl';
+  const s = sprite(70); s.style.cssText = 'width:70px;height:91px;position:absolute;inset:0'; lan.appendChild(s);
+  const sp = document.createElement('span'); sp.textContent = 'Priya'; lan.appendChild(sp);
+  lan.style.top = (card.offsetTop + 10) + 'px'; sec.appendChild(lan);
+  requestAnimationFrame(() => requestAnimationFrame(() => { lan.style.transform = `translateY(${-(card.offsetTop + 200)}px) translateX(${(Math.random()*60-30)|0}px)`; lan.style.opacity = '0'; }));
+  setTimeout(() => lan.remove(), 5000);
+  fw.salvo(5);
+  try { localStorage.setItem('vt-wish', inp.value.trim()); } catch (_) {}
+  go.textContent = 'Your lantern is flying'; go.disabled = true;
+});
+}
+</script>
+</body>
+</html>

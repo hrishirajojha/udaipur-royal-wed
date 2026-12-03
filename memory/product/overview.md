@@ -43,11 +43,16 @@ One cinematic, scroll-driven page that feels like walking into a fictional Rajas
 - **Phase 1 (v2 REBUILD, user direction): The Painted Strip Journey.** One continuous AI-painted 1792x6720 strip (sky → dome → facade → courtyard → teal carpet; fal.ai FLUX.2 [pro] text-to-image + outpaint, Emergent Universal Key, user reviews tiles before wiring), native Lenis scroll with rAF parallax, 3-layer SVG lanterns + guest-name lantern, dome fireworks, courtyard petals, sky deepening overlay, gold arch monogram drawn on the carpet, seamless teal invitation. Replaces F-3, F-5..F-9 (plates, pinned journey, wipes, ripple, plate finish are retired; old plates m1–d3 not used in the scroll). Pulls forward from phase 2: the journey lanterns (F-14 depth layers), a guest-name lantern, fireworks around the dome (F-16) and courtyard petals (F-17). Keeps F-1, F-2, F-4, F-10..F-13. Docs: [phase1/requirement.md](phase1/requirement.md), [phase1/journeys.md](phase1/journeys.md)
 - **USER RE-PLAN (big creative pass), 3 stages with a stop after each:**
   - **Stage A (phase 1 v3): The main journey, made lavish.** Real FLUX strip wired in; detail layers: toran, fairy lights, parakeets, mirror glints, gold dust, tap fireworks, peacock, fountain, rangoli, petal rain, cursor glow; sound toggle (off by default). Spec: phase1/requirement.md "STAGE A (v3)".
-  - **Stage B (phase 2): Event worlds.** Cards become doors (shared-element zoom, URL hash), a common world spine, Haldi "Golden Hour" and Mehendi "The Hidden Name".
+  - **Stage B (phase 2): Event worlds.** Cards become doors (shared-element zoom, URL hash), a common world spine, Haldi "Golden Hour" and Mehendi "The Hidden Name". Docs: [phase2/requirement.md](phase2/requirement.md), [phase2/journeys.md](phase2/journeys.md). Stage A APPROVED by the user (real-phone check passed).
   - **Stage C (phase 3): Sangeet, The Wedding, Reception worlds.** Reception photo-booth card, end-of-film footer.
   - Folded into Stage A: OG/Twitter link previews (new copy), WhatsApp share button, countdown on gold arches, all-events 'Save the dates' .ics.
   - **Stage D (phase 4, after C):** Meet the couple (two arch frames with K / I, bios, closing line; placed after the invitation intro, before the cards), Venue + warm-styled Leaflet map with gold pin, 'Get directions', 'Nearest airport: Udaipur (UDR)' (after the cards), Wish lantern on the journey sky (ivory card, 80 chars, local only).
   - DROPPED: gallery (F-22).
+- **USER RE-PLAN #2 (after Stage A sign-off): scroll chapters instead of event worlds.** Stage B (event worlds / card doors) was cancelled before sign-off and is being removed; Stage C and Stage D are replaced:
+  - **Pass 1 (phase 2 v2):** card click smooth-scrolls to its chapter; five pinned colour chapters with painted transparent hero objects (urn, line-art palm with henna, dhol + disco ball, vintage car, night palace); wish-lantern finale (local only) + 1080x1920 share card; closing line + footer. Docs: [phase2/requirement.md](phase2/requirement.md), [phase2/journeys.md](phase2/journeys.md)
+  - **Pass 2 (phase 3):** "How it started" (bios intro with K/I arches, then 4 sideways painted vignettes) between the invitation and the cards; a painted Udaipur map whose gold route draws from UDR to the palace pin, with "Get directions", "Nearest airport: Udaipur (UDR)" and "Save the dates", after the Reception chapter.
+  - DROPPED: event worlds, Meet-the-couple frames, live Leaflet map, gallery.
+- **Current round (phase 2 doc, REQ-454..REQ-532):** Opening v6/v7 (one sticky sky, no smear), fireworks v5, rename to **Vihaan & Tara** (#VihaanWedsTara, "V & T"), mobile performance overhaul + Lighthouse measurement (pod production build, then the deployed URL), "Now Playing" music player, Finale v2. Pass 2 is ON HOLD.
 - **(Original, superseded by the re-plan) Phase 2: Live Magic & Sound.** Gyro/mouse tilt parallax on the lanterns, tap-to-wish lantern (F-15), bigger-on-tap fireworks, twinkles, audio bed + toggle (F-18), performance guards (F-19).
 - **Phase 3: The Rest of the Invite + Final QA.** Couple, map, gallery, countdown, .ics, share, OG meta, footer, 4-viewport QA. Delivers F-20 to F-28.
 
@@ -69,7 +74,8 @@ One cinematic, scroll-driven page that feels like walking into a fictional Rajas
 | Map (phase 3) | Leaflet + OpenStreetMap tiles | none |
 | Directions (phase 3) | Google Maps link to 24.5764,73.6835 | none |
 | Share (phase 3) | WhatsApp share link (wa.me / api.whatsapp.com) | none |
-| Audio | Web Audio API synthesis; optional `/audio/bed.mp3` placeholder (creator supplies later) | none |
+| Audio | Licensed track "Kabira (Encore)" (user holds the licence): /audio/kabira-encore.m4a + .mp3, Media Session artwork /audio/vinyl-artwork-512.png; "Now Playing" player replaces the sound toggle and the synthesised ambient bed (Web Audio synth kept only for effect sounds: thumps, shutter, dhol) | none |
+| Fireworks | User-supplied RoyalFireworks v5 (vendor/fireworks.js, unedited) | none |
 | Calendar (phase 3) | Client-generated .ics | none |
 Frontend-only experience; backend stays the template default (no DB data needed). `/api/openapi.json` must stay reachable.
 

@@ -266,3 +266,70 @@ Q-23 Tag: Visual.ArtAlignment  (breaks: cosmetic)
   - REQ-230 [always] The system shall join the halves exactly on the steps band, blending the overlap over ≥150px, with the axis at the exact centre in both.
   - REQ-231 [unwanted] If the seam is still visible after 2 tries, then the system shall stop and show the attempts.
 - REQ-232 [always] The system shall log every call (endpoint, prompt, seed, parameters, returned size) in /strip-review/prompts.json.
+
+## Stage A decisions (user)
+- REQ-233 [always] The system shall keep the slow gold sheen on the countdown arches and celebration cards (approved).
+- REQ-234 [always] The system shall keep the faint 25% gold dust drifting over the teal invitation page, with the teal seam still delta 0 when sampled outside specks (approved).
+- REQ-235 [always] The system shall re-roll the Nano Banana Pro strip ONCE (forecourt ~22% with the fountain standing clear of the steps on open marble, fountain ~40% of width, warmer dusk with more glowing amber windows), keeping seed 3101 as backup.
+- REQ-236 [event] When the re-roll is done, the system shall wire in whichever strip better meets the shares and the 100% QC, keeping both on /strip-review/ side by side for a one-word user swap (interpreted: the user skipped notes, so the default applies).
+- REQ-237 [always] The system shall re-anchor all art-aligned layers (fairy-light towers, parakeet path, glints on the facade, peacock railing, fountain droplets and pool, rangoli on the carpet edges, petal settle zone) to the wired painting.
+- REQ-238 [always] The system shall re-render the 1200x630 og:image from the wired painting's top with the names.
+- REQ-239 [always] The system shall delete the placeholder strip once the real one is wired in.
+
+# Opening v5 — gate removed, real sky, reference layers (user request; supersedes REQ-149, REQ-150, REQ-19..REQ-25 gate/lock/shutter, REQ-145/181/182 old fireworks, REQ-174/175 toran-on-first-screen pending confirmation)
+Reference: user-supplied /tmp/sky/opening-sky-reference.html + fireworks.js (sha256 recorded below). Match the reference.
+- REQ-386 [always] The system shall make the page scrollable immediately on load, with no "Click to open" button, no "Skip intro" and no scroll lock.
+- REQ-387 [always] The system shall show at the bottom of the first screen the guest pill (greeting rules unchanged) and "SCROLL TO ENTER" with the dripping gold line, exactly as the reference (.cue).
+- REQ-388 [event] When the page loads with a chapter hash (#haldi, #mehendi, #sangeet, #wedding, #reception), the system shall scroll straight to that chapter after layout settles.
+- REQ-389 [unwanted] If there is no hash or an unknown one, then the system shall load at the top.
+- REQ-390 [always] The system shall keep the sound toggle bottom-right and start sound only after the guest taps it.
+- REQ-391 [always] The system shall show "Kabir & Ira" with the gold Pinyon ampersand and the date pill styled as in the reference, plus the reference's "Tap the sky" hint top-right.
+- REQ-392 [always] The system shall stack the first-screen layers back to front: sky plate > far lantern canvas (60 desktop / 34 phone, small, slightly blurred) > fireworks canvas > near lantern canvas (14 desktop / 8 phone, big, glowing) > names, date pill, scroll cue; lantern code copied from the reference as is.
+- REQ-393 [always] The system shall generate a painted dusk sky plate with fal.ai Nano Banana Pro in the palace-strip style: deep indigo at the top, layered soft clouds lit rose and amber, glowing orange-gold near the horizon; no lanterns, fireworks, moon or stars painted in. 1920x1200 desktop plus a 9:16 phone crop, WebP, logged and shown on /strip-review/.
+- REQ-394 [state] While the sky plate is not ready, the system shall use the reference's SVG cloud layers.
+- REQ-395 [always] The system shall drift the clouds slowly (translateX 2% over 40s, looping).
+- REQ-396 [always] The system shall include fireworks.js byte-for-byte unchanged and mount it on the fireworks canvas with RoyalFireworks.mount(fwCanvas, { autoplay:true, openingSalvo:5, tapTarget: heroSection }).
+- REQ-397 [event] When the guest taps the sky, the system shall launch a shell at that spot.
+- REQ-398 [state] While the hero is out of view, the system shall pause the fireworks (fw.pause()), resuming with fw.play() when it returns (IntersectionObserver).
+- REQ-399 [always] The system shall delete the old small fireworks.
+- REQ-400 [state] While the guest scrolls, the system shall keep the journey behaviour (palace rising from below, names fading up) with fireworks and lanterns continuing behind until the palace takes over.
+- REQ-401 [always] The system shall blend the new sky plate seamlessly into the strip's painted sky, with no visible seam or colour step where the palace rises (interpreted).
+- REQ-402 [event] When the guest first taps anywhere (sky or sound toggle), the system shall request the iOS motion permission for gyro features (interpreted: there is no gate tap any more).
+- REQ-403 [always] The system shall keep the link preview untouched.
+- REQ-404 [always] The system shall keep the first screen visible in ≤2.5s on a throttled phone (production build).
+Carry-over fixes:
+- REQ-405 [always] The system shall show the Reception palace with no visible rectangular box or hard vertical edges against the cut-paper hills at 1470x800 (iteration-5 bug).
+- REQ-406 [always] The system shall keep chapter "day · time · venue" lines from breaking inside a venue name on phone (e.g. "Garden Pavilion" stays together).
+
+## Opening v5 — user decisions
+- REQ-407 [always] The system shall remove the toran from the first screen.
+- REQ-408 [always] The system shall use ONE lantern design across the whole page: the reference swarm sprite; no old SVG lanterns remain.
+- REQ-409 [always] The system shall redraw the "Priya" guest lantern with the reference sprite, larger (~90px phone / ~120px desktop), carrying the guest name in gold Pinyon Script on its body, slowed so the name reads as it crosses the dome.
+- REQ-410 [always] The system shall keep the lanterns further down the palace with the reference sprite, about half the previous count, in 3 depths using the reference blur and speed rules.
+- REQ-411 [event] When the guest taps the sky for the FIRST time, the system shall play a 120ms white shutter flash (always) and the camera click (only if sound is on), then launch the firework at that spot; later taps only launch.
+- REQ-412 [event] When the share card is generated, the system shall play the shutter flash and click (click only if sound is on) as if the photo was just taken, then show the card.
+- REQ-413 [state] While prefers-reduced-motion is set, the system shall skip the flash and keep only the click (if sound is on).
+- REQ-414 [always] The system shall never block scrolling for the shutter.
+- REQ-415 [always] The system shall launch sky fireworks only on a real tap (pointerup within 350ms and under 10px of movement), never at the start of a scroll swipe.
+- REQ-416 [always] The system shall use the user's updated fireworks.js (with the built-in tap fix and the onTap option) unchanged once it is supplied, mounted as RoyalFireworks.mount(fwCanvas, { autoplay:true, openingSalvo:5, tapTarget: heroSection, onTap: firstTapShutterOnce }).
+- REQ-417 [unwanted] If the updated engine is not yet supplied, then the system shall mount the current engine with interactive:false and use a wrapper tap detector that calls fw.launch() with the same 350ms / 10px rule, keeping the engine file unchanged (interpreted).
+- REQ-418 [state] While sound is on, the system shall give each burst a soft, quiet, distant thump with randomised pitch, plus a light crackle for chrysanthemums (Web Audio), staying silent when sound is off.
+- REQ-419 [always] The system shall paint the sky plate and the names on the very first frame, before JS runs (no blank or black frame), through static HTML/CSS and a preloaded plate.
+- REQ-420 [event] When the guest first scrolls, the system shall fade out the "SCROLL TO ENTER" cue.
+- REQ-421 [state] While the measured frame rate stays below ~45fps for a sustained window (e.g. 2s), the system shall halve the far-lantern count automatically.
+- REQ-422 [always] The system shall ship the user's updated fireworks.js byte-for-byte (sha256 51c82e83447174888fc2c707c43525f8b2ca9e96cbc14df485eb6f469d981de8), mounted with onTap: firstTapShutterOnce, and remove any interim wrapper tap detector (supersedes REQ-417).
+
+# Opening v6 — scroll glitch fix (smears, seams, two skies) + scrollable from first paint (user request)
+Do NOT change how anything looks at the top (approved).
+- REQ-423 [always] The system shall delete the old fireworks canvas (class "fireworks", absolute, top 0, separate from .sky-fw) and all of its JS.
+- REQ-424 [always] The system shall let only RoyalFireworks on .sky-fw draw fireworks in the opening and palace-journey region, removing any other firework or particle loop drawing there (interpreted: approved chapter and finale effects further down stay).
+- REQ-425 [always] The system shall hold the whole sky stack (.sky-plate + far lantern canvas + .sky-fw + near lantern canvas) in ONE container with position: sticky; top: 0; height: 100svh, spanning the hero AND the sky part of the palace strip.
+- REQ-426 [always] The system shall mask strip-01 with mask-image: linear-gradient(to bottom, transparent 0%, transparent 45%, #000 70%), so the strip's painted sky fades out and the domes rise in front of the single live sky.
+- REQ-427 [always] The system shall show exactly one sky: no second sky, no sampled-colour sky extension, no seam.
+- REQ-428 [state] While the palace crown fills the screen, the system shall fade the sky stack's opacity from 1 to 0 over about one screen of scroll, then set visibility: hidden and call fw.pause().
+- REQ-429 [event] When the guest scrolls back up into that range, the system shall fade the sky stack back in and call fw.play().
+- REQ-430 [always] The system shall size the sky canvases to the sticky container (ResizeObserver), never to the page.
+- REQ-431 [always] The system shall give .sky-plate width 110%, left −5%, height 100%, object-fit: cover, with the 40s cloud drift at most translateX(±3%), so its edges never enter the screen at any window size.
+- REQ-432 [always] The system shall show no streaks, smears, or horizontal or vertical seams while scrolling from the top to the Haldi chapter and back, at 1470x800 and 390x844, with fireworks staying sharp.
+- REQ-433 [always] The system shall make the page scrollable from the very first paint, before React loads (static shell with the real scroll height).
+- REQ-434 [event] When React takes over, the system shall keep the current scroll position and visuals with no jump, flash or re-layout.

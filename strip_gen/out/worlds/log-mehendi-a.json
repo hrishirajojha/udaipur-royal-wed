@@ -1,0 +1,22 @@
+{
+ "call": "world mehendi a",
+ "endpoint": "fal-ai/nano-banana-pro/edit",
+ "seed": 5201,
+ "prompt": "Using the reference image only as the painting-style reference (same painted brushwork, clean crisp edges, clear light and shadow shapes, the same level of rich architectural detail and the same warm illustrated look), create a brand-new image; do not copy its subject or composition. Full-bleed painted plate, edge to edge, no border, no frame, no typography, no UI. One tall vertical painting seen straight on, the camera tilting straight down the same scene; the key subject is exactly centred left to right. A garden pavilion of a Rajasthani palace at golden dusk, prepared for a mehendi celebration. Vertical layout from top to bottom: 0-18%: a warm golden-rose dusk sky with soft clouds, framed by the carved wooden eaves of the pavilion, a large carved peacock-fan motif in the woodwork centred at the top; 18-40%: long hanging strings of pink roses and white jasmine falling from the eaves in curtains, carved wooden pillars with peacock-fan brackets, lush garden trees and bougainvillea outside; 40-80%: under the pavilion, low floor seating with plush bolsters and cushions in henna green, rose pink and ivory on patterned rugs; on the centre axis a large brass tray holding henna cones and small bowls; stacks of colourful glass bangles in green, pink and gold on brass stands, potted roses, scattered rose petals, warm glowing light; 80-100%: the rug and floor softly fade into a plain flat deep henna green colour (#24331A) with no detail at the very bottom. Palette of henna green, mehendi brown, rose pink, ivory and soft gold. Calm, romantic, golden. Absolutely no people, no faces, no hands, no figures, no text or lettering, no deity figures or statues, no religious symbols, no crescent moons, no star shapes (also none in lattice or patterns), no diyas or oil lamps, no lanterns in the sky.",
+ "params": {
+  "aspect_ratio": "9:16",
+  "resolution": "4K",
+  "seed": 5201,
+  "num_images": 1,
+  "output_format": "png"
+ },
+ "references": [
+  "crop (300,2500)-(1500,4700) of the LIVE main strip /strip/, resized to 1024 wide"
+ ],
+ "returned_size": [
+  3072,
+  5504
+ ],
+ "secs": 62,
+ "at": "2026-12-02T15:34:29Z"
+}

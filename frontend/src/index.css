@@ -1,12 +1,12 @@
 @tailwind base;
 
 html {
-    background: #0f5e5a;
+    background: #0b1230;
 }
 
 body {
     margin: 0;
-    background: #0f5e5a;
+    background: #0b1230;
     color: #f7ebd3;
     font-family: "Cormorant Garamond", "Cormorant", serif;
     font-weight: 500;
