@@ -10,7 +10,7 @@ JS = """() => { const c = document.querySelector('canvas.sky-fw'); if (!c || !do
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/local/bin/browser-use-chromium")
-        ctx = await b.new_context(viewport={"width": W, "height": H}, record_video_dir=OUT, record_video_size={"width": W // 2, "height": H // 2})
+        ctx = await b.new_context(viewport={"width": W, "height": H}, )
         pg = await ctx.new_page()
         await pg.goto("https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/", wait_until="load")
         print("mount opts", await pg.evaluate("window.__bootSky && [window.__bootSky.fwMinY, !!window.__bootSky.engine, window.__bootSky.lite]"))
@@ -23,5 +23,5 @@ async def main():
             if n == 40: await pg.screenshot(path=f"{OUT}/first-{W}.jpg", quality=72)
             await pg.wait_for_timeout(120)
         print(W, H, {"samples": n, "with fireworks on screen": active, "names lit": names, "pill lit": pill, "worst px": worst})
-        v = pg.video; await ctx.close(); os.replace(await v.path(), f"{OUT}/opening-{W}x{H}-60s.webm"); await b.close()
+        await b.close()
 asyncio.run(main())

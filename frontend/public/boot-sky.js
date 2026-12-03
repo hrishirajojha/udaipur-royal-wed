@@ -51,7 +51,7 @@
   }
 
   var hero = document.getElementById("boot-sky");
-  var B = (window.__bootSky = { fwMinY: 0.6, liteFw: { maxParticles: 600, trailScale: 0.7, maxDpr: 1, smoke: false, glow: false, interval: [1300, 2600], openingSalvo: 2 }, hero: hero, lanternSprite: lanternSprite, engine: null, swarms: [], firstMove: 0, firstRocket: 0, onTap: null, firstTapDone: false, gyro: null, visible: true, opacity: 1, react: false });
+  var B = (window.__bootSky = { fwMinY: 0.62, liteFw: { maxParticles: 600, trailScale: 0.7, maxDpr: 1, smoke: false, glow: false, interval: [1300, 2600], openingSalvo: 2 }, hero: hero, lanternSprite: lanternSprite, engine: null, swarms: [], firstMove: 0, firstRocket: 0, onTap: null, firstTapDone: false, gyro: null, visible: true, opacity: 1, react: false });
   if (!hero) return;
   var stack = hero.parentNode;
 
@@ -112,7 +112,7 @@
       hero.dataset.taps = String(Number(hero.dataset.taps || 0) + 1);
       (B.onTap || bootFirstTap)(e);
     };
-    B.engine = window.RoyalFireworks.mount(cv[1], Object.assign({ tapTarget: hero, onTap: onTap, minY: B.fwMinY, maxY: 0.62, titleBottom: 0.42 }, B.lite ? B.liteFw : {}));
+    B.engine = window.RoyalFireworks.mount(cv[1], Object.assign({ tapTarget: hero, onTap: onTap, minY: B.fwMinY, maxY: 0.68, titleBottom: 0.42 }, B.lite ? B.liteFw : {}));
     B.fwMounted = Math.round(performance.now());
     if (!B.visible) B.engine.pause();
     // First rocket = first frame the fireworks canvas has anything drawn on it.
