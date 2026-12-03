@@ -433,3 +433,10 @@ Q-51 Tag: Performance.RealAndroid — screen recording on a real Android phone t
 - REQ-622 [always] The system shall keep the names on one line with nothing overlapping or touching the edges at 360, 390 and 430px.
 - REQ-623 [always] The system shall remove the dark radial scrim behind the closing line and the Emergent link; the closing line keeps the gold-foil gradient plus text-shadow: 0 1px 2px rgba(58,31,79,0.5) only.
 - REQ-624 [always] The system shall render the footer link as two lines in one link to https://app.emergent.sh/?utm_source=viral_build&utm_medium=organic_viral_build (new tab): "Made with Emergent" (Tenor Sans 13px, .2em) and "Build yours with a simple prompt" (Cormorant Garamond italic 17px, no letter-spacing), centred, without the divider line (supersedes the earlier single-line copy).
+
+# Round 10 decisions (user)
+- REQ-625 [state] While on desktop, the system shall mount the opening fireworks as { tapTarget: heroSection, onTap: firstTapShutterOnce, minY: 0.42, maxY: 0.62, titleBottom: 0.42 } (supersedes REQ-488), lowering minY (e.g. 0.5) if a 60s recording still shows automatic-burst sparks crossing the names or date pill; guest taps may launch anywhere.
+- REQ-626 [always] The system shall remove the plum band behind the quick links and render each link as an ivory pill (#F7EBD3 at 92%, 1px #C9A24B border, #3A1F4F Tenor Sans 13px .12em, 40px tall, padding 0 16px, 8px gap), centred, wrapping without touching the edges, with no shadow or blur.
+- REQ-627 [always] The system shall fill the closing line with a #3A1F4F → #6B1F3A gradient (background-clip: text, Pinyon Script) with no shadow, at ≥4.5:1 against the sky behind it at every point.
+- REQ-628 [always] The system shall render the two-line Emergent link in solid #3A1F4F with a 1px plum underline on line 2 only, at ≥4.5:1.
+- REQ-629 [unwanted] If any footer text measures below 4.5:1, then the system shall darken that text towards #2A1433 (never adding shadows or bands).

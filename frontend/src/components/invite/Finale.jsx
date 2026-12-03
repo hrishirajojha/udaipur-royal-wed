@@ -330,7 +330,7 @@ export const Finale = ({ copy, guest, invited, palace, reduced, phone, apiRef, s
     <section ref={sectionRef} className="finale" data-testid="finale" data-state={state} aria-labelledby="finale-title">
       {BUTTER ? (
         // Phones: one painted sky (lanterns and bursts) instead of the live canvases.
-        <img className="layer fv-plate" src="/finale/plate-phone.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async" data-testid="finale-sky-plate" />
+        <img className="layer fv-plate" src="/finale/plate-phone-v5.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async" data-testid="finale-sky-plate" />
       ) : (
         <>
           <div className="layer twinkles" aria-hidden="true">
@@ -338,7 +338,7 @@ export const Finale = ({ copy, guest, invited, palace, reduced, phone, apiRef, s
               <i key={i} style={st} />
             ))}
           </div>
-          <canvas ref={lanRef} className="layer" aria-hidden="true" data-testid="finale-lanterns" />
+          <canvas ref={lanRef} className="layer fv-lanterns" aria-hidden="true" data-testid="finale-lanterns" />
           <canvas ref={fwRef} className="layer" aria-hidden="true" data-testid="finale-fireworks" />
         </>
       )}
