@@ -34,9 +34,17 @@ const Splashes = () => {
   );
 };
 
+// Phones show the finished henna as one image, so no SVG is built (no React render) mid-scroll.
+const StillPalm = ({ palmRef }) => (
+  <div className="ch-palm" ref={palmRef} data-testid="mehendi-palm">
+    <img className="pm-still" src="/chapters/m/palm-done.webp" width="937" height="2247" alt="An open palm with henna drawn on it" loading="lazy" decoding="async" />
+  </div>
+);
+
 const Palm = ({ palmRef }) => {
   const [data, setData] = useState(null);
   useEffect(() => {
+    if (BUTTER) return undefined;
     const el = palmRef.current;
     const io = new IntersectionObserver(
       (es) => {
@@ -130,7 +138,7 @@ const Hero = ({ c, palmRef }) => {
         <Art src={c.art.urn} alt={c.alt} className="ch-urn" testId="haldi-urn" />
       </>
     );
-  if (c.slug === "mehendi") return <Palm palmRef={palmRef} />;
+  if (c.slug === "mehendi") return BUTTER ? <StillPalm palmRef={palmRef} /> : <Palm palmRef={palmRef} />;
   if (c.slug === "sangeet")
     return (
       <>

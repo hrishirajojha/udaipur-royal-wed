@@ -110,15 +110,16 @@ export default function PhoneInvite() {
   }, []);
   const cardShutter = useCallback(() => shutterNod({ reduced }), [reduced]);
 
-  // A chapter hash lands on that chapter once the fonts are in (the sections have fixed heights, so it stays put).
+  // A chapter hash lands on that chapter: on load once the fonts are in, and whenever only the hash changes.
   useEffect(() => {
     if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
-    const slug = window.location.hash.slice(1);
-    if (!CONFIG.chapters.list.some((c) => c.slug === slug)) return;
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
-      const el = chapterEl(slug);
-      if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY);
-    });
+    const land = () => {
+      const el = chapterEl(window.location.hash.slice(1));
+      if (el && CONFIG.chapters.list.some((c) => `chapter-${c.slug}` === el.id)) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY);
+    };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(land);
+    window.addEventListener("hashchange", land);
+    return () => window.removeEventListener("hashchange", land);
   }, []);
 
   useEffect(() => {

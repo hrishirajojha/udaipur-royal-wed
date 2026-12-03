@@ -154,6 +154,28 @@ export default function Invite() {
     if (apiRef.current) apiRef.current.update(window.scrollY);
   }, [L]);
 
+  // Changing only the hash (#wedding, then #sangeet) lands exactly on that chapter, mounting the chapters first if needed.
+  useEffect(() => {
+    let raf = 0;
+    const onHash = () => {
+      const slug = window.location.hash.slice(1);
+      if (!CONFIG.chapters.list.some((c) => c.slug === slug)) return;
+      cancelAnimationFrame(raf);
+      setLate(true);
+      const t0 = performance.now();
+      const go = () => {
+        if (chaptersApi.current) jump(chaptersApi.current.start(slug) + 2);
+        else if (performance.now() - t0 < 6000) raf = requestAnimationFrame(go);
+      };
+      go();
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("hashchange", onHash);
+    };
+  }, [jump]);
+
   // A chapter hash lands straight on that chapter once layout and ScrollTrigger have settled; anything else loads at the top.
   useEffect(() => {
     if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
