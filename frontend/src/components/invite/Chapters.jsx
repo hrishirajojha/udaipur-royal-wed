@@ -4,6 +4,7 @@ import { drawSplat, growDrips, makeSplat } from "@/lib/splash";
 import { playDhol } from "@/lib/dhol";
 import { Backdrop, BackdropSprites, Boats } from "./Backdrop";
 import { SpriteLantern } from "./SpriteLantern";
+import { BUTTER } from "@/lib/device";
 
 // Lazy art: the real src is set by useChapters about one screen ahead.
 const Art = ({ src, alt, className, testId }) => <img data-src={src} alt={alt} className={`ch-img ${className}`} decoding="async" data-testid={testId} />;
@@ -20,8 +21,10 @@ const splashUrls = () =>
     return c.toDataURL("image/png");
   });
 
+// Phones load the same splats as files (exported once) instead of painting them at runtime.
+const stillSplashes = () => [0, 1, 2, 3, 4, 5, 6].map((i) => `/chapters/m/splash-${i}.webp`);
 const Splashes = () => {
-  const [urls] = useState(splashUrls);
+  const [urls] = useState(BUTTER ? stillSplashes : splashUrls);
   return (
     <div className="ch-splashes" aria-hidden="true">
       {urls.map((u, i) => (
@@ -74,7 +77,7 @@ const Palm = ({ palmRef }) => {
   );
 };
 
-const Petals = () => (
+const Petals = () => BUTTER ? null : (
   <div className="ch-petals" aria-hidden="true">
     {Array.from({ length: 32 }, (_, i) => (
       <span key={i} className={`ch-petal p${i % 3}${i >= 28 ? " is-wide" : ""}`} />
@@ -85,14 +88,14 @@ const Petals = () => (
 const RiseLanterns = () => (
   <div className="ch-rise" aria-hidden="true">
     {Array.from({ length: 14 }, (_, i) => (
-      <span key={i} className="ch-rise-l" style={{ left: `${6 + ((i * 37) % 88)}%`, "--s": 0.55 + ((i * 7) % 5) * 0.12 }}>
+      <span key={i} className="ch-rise-l" style={{ left: `${6 + ((i * 37) % 88)}%`, "--s": 0.55 + ((i * 7) % 5) * 0.12, "--k": (i * 5) % 7 }}>
         <SpriteLantern w={64} />
       </span>
     ))}
   </div>
 );
 
-const Spotlights = () => (
+const Spotlights = () => BUTTER ? null : (
   <div className="ch-spots" aria-hidden="true">
     <span className="spot a" />
     <span className="spot b" />
@@ -164,7 +167,7 @@ const Hero = ({ c, palmRef }) => {
 
 export const Chapters = ({ chapters, labels, rootRef, palmRef }) => (
   <div className="chapters" ref={rootRef} data-testid="chapters">
-    <BackdropSprites />
+    {!BUTTER && <BackdropSprites />}
     {chapters.map((c, i) => (
       // The track reserves the chapter's whole scroll length in CSS (1 + 1.5 screens); the section sticks inside it.
       <div className="ch-track" key={c.slug} data-track={c.slug} style={{ zIndex: 10 + i }}>
@@ -178,12 +181,12 @@ export const Chapters = ({ chapters, labels, rootRef, palmRef }) => (
       >
         <div className="ch-bg" aria-hidden="true">
           <Backdrop slug={c.slug} />
-          {c.slug === "wedding" && <canvas className="bd-fx" data-testid="wedding-fx" />}
+          {c.slug === "wedding" && !BUTTER && <canvas className="bd-fx" data-testid="wedding-fx" />}
           {c.slug === "sangeet" && (
             <>
               <span className="ch-glow" />
               <Spotlights />
-              <canvas className="ch-confetti" data-testid="sangeet-confetti" />
+              {!BUTTER && <canvas className="ch-confetti" data-testid="sangeet-confetti" />}
             </>
           )}
         </div>
@@ -205,7 +208,7 @@ export const Chapters = ({ chapters, labels, rootRef, palmRef }) => (
         <div className="ch-hero" data-testid={`chapter-hero-${c.slug}`}>
           <Hero c={c} palmRef={palmRef} />
         </div>
-        {c.slug !== "wedding" && c.slug !== "sangeet" && <canvas className="bd-fx" aria-hidden="true" data-testid={`${c.slug}-fx`} />}
+        {!BUTTER && c.slug !== "wedding" && c.slug !== "sangeet" && <canvas className="bd-fx" aria-hidden="true" data-testid={`${c.slug}-fx`} />}
       </section>
       </div>
     ))}

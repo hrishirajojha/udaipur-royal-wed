@@ -12,7 +12,7 @@ export function computeLayout(cfg) {
   const vw = document.documentElement.clientWidth || window.innerWidth;
   const vh = window.innerHeight;
   const desktop = window.matchMedia(LAYOUT_QUERY).matches;
-  const stripW = desktop ? vw : vw * cfg.phoneWidth;
+  const stripW = desktop ? vw : vw * (window.__butter ? cfg.butterWidth : cfg.phoneWidth);
   const k = stripW / cfg.tileWidth;
   const tileH = cfg.tileHeight * k;
   const artH = tileHeights(cfg).reduce((a, b) => a + b, 0);

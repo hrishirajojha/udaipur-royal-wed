@@ -225,42 +225,6 @@
     user-select: none;
 }
 
-.ln-float,
-.ln-sway {
-    position: absolute;
-    inset: 0;
-}
-
-.ln-guest,
-.layout-desktop .ln-guest {
-    width: 90px;
-    height: 117px;
-}
-
-.layout-desktop .ln-guest {
-    width: 120px;
-    height: 156px;
-}
-
-.ln-guest .ln-guest-text {
-    left: 6%;
-    right: 6%;
-    top: 8%;
-    bottom: 8%;
-    font-size: 35px;
-    color: #ffd889;
-    /* deep maroon outline + halo under the gold script so it reads on the bright body */
-    text-shadow:
-        1.5px 0 0 #3a0c05, -1.5px 0 0 #3a0c05, 0 1.5px 0 #3a0c05, 0 -1.5px 0 #3a0c05,
-        1px 1px 0 #3a0c05, -1px -1px 0 #3a0c05, 1px -1px 0 #3a0c05, -1px 1px 0 #3a0c05,
-        0 0 6px rgba(58, 12, 5, 0.95), 0 0 16px rgba(58, 12, 5, 0.7);
-    background: radial-gradient(ellipse 62% 42% at 50% 52%, rgba(74, 16, 6, 0.42), rgba(74, 16, 6, 0) 78%);
-}
-
-.ln-guest .ln-guest-text.is-long { font-size: 25px; }
-.layout-desktop .ln-guest .ln-guest-text { font-size: 46px; }
-.layout-desktop .ln-guest .ln-guest-text.is-long { font-size: 33px; }
-
 .ch-rise-l {
     aspect-ratio: 100 / 130;
 }

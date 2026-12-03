@@ -1,0 +1,13 @@
+{
+ "call": "plate sky a",
+ "endpoint": "fal-ai/nano-banana-pro/edit",
+ "seed": 71,
+ "prompt": "Keep this dusk sky painting EXACTLY as it is (same colours, gradient, clouds and composition, same size). Paint into it about twenty glowing Indian paper sky lanterns (warm orange and gold, softly glowing, small to medium, drifting upwards at different distances, more in the middle and lower half, a few tiny far ones), and three round firework bursts in gold, rose and soft white high in the sky: one upper left, one upper right, one smaller near the centre. Leave the area just below the top third calm enough for large title text. Fireworks are ROUND chrysanthemum bursts only (spherical sprays of glowing sparks): absolutely no star shapes, no five-pointed stars, no crescent moons, no moon, no text, no letters, no people, no faces, no buildings added. Rich painted style with fine brushwork, matching the first image exactly in colour and light.",
+ "aspect_ratio": "9:16",
+ "reference": "out/v4/sky-phone-base.png",
+ "returned_size": [
+  1536,
+  2752
+ ],
+ "secs": 40
+}

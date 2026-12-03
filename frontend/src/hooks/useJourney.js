@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import { clamp01 } from "@/lib/strip";
-import { GUEST_SPEED } from "@/lib/lanterns";
 import { ArtFx } from "@/lib/artfx";
 import { addTask } from "@/lib/scheduler";
 
@@ -92,13 +91,6 @@ export function useJourney({ cfg, L, reduced, refs, apiRef, openedRef, coverRef 
       // One owner for the sky stack's fade, visibility and pause/play.
       const B = window.__bootSky;
       if (B && B.setSky) B.setSky(clamp01(1 - (s - l.skyFade) / vh));
-      if (r.guest) {
-        const gs = red ? 1 : GUEST_SPEED;
-        const cross = 0.45 * vh;
-        const h = r.guest.offsetHeight;
-        const y = l.dome - cross + (cross - s) * gs - h / 2 + (red ? cross : 0);
-        r.guest.style.transform = `translate3d(${(l.vw * 0.5 - r.guest.offsetWidth / 2 + l.vw * 0.06).toFixed(1)}px,${y.toFixed(1)}px,0)`;
-      }
       const domeY = l.dome - s;
       if (r.flock) {
         r.flock.style.transform = `translate3d(0,${(domeY - 0.12 * l.tileH).toFixed(1)}px,0)`;

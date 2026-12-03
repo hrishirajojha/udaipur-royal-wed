@@ -3,6 +3,7 @@ import { tileHeights, tileSrc } from "@/lib/strip";
 import { Glints } from "@/components/invite/Ornaments";
 import { Rangoli } from "@/components/invite/Rangoli";
 import { fairyLights, lightsBand } from "@/lib/fairylights";
+import { BUTTER } from "@/lib/device";
 
 // Phones (<700px) always take the 828px-wide tiles, whatever their pixel ratio (REQ-468).
 const Tile = ({ cfg, i, h, onLoad, near }) => (
@@ -71,7 +72,7 @@ export const Strip = ({ cfg, L, artRef, onFirstLoad, lights, children }) => {
       {tileHeights(cfg).map((h, i) => (
         <Tile key={i} cfg={cfg} i={i} h={h} near={i < cfg.eager || near.has(i)} onLoad={i === 0 ? onFirstLoad : undefined} />
       ))}
-      <div className="strip-grain" data-testid="grain" aria-hidden="true" style={grainStyle(cfg, L)} />
+      {!BUTTER && <div className="strip-grain" data-testid="grain" aria-hidden="true" style={grainStyle(cfg, L)} />}
       <svg className="strip-art" ref={artRef} viewBox={`0 0 ${cfg.tileWidth} ${L.artH}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <defs>
           <radialGradient id="glint-arm">
@@ -79,7 +80,7 @@ export const Strip = ({ cfg, L, artRef, onFirstLoad, lights, children }) => {
             <stop offset="100%" stopColor="#FFE3A3" stopOpacity="0" />
           </radialGradient>
         </defs>
-        <Glints box={A.facade} count={A.glints} />
+        {!BUTTER && <Glints box={A.facade} count={A.glints} />}
         <Rangoli edge={A.rangoliEdge} axis={A.axis} />
       </svg>
       {lights && <FairyLights lights={A.lights} L={L} />}

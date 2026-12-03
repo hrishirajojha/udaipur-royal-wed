@@ -1,9 +1,8 @@
-import { addEngine, addTask } from "@/lib/scheduler";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Download, Share2 } from "lucide-react";
 import { cardBlob, drawShareCard } from "@/lib/sharecard";
 import { spriteUrl } from "@/components/invite/SpriteLantern";
-import { lanternSprite } from "@/lib/skyswarm";
+import { BUTTER } from "@/lib/device";
 
 const KEY = "vihaan-tara-wish";
 const MAX = 80;
@@ -25,61 +24,6 @@ const store = {
       return false;
     }
   },
-};
-
-const FW = {
-  phone: { maxParticles: 600, trailScale: 0.7, maxDpr: 1, smoke: false, glow: false, interval: [1600, 3000], openingSalvo: 1, minY: 0.06, maxY: 0.3, titleBottom: 0, interactive: false },
-  desktop: { interval: [1600, 3000], openingSalvo: 2, minY: 0.06, maxY: 0.3, titleBottom: 0, interactive: false },
-};
-
-// The finale's own RoyalFireworks instance (same /vendor/fireworks.js, reference options); paused while off screen.
-const mountFinaleFireworks = (canvas, section, phone) => {
-  if (!window.RoyalFireworks) return null;
-  const fw = window.RoyalFireworks.mount(canvas, phone ? FW.phone : FW.desktop);
-  fw.pause();
-  let on = false;
-  const io = new IntersectionObserver(([e]) => ((on = e.isIntersecting), on ? fw.play() : fw.pause()));
-  io.observe(section);
-  const drop = addEngine("finale-fireworks", () => on, phone ? 1 : 2);
-  return { fw, stop: () => (io.disconnect(), drop(), fw.pause(), fw.destroy && fw.destroy()) };
-};
-
-// Reference lantern swarm (opening sprite), drawn by the shared scheduler; stopped and cleared off screen.
-const mountSwarm = (canvas, section, phone) => {
-  const g = canvas.getContext("2d");
-  const L = Array.from({ length: phone ? 18 : 34 }, () => {
-    const w = Math.round(8 + Math.random() ** 1.6 * (phone ? 34 : 50));
-    return { s: lanternSprite(w), x: Math.random(), y: Math.random() * 1.1, v: (0.25 + Math.random() * 0.5) * (0.5 + w / 50), ph: Math.random() * 6.3, a: 0.55 + Math.random() * 0.45 };
-  });
-  let W = 0;
-  let H = 0;
-  const size = () => {
-    const d = Math.min(window.devicePixelRatio || 1, phone ? 1 : 1.5);
-    W = canvas.clientWidth;
-    H = canvas.clientHeight;
-    canvas.width = W * d;
-    canvas.height = H * d;
-    g.setTransform(d, 0, 0, d, 0, 0);
-  };
-  const ro = new ResizeObserver(size);
-  ro.observe(canvas);
-  size();
-  const tick = (t) => {
-    if (!W) return;
-    g.clearRect(0, 0, W, H);
-    for (const o of L) {
-      o.y -= o.v / H;
-      if (o.y < -0.15) {
-        o.y = 1.1;
-        o.x = Math.random();
-      }
-      const w = o.s.width / 2;
-      g.globalAlpha = o.a * (0.85 + 0.15 * Math.sin(t / 180 + o.ph * 5));
-      g.drawImage(o.s, o.x * W + Math.sin(t / 1600 + o.ph) * 8 - w, o.y * H, w * 2, o.s.height);
-    }
-  };
-  const task = addTask({ name: "finale-lanterns", canvases: 1, el: section, tick, onStop: () => g.clearRect(0, 0, W, H) });
-  return { count: L.length, stop: () => (task.remove(), ro.disconnect()) };
 };
 
 // Marigold + rose garland along the arch curve, and 16 gold glints on the border (reference dress()).
@@ -288,10 +232,13 @@ export const Finale = ({ copy, guest, invited, palace, reduced, phone, apiRef, s
     const t = timers.current;
     const io = new IntersectionObserver(
       ([e]) => {
-        if (!e.isIntersecting || reduced) return;
+        if (!e.isIntersecting || reduced || BUTTER) return;
         io.disconnect();
-        bursts.current = mountFinaleFireworks(fwRef.current, sectionRef.current, phone);
-        t.push(setTimeout(() => (swarm.current = mountSwarm(lanRef.current, sectionRef.current, phone)), 0));
+        import("@/lib/finalefx").then(({ mountFinaleFireworks, mountSwarm }) => {
+          if (!sectionRef.current) return;
+          bursts.current = mountFinaleFireworks(fwRef.current, sectionRef.current, phone);
+          t.push(setTimeout(() => (swarm.current = mountSwarm(lanRef.current, sectionRef.current, phone)), 0));
+        });
       },
       { rootMargin: "100% 0px" },
     );
@@ -339,6 +286,13 @@ export const Finale = ({ copy, guest, invited, palace, reduced, phone, apiRef, s
     if (state !== "idle") return;
     store.write({ wish: w, name, at: new Date().toISOString() });
     inputRef.current.blur();
+    // Phones: no flight; straight to the confirmation and the share card.
+    if (BUTTER) {
+      window.dispatchEvent(new CustomEvent("lantern-released"));
+      if (onCard) onCard();
+      setState("released");
+      return;
+    }
     setState("releasing");
     setFlying({ top: card.offsetTop });
     window.dispatchEvent(new CustomEvent("lantern-released"));
@@ -354,13 +308,20 @@ export const Finale = ({ copy, guest, invited, palace, reduced, phone, apiRef, s
   const empty = !wish.trim();
   return (
     <section ref={sectionRef} className="finale" data-testid="finale" data-state={state} aria-labelledby="finale-title">
-      <div className="layer twinkles" aria-hidden="true">
-        {TWINKLES.map((st, i) => (
-          <i key={i} style={st} />
-        ))}
-      </div>
-      <canvas ref={lanRef} className="layer" aria-hidden="true" data-testid="finale-lanterns" />
-      <canvas ref={fwRef} className="layer" aria-hidden="true" data-testid="finale-fireworks" />
+      {BUTTER ? (
+        // Phones: one painted sky (lanterns and bursts) instead of the live canvases.
+        <img className="layer fv-plate" src="/finale/plate-phone.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async" data-testid="finale-sky-plate" />
+      ) : (
+        <>
+          <div className="layer twinkles" aria-hidden="true">
+            {TWINKLES.map((st, i) => (
+              <i key={i} style={st} />
+            ))}
+          </div>
+          <canvas ref={lanRef} className="layer" aria-hidden="true" data-testid="finale-lanterns" />
+          <canvas ref={fwRef} className="layer" aria-hidden="true" data-testid="finale-fireworks" />
+        </>
+      )}
       <div className="horizon" aria-hidden="true" />
 
       <form className="arch" ref={cardRef} autoComplete="off" onSubmit={release} data-testid="wish-card">

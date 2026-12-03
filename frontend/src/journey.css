@@ -101,79 +101,6 @@ html.lenis body {
     height: 100%;
 }
 
-.ln {
-    position: absolute;
-    top: 0;
-    left: 0;
-    visibility: hidden;
-    will-change: transform;
-}
-
-.ln-float,
-.ln-sway {
-    position: absolute;
-    inset: 0;
-}
-
-.ln-float {
-    animation: ln-float 16s ease-in-out infinite;
-}
-
-.ln-sway {
-    animation: ln-sway 6s ease-in-out infinite alternate;
-}
-
-@keyframes ln-float {
-    0%, 100% { transform: translate3d(0, 0, 0); }
-    50% { transform: translate3d(0, -34px, 0); }
-}
-
-@keyframes ln-sway {
-    from { transform: translate3d(-6px, 0, 0) rotate(-1.5deg); }
-    to { transform: translate3d(6px, 0, 0) rotate(1.5deg); }
-}
-
-.ln-guest {
-    visibility: visible;
-    width: 168px;
-    height: 218px;
-}
-
-.layout-desktop .ln-guest {
-    width: 196px;
-    height: 254px;
-}
-
-.ln-guest-text {
-    position: absolute;
-    left: 14%;
-    right: 14%;
-    top: 26%;
-    bottom: 22%;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    font-family: var(--f-script);
-    font-size: 40px;
-    line-height: 1.02;
-    color: #f7d58a;
-    text-shadow: 0 1px 0 #5a1230, 0 0 10px rgba(60, 8, 28, 0.85);
-    overflow-wrap: anywhere;
-}
-
-.ln-guest-text.is-long {
-    font-size: 33px;
-}
-
-.layout-desktop .ln-guest-text {
-    font-size: 46px;
-}
-
-.layout-desktop .ln-guest-text.is-long {
-    font-size: 38px;
-}
 
 /* ── Gate on the strip ── */
 .journey .gate {
@@ -596,12 +523,6 @@ html.lenis body {
     to { background-position: -30% 0; }
 }
 
-/* ── Reduced motion ── */
-.is-reduced .ln-float,
-.is-reduced .ln-sway {
-    animation: none;
-}
-
 .is-reduced .glints {
     display: none;
 }
@@ -613,8 +534,6 @@ html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ln-float,
-    .ln-sway,
     .toran-swing,
     .glint,
     .pk,

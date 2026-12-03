@@ -22,11 +22,22 @@
         <script>
             (function () {
                 try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+                // "Butter": phones (<700px) and low-end devices get the still page (no canvases, no loops, native scroll).
+                var n = navigator, c = n.connection || {}, q = location.search;
+                var low = (n.deviceMemory && n.deviceMemory <= 4) || (n.hardwareConcurrency && n.hardwareConcurrency <= 4) || c.saveData === true;
+                var b = matchMedia("(max-width: 699px)").matches || Boolean(low);
+                if (/[?&]butter=1/.test(q)) b = true;
+                if (/[?&]butter=0/.test(q)) b = false;
+                window.__butter = b;
+                if (b) document.documentElement.classList.add("is-butter");
+                // The live sky (lanterns + the fireworks engine) is only fetched for the full page.
+                else document.write('<script defer src="/boot-sky.js?v=0c2a3e8ad8"><\/script><script defer id="fw-script" src="/vendor/fireworks.js?v=06757828bb"><\/script>');
             })();
         </script>
         <link rel="preload" href="/fonts/cormorant-garamond-italic-300.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="preload" href="/fonts/pinyon-script-normal-400.woff2" as="font" type="font/woff2" crossorigin />
-        <link rel="preload" as="image" href="/sky/sky-phone.webp" type="image/webp" media="(max-width: 699px), (orientation: portrait)" fetchpriority="high" />
+        <link rel="preload" as="image" href="/sky/sky-still.webp" type="image/webp" media="(max-width: 699px)" fetchpriority="high" />
+        <link rel="preload" as="image" href="/sky/sky-phone.webp" type="image/webp" media="(min-width: 700px) and (orientation: portrait)" fetchpriority="high" />
         <link rel="preload" as="image" href="/strip/m/strip-01.webp" type="image/webp" media="(max-width: 699px)" fetchpriority="high" />
         <link rel="preload" as="image" href="/strip/strip-01.webp" type="image/webp" media="(min-width: 700px)" fetchpriority="high" />
         <link rel="preload" as="image" href="/sky/sky-desktop.webp" type="image/webp" media="(min-width: 700px) and (orientation: landscape)" fetchpriority="high" />
@@ -52,13 +63,11 @@
             #boot-track, #boot-strip-clip, .boot-shell { visibility: hidden; }
         </style>
         <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
-        <script defer src="/boot-sky.js?v=0c2a3e8ad8"></script>
-        <script defer id="fw-script" src="/vendor/fireworks.js?v=06757828bb"></script>
         <script defer src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
     </head>
     <body>
         <noscript>You need to enable JavaScript to open this invitation.</noscript>
-        <div id="boot-track"><div class="sky-stack"><section id="boot-sky" class="opening-sky" aria-label="Opening sky" data-testid="opening-sky"><div class="sky-drift"><picture><source media="(max-width: 699px), (orientation: portrait)" srcset="/sky/sky-phone.webp" /><img class="sky-layer sky-plate" src="/sky/sky-desktop.webp" alt="" fetchpriority="high" data-testid="sky-plate" /></picture></div><canvas class="sky-layer" data-testid="lanterns-far"></canvas><canvas class="sky-layer sky-fw" aria-label="Fireworks. Tap the sky to launch one." data-testid="fireworks-canvas"></canvas><div class="sky-tip" data-testid="tap-sky-tip">Tap the sky</div></section></div></div>
+        <div id="boot-track"><div class="sky-stack"><section id="boot-sky" class="opening-sky" aria-label="Opening sky" data-testid="opening-sky"><div class="sky-drift"><picture><source media="(max-width: 699px)" srcset="/sky/sky-still.webp" /><source media="(orientation: portrait)" srcset="/sky/sky-phone.webp" /><img class="sky-layer sky-plate" src="/sky/sky-desktop.webp" alt="" fetchpriority="high" data-testid="sky-plate" /></picture></div><canvas class="sky-layer" data-testid="lanterns-far"></canvas><canvas class="sky-layer sky-fw" aria-label="Fireworks. Tap the sky to launch one." data-testid="fireworks-canvas"></canvas><div class="sky-tip" data-testid="tap-sky-tip">Tap the sky</div></section></div></div>
         <div id="boot-strip-clip" aria-hidden="true"><div id="boot-strip" class="strip"></div></div>
         <div id="root"><div class="boot-shell" aria-hidden="true"><section class="journey boot-journey"><div class="gate"><div class="gate-bottom cue" id="boot-cue"><span class="dear" id="boot-dear">Dear Guest</span>SCROLL TO ENTER<i aria-hidden="true"></i></div></div></section><div class="names-layer" id="boot-names"><div class="gate-top"><div class="gate-title"><h1 class="gate-names">Vihaan<b class="amp">&amp;</b>Tara</h1><p class="dates-line">Fri 12 – Sun 14 February 2027</p></div></div></div></div></div>
         <script>
@@ -66,7 +75,9 @@
             // journey height and painted strip before React loads (REQ-433).
             (function () {
                 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-                var S = { w: 1792, h: 1344, hs: [1344, 1344, 1344, 1344, 1344, 504], phoneWidth: 2, domeTip: 0.84, domePeek: 0.02, eager: 2 };
+                var S = { w: 1792, h: 1344, hs: [1344, 1344, 1344, 1344, 1344, 504], phoneWidth: window.__butter ? 1.3 : 2, domeTip: 0.84, domePeek: 0.02, eager: 2 };
+                // The still page has a painted sky: no canvases and no "Tap the sky" tip.
+                if (window.__butter) [].forEach.call(document.querySelectorAll("#boot-sky canvas, #boot-sky .sky-tip"), function (e) { e.remove(); });
                 var body = document.body;
                 body.style.minHeight = "300vh";
                 var vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight;

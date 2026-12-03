@@ -1,0 +1,13 @@
+{
+ "call": "plate finale a",
+ "endpoint": "fal-ai/nano-banana-pro/edit",
+ "seed": 81,
+ "prompt": "Keep this smooth dusk gradient exactly (deep indigo at the top through plum and rose to warm orange-gold at the bottom). Paint into it about eighteen glowing Indian paper sky lanterns (warm orange and gold, softly glowing, rising, of varied sizes, spread across the whole height with more in the lower half), and three round firework bursts in gold and rose in the upper third. Soft painted clouds are fine; keep the centre column softer so a card can sit on top. Fireworks are ROUND chrysanthemum bursts only (spherical sprays of glowing sparks): absolutely no star shapes, no five-pointed stars, no crescent moons, no moon, no text, no letters, no people, no faces, no buildings added. Rich painted style with fine brushwork, matching the first image exactly in colour and light.",
+ "aspect_ratio": "9:16",
+ "reference": "out/v4/finale-base.png",
+ "returned_size": [
+  1536,
+  2752
+ ],
+ "secs": 43
+}
