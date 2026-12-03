@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import { clamp01 } from "@/lib/strip";
-import { anchorLantern, GUEST_SPEED } from "@/lib/lanterns";
+import { GUEST_SPEED } from "@/lib/lanterns";
 import { ArtFx } from "@/lib/artfx";
 import { addTask } from "@/lib/scheduler";
 
@@ -39,10 +39,10 @@ const setRangoli = (R, p) => {
 };
 
 // One rAF loop: Lenis smoothing, parallax, sky deepening, detail layers, carpet moment, fireworks and sound zones.
-export function useJourney({ cfg, L, reduced, items, refs, apiRef, openedRef, coverRef }) {
+export function useJourney({ cfg, L, reduced, refs, apiRef, openedRef, coverRef }) {
   const lenisRef = useRef(null);
   const state = useRef({});
-  state.current = { cfg, L, reduced, items };
+  state.current = { cfg, L, reduced };
 
   useEffect(() => {
     // Touch devices scroll natively; Lenis smooths desktop wheels only (REQ-535).
@@ -71,12 +71,6 @@ export function useJourney({ cfg, L, reduced, items, refs, apiRef, openedRef, co
     let flown = false;
     let liveCount = 0;
 
-    const anchors = () => {
-      const { L: l, items: its, reduced: red } = state.current;
-      const travelEnd = l.courtyard + 0.6 * l.tileH - l.vh * 0.5;
-      return its.map((it) => anchorLantern(it, l, travelEnd, red));
-    };
-    let A = anchors();
     let layoutKey = null;
 
     let covered = false;
@@ -87,7 +81,6 @@ export function useJourney({ cfg, L, reduced, items, refs, apiRef, openedRef, co
       const key = `${l.vw}x${l.vh}:${l.offset}`;
       if (key !== layoutKey) {
         layoutKey = key;
-        A = anchors();
         force = true;
       }
       if (!force && s === last) return;
@@ -99,19 +92,6 @@ export function useJourney({ cfg, L, reduced, items, refs, apiRef, openedRef, co
       // One owner for the sky stack's fade, visibility and pause/play.
       const B = window.__bootSky;
       if (B && B.setSky) B.setSky(clamp01(1 - (s - l.skyFade) / vh));
-      const { items: its } = state.current;
-      for (let i = 0; i < its.length; i++) {
-        const el = r.lanterns[i];
-        if (!el) continue;
-        const a = A[i];
-        const y = a.base - s * a.speed;
-        const on = y > -a.h - 30 && y < vh + 30;
-        if (on !== el._on) {
-          el.style.visibility = on ? "visible" : "hidden";
-          el._on = on;
-        }
-        if (on) el.style.transform = `translate3d(${((its[i].x / 100) * l.vw - its[i].size / 2).toFixed(1)}px,${y.toFixed(1)}px,0)`;
-      }
       if (r.guest) {
         const gs = red ? 1 : GUEST_SPEED;
         const cross = 0.45 * vh;
@@ -161,9 +141,10 @@ export function useJourney({ cfg, L, reduced, items, refs, apiRef, openedRef, co
       prevT = t;
       if (lenisRef.current) lenisRef.current.raf(t);
       const s = window.scrollY;
-      update(s, false);
-      // Under the opaque colour chapters the journey canvases are hidden: freeze them (no simulation, no draw).
+      // Under the opaque colour chapters the journey is hidden: freeze it (no layout writes, no simulation, no draw).
+      const wasCovered = covered;
       covered = s >= coverRef.current;
+      if (!(covered && wasCovered)) update(s, false);
       artDt = dt;
       if (artTask) artTask.setGate(!covered && !(lite && B.visible));
       liveCount = covered ? 0 : countLive();

@@ -1,0 +1,21 @@
+{
+ "call": "v4 aisle a",
+ "endpoint": "fal-ai/nano-banana-pro/edit",
+ "seed": 11,
+ "prompt": "Using the first image only as a painting-style reference (the same lavish painted brushwork, fine detail, warm gold light, rich marigold and rose decoration, clean crisp edges), paint ONE long straight wedding aisle runner carpet seen from a standing eye level looking straight down the aisle, in strong one-point perspective: the runner fills the full width of the bottom edge of the image and narrows smoothly and symmetrically to about one fifth of the image width at the top edge. Deep crimson velvet with a fine gold damask pattern, a thin antique-gold woven border running along both long edges, and scattered red and pink rose petals and orange and yellow marigold petals lying flat on it, denser near the bottom. Only the runner: no floor, no walls, no chairs, no flowers beside it. The ENTIRE background, edge to edge, is one single flat pure magenta colour #FF00FF with nothing else in it. Absolutely no people, no faces, no hands, no figures, no text, no letters or numbers, no sparkles or lens flares. Clean crisp edges, no cast shadow on the background.",
+ "params": {
+  "aspect_ratio": "4:3",
+  "resolution": "2K",
+  "seed": 11,
+  "num_images": 1,
+  "output_format": "png"
+ },
+ "references": [
+  "/app/strip_gen/out/worlds/ref-style.png"
+ ],
+ "returned_size": [
+  2400,
+  1792
+ ],
+ "secs": 41
+}

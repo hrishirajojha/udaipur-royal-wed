@@ -465,9 +465,10 @@
     filter: none;
 }
 
-/* phone: below the car's box (hero ends at 88svh), small drift only */
-.layout-mobile .bd-trumpet { left: -8vw; top: calc(88svh + 2.5svh); bottom: auto; }
-.layout-mobile .bd-drum { right: -9vw; top: calc(88svh + 3svh); bottom: auto !important; }
+/* phone: standing on the chapter ground (the 100lvh bottom), partly off the corners, below the car's box (hero ends at 88svh) */
+.layout-mobile .bd-band .bd-img { width: 36vw; bottom: 0; }
+.layout-mobile .bd-trumpet { left: -8vw; transform: translateY(18%) rotate(-4deg); }
+.layout-mobile .bd-drum { right: -9vw; bottom: 0 !important; transform: translateY(22%); }
 
 .bd-pigeons .bd-bird {
     --s: 60px;

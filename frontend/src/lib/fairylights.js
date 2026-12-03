@@ -32,7 +32,8 @@ export function fairyLights(canvas, lights, k, top) {
     canvas.height = Math.round(h * dpr);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
-  const ro = new ResizeObserver(size);
+  // Phone (lite): the bulbs are drawn once, static, with no loop.
+  const ro = new ResizeObserver(() => (size(), lite && frame(1500)));
   ro.observe(canvas);
   size();
   const X = (ax) => ax * k;
@@ -62,13 +63,12 @@ export function fairyLights(canvas, lights, k, top) {
     });
     g.globalCompositeOperation = "source-over";
   };
-  // Lite mode: only once the sky stack is hidden (phone budget: 2 live canvases).
-  const B = window.__bootSky;
-  const task = addTask({ name: "fairy-lights", canvases: 1, el: canvas, gate: !(lite && B.visible), tick: frame, onStop: () => g.clearRect(0, 0, w, h) });
-  const onSky = (e) => lite && task.setGate(!e.detail);
-  window.addEventListener("skyvisible", onSky);
+  if (lite) {
+    frame(1500);
+    return () => ro.disconnect();
+  }
+  const task = addTask({ name: "fairy-lights", canvases: 1, el: canvas, tick: frame, onStop: () => g.clearRect(0, 0, w, h) });
   return () => {
-    window.removeEventListener("skyvisible", onSky);
     ro.disconnect();
     task.remove();
   };

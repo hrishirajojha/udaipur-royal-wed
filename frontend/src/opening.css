@@ -1,3 +1,10 @@
+/* Paired with the inline rule in index.html: the shell becomes visible only once this stylesheet is applied. */
+#boot-track,
+#boot-strip-clip,
+.boot-shell {
+    visibility: visible;
+}
+
 /* ── Opening v5: real sky stage behind the strip, reference type and cue ── */
 .opening-slot {
     display: contents;
@@ -10,7 +17,7 @@
     top: 16px;
     z-index: 0;
     height: 100vh;
-    height: 100svh;
+    height: 100lvh;
     overflow: hidden;
     touch-action: pan-y;
     background: linear-gradient(180deg, #070c26 0%, #121a4a 30%, #3a2b6b 52%, #8a3d6e 68%, #d9714f 82%, #f3a55a 92%, #f7c27a 100%);
@@ -218,10 +225,6 @@
     user-select: none;
 }
 
-.ln-back .sprite-lantern {
-    filter: blur(0.6px);
-}
-
 .ln-float,
 .ln-sway {
     position: absolute;
@@ -264,4 +267,11 @@
 
 .ch-rise-l .sprite-lantern {
     filter: none;
+}
+
+/* Phone with the open Now Playing row (≥700px tall): the cue sits just above the 64px row */
+@media (max-width: 699px) and (min-height: 700px) {
+    .journey .gate-bottom.cue {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 8px + 64px + 14px);
+    }
 }

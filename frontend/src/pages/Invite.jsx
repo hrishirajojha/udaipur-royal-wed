@@ -9,10 +9,9 @@ import "@/finale.css";
 import { buildGreeting, guestName } from "@/lib/greeting";
 import { usePrefersReducedMotion } from "@/lib/media";
 import { clamp01, computeLayout, sectionAt } from "@/lib/strip";
-import { makeLanterns } from "@/lib/lanterns";
 import { useJourney } from "@/hooks/useJourney";
 import { Strip } from "@/components/invite/Strip";
-import { GuestLantern, LanternField } from "@/components/invite/Lanterns";
+import { GuestLantern } from "@/components/invite/Lanterns";
 import { Cue, GateTop } from "@/components/invite/Gate";
 import { OpeningSky } from "@/components/invite/OpeningSky";
 import { shutterNod } from "@/lib/shutter";
@@ -21,6 +20,8 @@ import { Flock } from "@/components/invite/Ornaments";
 import { PEACOCK_ASPECT, PEACOCK_FEET, Peacock } from "@/components/invite/Peacock";
 import { Countdown, InviteActions } from "@/components/invite/Extras";
 import { NowPlaying } from "@/components/invite/NowPlaying";
+import { Chapters } from "@/components/invite/Chapters";
+import { Finale } from "@/components/invite/Finale";
 import { usePointerFx } from "@/hooks/usePointerFx";
 import { Invitation } from "@/components/invite/Invitation";
 
@@ -71,7 +72,7 @@ export const CONFIG = {
       { slug: "haldi", name: "Haldi", when: "Fri 12 Feb · 11:00 AM–1:00 PM · Sun Courtyard", dress: "Yellow and white.", bg: "#E8B400", ink: "#0B1230", art: { urn: "/chapters/urn.webp" }, alt: "A painted brass urn overflowing with marigolds and turmeric paste" },
       { slug: "mehendi", name: "Mehendi", when: "Fri 12 Feb · 4:00–7:00 PM · Garden Pavilion", dress: "Greens and pinks.", bg: "#4F6B2A", ink: "#F7EBD3", art: {}, alt: "An open palm with henna" },
       { slug: "sangeet", name: "Sangeet", when: "Sat 13 Feb · 7:30–11:30 PM · Mirror Hall", dress: "Sequins and dancing shoes.", bg: "#0B1230", ink: "#F7EBD3", art: { dhol: "/chapters/dhol.webp", disco: "/chapters/disco.webp" }, alt: "A mirror-mosaic disco ball", dholLabel: "Play the dhol" },
-      { slug: "wedding", name: "Baraat & Wedding", when: "Sun 14 Feb · 5:30–8:30 PM · Lake Lawn", dress: "Jewel tones.", bg: "#9E1B32", ink: "#F7EBD3", art: { car: "/chapters/car.webp" }, alt: "An ivory-and-gold vintage open-top car decorated with marigold strings" },
+      { slug: "wedding", name: "Baraat & Wedding", when: "Sun 14 Feb · 5:30–8:30 PM · Lake Lawn", dress: "Jewel tones.", bg: "#9E1B32", ink: "#F7EBD3", art: { car: "/chapters/car.webp", heap: "/chapters/wedding/petal-heap.webp", aisle: "/chapters/wedding/aisle.webp" }, alt: "An ivory-and-gold vintage open-top car decorated with marigold strings" },
       { slug: "reception", name: "Reception", when: "Sun 14 Feb · 9:00 PM–1:00 AM · Lake Terrace", dress: "Black tie, Indian or Western.", bg: "#141C4A", ink: "#F7EBD3", art: { palace: "/chapters/palace.webp" }, alt: "The palace at night across the lake, its lit windows reflected in the water" },
     ],
   },
@@ -207,9 +208,8 @@ export default function Invite() {
   const palmRef = useRef(null);
   const chaptersApi = useRef(null);
   const finaleApi = useRef(null);
-  const items = useMemo(() => makeLanterns(L.mode === "mobile"), [L.mode]);
 
-  const refs = useRef({ lanterns: [] });
+  const refs = useRef({});
   const apiRef = useRef(null);
   const openedRef = useRef(true);
   const skyApi = useRef(null);
@@ -220,11 +220,8 @@ export default function Invite() {
   const bind = (k) => (el) => {
     refs.current[k] = el;
   };
-  const bindLantern = (i) => (el) => {
-    refs.current.lanterns[i] = el;
-  };
 
-  const lenisRef = useJourney({ cfg, L, reduced, items, refs, apiRef, openedRef, coverRef });
+  const lenisRef = useJourney({ cfg, L, reduced, refs, apiRef, openedRef, coverRef });
   // A chapter hash needs the chapters straight away; otherwise they mount when the main thread is idle.
   const [late, setLate] = useState(() => CONFIG.chapters.list.some((c) => c.slug === window.location.hash.slice(1)));
   const [ST, setST] = useState(null);
@@ -447,13 +444,11 @@ export default function Invite() {
 
       <div className="fx fx-back" aria-hidden="true">
         {!reduced && <canvas className="art-fx" ref={bind("artCanvas")} data-testid="art-fx-canvas" />}
-        <LanternField items={items} bind={bindLantern} layers={["back", "mid"]} />
       </div>
       <div className="names-layer" ref={bind("names")}>
         <GateTop config={CONFIG} topRef={bind("top")} titleRef={bind("title")} datesRef={bind("dates")} />
       </div>
       <div className="fx" aria-hidden="true">
-        <LanternField items={items} bind={bindLantern} layers={["front"]} />
         <GuestLantern name={guest} guestRef={bind("guest")} />
         {!reduced && <Flock flockRef={bind("flock")} />}
         {!reduced && fine && <div className="cursor-glow" ref={bind("glow")} data-testid="cursor-glow" />}
@@ -476,15 +471,12 @@ export default function Invite() {
         <Mount name="couple" />
         <Mount name="venue-map" />
       </Invitation>
+      <Chapters chapters={CONFIG.chapters.list} labels={{ dress: CONFIG.chapters.dressLabel }} rootRef={chaptersRef} palmRef={palmRef} />
+      <div className="finale-bleed" aria-hidden="true" />
+      <Finale copy={CONFIG.finale} guest={guest} invited={invited} palace={CONFIG.finale.palace} reduced={reduced} phone={L.mode === "mobile"} apiRef={finaleApi} scrollBy={scrollBy} onCard={cardShutter} closing={{ line: CONFIG.coupleLine, footer: CONFIG.footer }} />
       {late && (
         <Suspense fallback={null}>
-          <Below
-            chapters={{ chapters: CONFIG.chapters.list, labels: { dress: CONFIG.chapters.dressLabel }, rootRef: chaptersRef, palmRef }}
-            chapterHook={{ rootRef: chaptersRef, palmRef, lenisRef, reduced, phone: L.mode === "mobile", apiRef: chaptersApi, coverRef }}
-            finale={{ copy: CONFIG.finale, guest, invited, palace: CONFIG.finale.palace, reduced, phone: L.mode === "mobile", apiRef: finaleApi, scrollBy, onCard: cardShutter }}
-            closing={{ line: CONFIG.coupleLine, footer: CONFIG.footer }}
-            onReady={onBelowReady}
-          />
+          <Below chapterHook={{ rootRef: chaptersRef, palmRef, lenisRef, reduced, phone: L.mode === "mobile", apiRef: chaptersApi, coverRef }} onReady={onBelowReady} />
         </Suspense>
       )}
       <NowPlaying apiRef={songApi} />

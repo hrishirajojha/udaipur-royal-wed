@@ -6,6 +6,7 @@ import { ChapterFx } from "@/lib/chapterfx";
 import { addTask } from "@/lib/scheduler";
 
 gsap.registerPlugin(ScrollTrigger);
+// Phone URL-bar show/hide must not trigger a refresh (heights are svh-based and fixed).
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 const PIN = 1.5;
@@ -110,32 +111,15 @@ const henna = (palm, p) => {
 export function useChapters({ rootRef, palmRef, lenisRef, reduced, phone, apiRef, coverRef }) {
   const confettiRef = useRef(null);
 
-  // Lazy art, about one screen ahead.
+  // Lazy art, about one screen ahead. Every box has a fixed CSS size, so a loaded image never changes layout (no refresh needed).
   useEffect(() => {
     const root = rootRef.current;
-    let t = 0;
-    let pending = false;
-    // Refresh after art loads, but never mid-scroll: wait for the scroll to settle.
-    const run = () => {
-      if (!pending) return;
-      pending = false;
-      ScrollTrigger.refresh();
-    };
-    const refresh = () => {
-      pending = true;
-      clearTimeout(t);
-      t = setTimeout(() => {
-        if (!ScrollTrigger.isScrolling()) run();
-      }, 400);
-    };
-    ScrollTrigger.addEventListener("scrollEnd", run);
     const io = new IntersectionObserver(
       (es) =>
         es.forEach((e) => {
           if (!e.isIntersecting) return;
           io.unobserve(e.target);
           e.target.querySelectorAll("img[data-src]").forEach((img) => {
-            img.addEventListener("load", refresh, { once: true });
             img.src = phoneSrc(img.dataset.src);
             img.removeAttribute("data-src");
           });
@@ -143,11 +127,7 @@ export function useChapters({ rootRef, palmRef, lenisRef, reduced, phone, apiRef
       { rootMargin: "100% 0px 100% 0px" },
     );
     root.querySelectorAll(".chapter").forEach((s) => io.observe(s));
-    return () => {
-      io.disconnect();
-      clearTimeout(t);
-      ScrollTrigger.removeEventListener("scrollEnd", run);
-    };
+    return () => io.disconnect();
   }, [rootRef]);
 
   // Mouse / gyro tilt for the backdrop layers (6 / 12 / 20px via --tn in CSS).
@@ -183,81 +163,143 @@ export function useChapters({ rootRef, palmRef, lenisRef, reduced, phone, apiRef
   useEffect(() => {
     const root = rootRef.current;
     const sections = [...root.querySelectorAll(".chapter")];
-    const pins = {};
-    const sangeet = root.querySelector(".ch-sangeet");
-    const confetti = reduced ? null : new Confetti(sangeet.querySelector(".ch-confetti"), phone ? 32 : 140);
-    confettiRef.current = confetti;
-    const fx = reduced ? {} : Object.fromEntries(FX.map((slug) => [slug, new ChapterFx(root.querySelector(`.ch-${slug} canvas.bd-fx`), root.querySelector(`.ch-${slug}`), slug, phone)]));
-    const engines = new Map(Object.values(fx).map((f) => [f.sec, f]));
-    if (confetti) engines.set(sangeet, confetti);
-    let io = null;
-    if (engines.size) {
-      io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? engines.get(e.target).start() : engines.get(e.target).stop())), { threshold: 0.15 });
-      engines.forEach((_, sec) => io.observe(sec));
-    }
-    const ctx = gsap.context(() => {
-      if (reduced) return;
-      sections.forEach((sec) => {
-        const slug = sec.dataset.chapter;
-        const hero = sec.querySelector(".ch-hero");
-        pins[slug] = ScrollTrigger.create({ trigger: sec, start: "top top", end: () => `+=${window.innerHeight * PIN}`, pin: true, anticipatePin: 1, invalidateOnRefresh: true });
-        const vh = () => window.innerHeight;
-        const big = slug === "wedding";
-        const rise = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top bottom", end: "top top", scrub: 0.8, invalidateOnRefresh: true } });
-        rise
-          .fromTo(hero, { y: () => -0.3 * vh(), scale: big ? 0.82 : 0.9 }, { y: () => -0.65 * vh(), scale: big ? 0.92 : 0.97, duration: 0.3, ease: "power1.out" })
-          .to(hero, { y: 0, scale: 1, duration: 0.7, ease: "power1.inOut" })
-          // The copy arrives once the hero has risen clear of it.
-          .fromTo(sec.querySelector(".ch-copy"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "none" }, 0.55);
-        if (slug !== "reception") {
-          // Clear the stage before the next hero crosses in.
-          const exit = { trigger: sec, start: () => pins[slug].start + vh() * PIN * 0.55, end: () => pins[slug].start + vh() * PIN * 0.95, scrub: 0.6, invalidateOnRefresh: true };
-          gsap.fromTo(hero, { opacity: 1 }, { opacity: 0, ease: "power1.in", immediateRender: false, scrollTrigger: exit });
-          gsap.fromTo(sec.querySelector(".ch-copy"), { opacity: 1, y: 0 }, { opacity: 0, y: () => -0.06 * vh(), ease: "power1.in", immediateRender: false, scrollTrigger: exit });
-        }
-        const extra = { trigger: sec, start: "top 75%", end: () => `+=${vh() * 1.75}`, scrub: 0.8, invalidateOnRefresh: true };
-        sec.querySelectorAll(".bd-layer").forEach((layer) => {
-          const sp = DEPTH[layer.dataset.depth] * PARALLAX;
-          gsap.fromTo(layer, { y: () => sp * vh() }, { y: () => -sp * vh(), ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: () => pins[slug].end + vh(), scrub: 0.5, invalidateOnRefresh: true } });
-        });
-        if (slug === "haldi") {
-          ScrollTrigger.create({ trigger: sec, start: "top 55%", onEnter: () => sec.classList.add("is-fly"), onLeaveBack: () => sec.classList.remove("is-fly") });
-          gsap.fromTo(sec.querySelectorAll(".bd-bell"), { rotation: 0 }, { keyframes: { rotation: [0, 18, -14, 10, -7, 4, 0] }, ease: "none", scrollTrigger: { ...extra, scrub: 0.4 } });
-        }
-        if (slug === "mehendi") {
-          gsap.fromTo(sec.querySelectorAll(".bd-glint"), { backgroundPosition: "0% 130%" }, { backgroundPosition: "0% -30%", ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: () => pins[slug].end, scrub: 0.4, invalidateOnRefresh: true } });
-        }
-        if (slug === "wedding") {
-          ScrollTrigger.create({ trigger: sec, start: "top 6%", onEnter: () => sec.classList.add("is-lift"), onLeaveBack: () => sec.classList.remove("is-lift") });
-        }
-        if (slug === "haldi") {
-          gsap.fromTo(sec.querySelectorAll(".ch-splash"), { scale: 0.05, opacity: 0, rotation: (i) => -30 + i * 17 }, { scale: 1, opacity: 0.95, rotation: (i) => i * 9, stagger: 0.09, ease: "back.out(1.6)", scrollTrigger: extra });
-        }
-        if (slug === "wedding") {
-          const petals = sec.querySelectorAll(".ch-petal");
-          gsap.fromTo(
-            petals,
-            { x: 0, y: 0, scale: 0.2, opacity: 0, rotation: 0 },
-            {
-              keyframes: { opacity: [0, 1, 1, 0], ease: "none" },
-              x: (i) => Math.cos((i / petals.length) * Math.PI * 2 + 0.3) * (phone ? 170 : 330) * (0.6 + ((i * 7) % 5) / 10),
-              y: (i) => Math.sin((i / petals.length) * Math.PI * 2 + 0.3) * (phone ? 150 : 230) * (0.6 + ((i * 3) % 5) / 10) - 60,
-              scale: (i) => 0.8 + (i % 4) * 0.2,
-              rotation: (i) => -220 + i * 31,
-              stagger: 0.02,
-              ease: "power2.out",
-              scrollTrigger: { ...extra, start: "top 65%" },
-            },
-          );
-        }
-        if (slug === "reception") {
-          gsap.fromTo(sec.querySelectorAll(".ch-rise-l"), { y: 0, opacity: 0 }, { keyframes: { opacity: [0, 1, 1, 0.85] }, y: (i) => -(0.35 + ((i * 5) % 7) * 0.07) * vh(), stagger: 0.05, ease: "none", scrollTrigger: { ...extra, start: "top 35%", end: () => `+=${vh() * 1.85}` } });
-        }
-        if (slug === "mehendi") {
-          ScrollTrigger.create({ trigger: sec, start: "top top", end: () => `+=${vh() * PIN}`, invalidateOnRefresh: true, onUpdate: (st) => palmRef.current && henna(palmRef.current, st.progress) });
-        }
+    const tracks = Object.fromEntries(sections.map((sec) => [sec.dataset.chapter, sec.parentElement]));
+    // Pin ranges come straight from the CSS tracks, so they exist before any GSAP code runs.
+    const pinStart = (slug) => window.scrollY + tracks[slug].getBoundingClientRect().top;
+    const pins = Object.fromEntries(sections.map((sec) => [sec.dataset.chapter, { get start() { return pinStart(sec.dataset.chapter); }, get end() { return pinStart(sec.dataset.chapter) + window.innerHeight * PIN; } }]));
+    const fx = {};
+    const engines = new Map();
+    const io = reduced ? null : new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? engines.get(e.target).start() : engines.get(e.target).stop())), { threshold: 0.15 });
+    const ctxs = [];
+    // Each chapter's effects and scroll animations are created only when its track is a screen away, one chapter per task.
+    const setup = (sec) => {
+      const slug = sec.dataset.chapter;
+      if (FX.includes(slug)) {
+        fx[slug] = new ChapterFx(sec.querySelector("canvas.bd-fx"), sec, slug, phone);
+        engines.set(sec, fx[slug]);
+      }
+      if (slug === "sangeet") {
+        confettiRef.current = new Confetti(sec.querySelector(".ch-confetti"), phone ? 32 : 140);
+        engines.set(sec, confettiRef.current);
+      }
+      if (engines.has(sec)) io.observe(sec);
+      const trk = tracks[slug];
+      // The chapter's tweens are queued and added a few per task, so no single task builds the whole chapter.
+      const ctx = gsap.context(() => {}, root);
+      ctxs.push(ctx);
+      const queue = [];
+      const later = (fn) => queue.push(fn);
+      const drain = () => {
+        const t0 = performance.now();
+        while (queue.length && performance.now() - t0 < 12) ctx.add(queue.shift());
+        if (queue.length) setTimeout(drain, 0);
+      };
+      const hero = sec.querySelector(".ch-hero");
+      const pin = { get start() { return pinStart(slug); }, get end() { return pinStart(slug) + window.innerHeight * PIN; } };
+      const vh = () => window.innerHeight;
+      const big = slug === "wedding";
+      const extra = { trigger: trk, start: "top 75%", end: () => `+=${vh() * 1.75}`, scrub: 0.8, invalidateOnRefresh: true };
+      later(() => {
+          const rise = gsap.timeline({ scrollTrigger: { trigger: trk, start: "top bottom", end: "top top", scrub: 0.8, invalidateOnRefresh: true } });
+          rise
+            .fromTo(hero, { y: () => -0.3 * vh(), scale: big ? 0.82 : 0.9 }, { y: () => -0.65 * vh(), scale: big ? 0.92 : 0.97, duration: 0.3, ease: "power1.out" })
+            .to(hero, { y: 0, scale: 1, duration: 0.7, ease: "power1.inOut" })
+            // The copy arrives once the hero has risen clear of it.
+            .fromTo(sec.querySelector(".ch-copy"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "none" }, 0.55);
       });
-    }, root);
+      later(() => {
+          if (slug !== "reception") {
+            // Clear the stage before the next hero crosses in.
+            const exit = { trigger: trk, start: () => pin.start + vh() * PIN * 0.55, end: () => pin.start + vh() * PIN * 0.95, scrub: 0.6, invalidateOnRefresh: true };
+            // Phone Mehendi: the palm stays until the next hero crosses in, so there is no empty green screen.
+            const heroExit = phone && slug === "mehendi" ? { ...exit, start: () => pin.start + vh() * PIN * 0.8, end: () => pin.start + vh() * (PIN + 0.2) } : exit;
+            gsap.fromTo(hero, { opacity: 1 }, { opacity: 0, ease: "power1.in", immediateRender: false, scrollTrigger: heroExit });
+            gsap.fromTo(sec.querySelector(".ch-copy"), { opacity: 1, y: 0 }, { opacity: 0, y: () => -0.06 * vh(), ease: "power1.in", immediateRender: false, scrollTrigger: exit });
+          }
+      });
+      later(() => {
+          sec.querySelectorAll(".bd-layer").forEach((layer) =>
+            later(() => {
+            const sp = DEPTH[layer.dataset.depth] * PARALLAX;
+            gsap.fromTo(layer, { y: () => sp * vh() }, { y: () => -sp * vh(), ease: "none", scrollTrigger: { trigger: trk, start: "top bottom", end: () => pin.end + vh(), scrub: 0.5, invalidateOnRefresh: true } });
+            }),
+          );
+      });
+      later(() => {
+          if (slug === "haldi") {
+            ScrollTrigger.create({ trigger: trk, start: "top 55%", onEnter: () => sec.classList.add("is-fly"), onLeaveBack: () => sec.classList.remove("is-fly") });
+            gsap.fromTo(sec.querySelectorAll(".bd-bell"), { rotation: 0 }, { keyframes: { rotation: [0, 18, -14, 10, -7, 4, 0] }, ease: "none", scrollTrigger: { ...extra, scrub: 0.4 } });
+          }
+      });
+      later(() => {
+          if (slug === "mehendi") {
+            gsap.fromTo(sec.querySelectorAll(".bd-glint"), { backgroundPosition: "0% 130%" }, { backgroundPosition: "0% -30%", ease: "none", scrollTrigger: { trigger: trk, start: "top bottom", end: () => pin.end, scrub: 0.4, invalidateOnRefresh: true } });
+          }
+      });
+      later(() => {
+          if (slug === "wedding") {
+            ScrollTrigger.create({ trigger: trk, start: "top 6%", onEnter: () => sec.classList.add("is-lift"), onLeaveBack: () => sec.classList.remove("is-lift") });
+          }
+      });
+      later(() => {
+          if (slug === "haldi") {
+            gsap.fromTo(sec.querySelectorAll(".ch-splash"), { scale: 0.05, opacity: 0, rotation: (i) => -30 + i * 17 }, { scale: 1, opacity: 0.95, rotation: (i) => i * 9, stagger: 0.09, ease: "back.out(1.6)", scrollTrigger: extra });
+          }
+      });
+      later(() => {
+          if (slug === "wedding") {
+            // One scrubbed timeline; the petal tweens join it 8 at a time so no task builds all of them.
+            const petals = [...sec.querySelectorAll(".ch-petal")];
+            const n = petals.length;
+            const tl = gsap.timeline({ scrollTrigger: { ...extra, start: "top 65%" } });
+            for (let k = 0; k < n; k += 8)
+              later(() =>
+                tl.fromTo(
+                  petals.slice(k, k + 8),
+                  { x: 0, y: 0, scale: 0.2, opacity: 0, rotation: 0 },
+                  {
+                    keyframes: { opacity: [0, 1, 1, 0], ease: "none" },
+                    x: (j) => Math.cos(((k + j) / n) * Math.PI * 2 + 0.3) * (phone ? 170 : 330) * (0.6 + (((k + j) * 7) % 5) / 10),
+                    y: (j) => Math.sin(((k + j) / n) * Math.PI * 2 + 0.3) * (phone ? 150 : 230) * (0.6 + (((k + j) * 3) % 5) / 10) - 60,
+                    scale: (j) => 0.8 + ((k + j) % 4) * 0.2,
+                    rotation: (j) => -220 + (k + j) * 31,
+                    stagger: 0.02,
+                    ease: "power2.out",
+                  },
+                  k * 0.02,
+                ),
+              );
+          }
+      });
+      later(() => {
+          if (slug === "reception") {
+            // Rising lanterns stop 24px below the copy, so nothing moving crosses the text (layout offsets ignore transforms).
+            const rise = sec.querySelector(".ch-rise");
+            const copy = sec.querySelector(".ch-copy");
+            const room = (el) => rise.offsetParent.offsetTop + rise.offsetTop - Math.max(el.offsetHeight, el.offsetWidth * 1.5) - (copy.offsetTop + copy.offsetHeight) - 24;
+            gsap.fromTo(sec.querySelectorAll(".ch-rise-l"), { y: 0, opacity: 0 }, { keyframes: { opacity: [0, 1, 1, 0.85] }, y: (i, el) => -Math.max(0, Math.min((0.35 + ((i * 5) % 7) * 0.07) * vh(), room(el))), stagger: 0.05, ease: "none", scrollTrigger: { ...extra, start: "top 35%", end: () => `+=${vh() * 1.85}` } });
+          }
+      });
+      later(() => {
+          if (slug === "mehendi") {
+            ScrollTrigger.create({ trigger: trk, start: "top top", end: () => `+=${vh() * PIN}`, invalidateOnRefresh: true, onUpdate: (st) => palmRef.current && henna(palmRef.current, st.progress) });
+          }
+
+      });
+      drain();
+    };
+    const near = reduced
+      ? null
+      : new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (!e.isIntersecting) return;
+              near.unobserve(e.target);
+              setTimeout(() => setup(e.target.firstElementChild), 0);
+            }),
+          { rootMargin: "100% 0px 100% 0px" },
+        );
+    if (near) Object.values(tracks).forEach((t) => near.observe(t));
 
     // Keep ScrollTrigger in step with Lenis (the journey loop already drives lenis.raf).
     const cover = () => {
@@ -287,8 +329,8 @@ export function useChapters({ rootRef, palmRef, lenisRef, reduced, phone, apiRef
         });
         return hit.length ? hit[hit.length - 1].dataset.chapter : null;
       },
-      start: (slug) => (pins[slug] ? pins[slug].start : window.scrollY + root.querySelector(`[data-chapter="${slug}"]`).getBoundingClientRect().top),
-      pins: () => Object.fromEntries(Object.entries(pins).map(([k, st]) => [k, { start: Math.round(st.start), end: Math.round(st.end), screens: +((st.end - st.start) / window.innerHeight).toFixed(3) }])),
+      start: (slug) => pins[slug].start,
+      pins: () => Object.fromEntries(Object.entries(pins).map(([k, st]) => [k, { start: Math.round(st.start), end: Math.round(st.end), screens: PIN }])),
       particles: () => {
         const c = confettiRef.current;
         const on = (slug, cls) => (root.querySelector(`.ch-${slug}`).classList.contains(cls) ? 1 : 0);
@@ -327,15 +369,15 @@ export function useChapters({ rootRef, palmRef, lenisRef, reduced, phone, apiRef
       });
     document.addEventListener("visibilitychange", onVis);
     document.addEventListener("visibilitychange", onVisConfetti);
-    requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => {
       document.removeEventListener("visibilitychange", onVis);
       document.removeEventListener("visibilitychange", onVisConfetti);
       ScrollTrigger.removeEventListener("refresh", cover);
       if (lenis) lenis.off("scroll", ScrollTrigger.update);
       if (io) io.disconnect();
+      if (near) near.disconnect();
       engines.forEach((e) => e.stop());
-      ctx.revert();
+      ctxs.forEach((c) => c.revert());
     };
   }, [rootRef, palmRef, lenisRef, reduced, phone, apiRef, coverRef]);
 }

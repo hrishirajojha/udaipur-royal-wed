@@ -345,3 +345,39 @@ Reference (stable copy): /app/memory/product/assets/finale-ref/index.html (+ fir
 - REQ-554 [always] The system shall replace the flat white birds with realistic small painted white pigeons animated from a 3-frame wing sprite on desktop.
 - REQ-555 [state] While on a phone, the system shall show no pigeons.
 - REQ-556 [always] The system shall keep the palace silhouettes, floral canopy and petals unchanged.
+
+# Phone stability fix (user, round 4) — highest priority
+- REQ-557 [always] The system shall render every section wrapper (opening, palace strip, invitation, cards, each chapter, finale) at its final height from the first paint, lazy-loading only the images/effects inside.
+- REQ-558 [always] The system shall give every <img> width/height or aspect-ratio.
+- REQ-559 [always] The system shall keep document.documentElement.scrollHeight identical from load to after a full top-to-bottom scroll.
+- REQ-560 [always] The system shall position the sky layers with CSS from the first paint (no JS inserting them into the flow later).
+- REQ-561 [always] The system shall set ScrollTrigger.config({ ignoreMobileResize: true }), use 100svh-based heights, and call ScrollTrigger.refresh() once after the above-the-fold images decode (never repeatedly while scrolling).
+- REQ-562 [state] While on a touch device, the system shall use native scroll only (Lenis off) (same as REQ-535).
+- REQ-563 [always] The system shall initialise each chapter's animations when it is one screen away, splitting heavy setup across frames, so that no main-thread task exceeds 50ms while scrolling.
+- REQ-564 [state] While on a phone, the system shall show the player as a compact single row ≤64px tall pinned to the bottom above the safe area (never over the middle of the sky), auto-minimising to the vinyl on first scroll (supersedes REQ-515's phone height and REQ-522's phone position).
+- REQ-565 [always] The system shall never leave the preview on a failed compile; the build compiles with zero errors and zero console warnings.
+Q-48 Tag: Stability.ScrollCLS — Scale: cumulative layout shift over load + full slow scroll top→footer→top at 390x844, 4x CPU — Meter: PerformanceObserver layout-shift (scripted scroll) + Lighthouse mobile — Must: <0.1 — Plan: <0.02
+
+# Car asset + chapter bottom strip (user, round 5)
+- REQ-566 [always] The system shall use a fal.ai-outpainted car (same car, style, colours, garlands, angle) with both tyres complete down to the ground and ~8% transparent padding on all sides (current /chapters/car.webp alpha touches all four edges).
+- REQ-567 [always] The system shall paint a soft dark blurred contact shadow under the tyres, slightly wider than the car, on a transparent background (WebP alpha + 828px phone version).
+- REQ-568 [always] The system shall verify the new car's bottom 5% rows and left/right 5% columns are fully transparent except the shadow, shown on a checkerboard.
+- REQ-569 [always] The system shall size every pinned/full-screen section with 100lvh (100vh fallback), never 100svh, keeping text inside a 100svh-safe inner box (supersedes the svh heights of REQ-561 for section boxes).
+- REQ-570 [always] The system shall extend each chapter's background colour and backdrop art 15vh past the section's bottom edge (bottom: -15vh).
+- REQ-571 [always] The system shall show no body/wrapper colour anywhere between or below chapters; html/body stay #0B1230 and each chapter's colour starts exactly where the previous one ends.
+- REQ-572 [always] The system shall anchor the trumpet and dhol to the 100lvh section bottom, partly off-screen at the corners, never cut by a strip.
+
+# No lanterns over the palace (user, round 5)
+- REQ-573 [always] The system shall remove every lantern layer that floats over the palace strip (crown, facade, stairs, fountain/forecourt, carpet) on all devices, deleting its canvas/DOM and loop.
+- REQ-574 [always] The system shall keep lanterns only in the opening sky (behind the rising palace) and the finale.
+- REQ-575 [always] The system shall keep the "Priya" guest lantern crossing the dome as a single element animated with CSS transform only.
+- REQ-576 [state] While on a phone, the system shall show the fairy lights static.
+- REQ-577 [state] While the palace section is on screen on a phone, the system shall run at most 1 animation loop.
+
+# Baraat car v4 (user, round 6) — supersedes REQ-566..568 asset
+- REQ-578 [always] The system shall revert to the OLD car.webp (complete windscreen frame: two side posts + full top bar with the garland).
+- REQ-579 [always] The system shall seat the car centred on a crimson-and-gold aisle runner in perspective (narrow at the horizon, widening to the screen bottom) with a thin antique-gold border and scattered rose and marigold petals.
+- REQ-580 [always] The system shall place a painted foreground petal-heap layer (transparent WebP, car's style) in front of the car so the bottom ~6% of each tyre sits in petals and no cut line is visible.
+- REQ-581 [always] The system shall add a dark tight contact shadow under each tyre plus a soft wide shadow under the body.
+- REQ-582 [always] The system shall keep max-height 58vh desktop / 46vh phone, fully visible when settled, with the aisle visible below, and the rise-from-below animation settling it on the aisle.
+- REQ-583 [optional] Where a new fal.ai car passes every check (bottom 15% and left/right 10% transparent; curved tyre bottoms with no straight run >20px; windscreen top bar connecting both posts with the garland hanging from it; no extra wheels, melted chrome, text or people), the system shall swap it in, keeping the aisle, petals and shadows; otherwise, after 2 failed attempts, keep the old car.

@@ -148,6 +148,11 @@ let webpackConfig = {
 
       // Production: the app bundle is requested once the static first screen has loaded (REQ-470), not during parse.
       if (!isDevServer) webpackConfig.plugins.push(new LoadAfterFirstPaint());
+      // cssnano's calc pass can't parse svh units inside calc(); leave calc() as written.
+      if (!isDevServer && webpackConfig.optimization && webpackConfig.optimization.minimizer)
+        webpackConfig.optimization.minimizer.forEach((m) => {
+          if (m.constructor && m.constructor.name === "CssMinimizerPlugin") m.options.minimizer.options = { preset: ["default", { calc: false }] };
+        });
 
       // Overlay's HTML injection + compile-error capture; self-gates on mode !== development.
       if (emergentOverlay) {

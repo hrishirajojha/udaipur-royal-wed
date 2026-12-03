@@ -42,21 +42,23 @@
         <style>
             html, body { background: #0B1230; margin: 0; }
             /* First frame before JS: the opening sky plate and the names, matching the React stage. */
-            #boot-sky { position: absolute; top: 16px; left: 0; right: 0; height: 100vh; height: 100svh; overflow: hidden; background: linear-gradient(180deg,#070c26 0%,#121a4a 30%,#3a2b6b 52%,#8a3d6e 68%,#d9714f 82%,#f3a55a 92%,#f7c27a 100%); }
+            #boot-sky { position: absolute; top: 16px; left: 0; right: 0; height: 100vh; height: 100lvh; overflow: hidden; background: linear-gradient(180deg,#070c26 0%,#121a4a 30%,#3a2b6b 52%,#8a3d6e 68%,#d9714f 82%,#f3a55a 92%,#f7c27a 100%); }
             #boot-track { position: absolute; top: -16px; left: 0; right: 0; height: 300vh; z-index: 0; background: #0b1230; }
-            .sky-stack { position: sticky; top: -16px; height: calc(100vh + 32px); height: calc(100svh + 32px); overflow: hidden; background: linear-gradient(180deg, #2d3d6c 0, #2d3d6c 50%, #6e618a 50%, #6e618a 100%); }
+            .sky-stack { position: sticky; top: -16px; height: calc(100vh + 32px); height: calc(100lvh + 32px); overflow: hidden; background: linear-gradient(180deg, #2d3d6c 0, #2d3d6c 50%, #6e618a 50%, #6e618a 100%); }
             #boot-strip-clip { position: absolute; top: 0; left: 0; right: 0; z-index: 0; overflow: hidden; pointer-events: none; }
             #root { position: relative; z-index: 1; pointer-events: none; }
             .boot-journey { height: 100vh; height: 100svh; }
+            /* The static first screen stays invisible until the app stylesheet has applied (it flips this back), so nothing is ever painted unstyled and then moved. */
+            #boot-track, #boot-strip-clip, .boot-shell { visibility: hidden; }
         </style>
         <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
-        <script defer src="/boot-sky.js?v=5b2a41ae7a"></script>
+        <script defer src="/boot-sky.js?v=0c2a3e8ad8"></script>
         <script defer id="fw-script" src="/vendor/fireworks.js?v=06757828bb"></script>
         <script defer src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
     </head>
     <body>
         <noscript>You need to enable JavaScript to open this invitation.</noscript>
-        <div id="boot-track"><div class="sky-stack"><section id="boot-sky" class="opening-sky" aria-label="Opening sky" data-testid="opening-sky"><div class="sky-drift"><picture><source media="(max-width: 699px), (orientation: portrait)" srcset="/sky/sky-phone.webp" /><img class="sky-layer sky-plate" src="/sky/sky-desktop.webp" alt="" fetchpriority="high" data-testid="sky-plate" /></picture></div><canvas class="sky-layer" data-testid="lanterns-far"></canvas><canvas class="sky-layer sky-fw" aria-label="Fireworks. Tap the sky to launch one." data-testid="fireworks-canvas"></canvas><canvas class="sky-layer" data-testid="lanterns-near"></canvas><div class="sky-tip" data-testid="tap-sky-tip">Tap the sky</div></section></div></div>
+        <div id="boot-track"><div class="sky-stack"><section id="boot-sky" class="opening-sky" aria-label="Opening sky" data-testid="opening-sky"><div class="sky-drift"><picture><source media="(max-width: 699px), (orientation: portrait)" srcset="/sky/sky-phone.webp" /><img class="sky-layer sky-plate" src="/sky/sky-desktop.webp" alt="" fetchpriority="high" data-testid="sky-plate" /></picture></div><canvas class="sky-layer" data-testid="lanterns-far"></canvas><canvas class="sky-layer sky-fw" aria-label="Fireworks. Tap the sky to launch one." data-testid="fireworks-canvas"></canvas><div class="sky-tip" data-testid="tap-sky-tip">Tap the sky</div></section></div></div>
         <div id="boot-strip-clip" aria-hidden="true"><div id="boot-strip" class="strip"></div></div>
         <div id="root"><div class="boot-shell" aria-hidden="true"><section class="journey boot-journey"><div class="gate"><div class="gate-bottom cue" id="boot-cue"><span class="dear" id="boot-dear">Dear Guest</span>SCROLL TO ENTER<i aria-hidden="true"></i></div></div></section><div class="names-layer" id="boot-names"><div class="gate-top"><div class="gate-title"><h1 class="gate-names">Vihaan<b class="amp">&amp;</b>Tara</h1><p class="dates-line">Fri 12 – Sun 14 February 2027</p></div></div></div></div></div>
         <script>
@@ -102,6 +104,8 @@
             })();
         </script>
         <script>
+            // Analytics (page views + events, no session recording) start once the page has loaded and the main thread is idle.
+            function startAnalytics() {
             !(function (t, e) {
                 var o, n, p, r;
                 e.__SV ||
@@ -166,10 +170,12 @@
             posthog.init("phc_DbsPb39SRc8z3EiQ6Dhj6ikv4H4rTKcht9d4sZSesceP", {
                 api_host: "https://ap.emergent.sh",
                 person_profiles: "identified_only",
-                session_recording: {
-                    recordCrossOriginIframes: true,
-                    capturePerformance: false,
-                },
+                disable_session_recording: true,
+            });
+            }
+            addEventListener("load", function () {
+                if (window.requestIdleCallback) requestIdleCallback(startAnalytics, { timeout: 3000 });
+                else setTimeout(startAnalytics, 3000);
             });
         </script>
     </body>

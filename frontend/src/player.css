@@ -316,37 +316,71 @@
     outline-offset: 3px;
 }
 
+/* Phone: one compact row (64px) pinned to the bottom above the safe area, the same place before and after the first scroll. */
 @media (max-width: 699px) {
-    .np-pill {
-        height: 96px;
-        gap: 12px;
-        padding: 0 14px 0 10px;
+    .np-pill,
+    .np-pill.is-corner {
+        left: 8px;
+        right: 8px;
+        bottom: calc(8px + var(--np-safe));
+        width: auto;
+        height: 64px;
+        gap: 10px;
+        padding: 0 10px 0 8px;
+        transform: none;
+        box-shadow: 4px 4px 0 #c2406f;
+    }
+
+    .np:not(.is-open) .np-pill,
+    .np:not(.is-open) .np-pill.is-corner {
+        transform: translate(30vw, 40px) scale(0.2);
     }
 
     .np-vinyl-big {
-        width: 72px;
-        height: 72px;
+        width: 48px;
+        height: 48px;
     }
 
-    .np-title {
-        font-size: 21px;
+    .np-label b {
+        display: none;
     }
 
-    .np-sub {
-        font-size: 12px;
+    .np-text {
+        gap: 1px;
     }
 
     .np-now {
-        font-size: 11px;
+        font-size: 10px;
+        gap: 8px;
     }
 
+    .np-bars {
+        height: 10px;
+    }
+
+    .np-title {
+        font-size: 19px;
+    }
+
+    .np-sub,
     .np-spotify {
-        font-size: 11px;
+        display: none;
     }
 
     .np-play {
-        width: 52px;
-        height: 52px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .np-close {
+        top: -12px;
+        right: 4px;
+        width: 28px;
+        height: 28px;
+    }
+
+    .np-close::after {
+        inset: -8px;
     }
 }
 

@@ -14,6 +14,24 @@
     pointer-events: auto;
 }
 
+/* Zero-height lead-in: the Reception lake fades into the finale's #141c4a top, so the join reads as one scene. */
+.finale-bleed {
+    position: relative;
+    z-index: 20;
+    height: 0;
+    pointer-events: none;
+}
+
+.finale-bleed::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22vh;
+    background: linear-gradient(180deg, rgba(20, 28, 74, 0) 0%, rgba(20, 28, 74, 0.55) 45%, #141c4a 100%);
+}
+
 .finale *,
 .finale *::before,
 .finale *::after {

@@ -1,0 +1,21 @@
+{
+ "call": "v4 car c",
+ "endpoint": "fal-ai/nano-banana-pro/edit",
+ "seed": 31,
+ "prompt": "Repaint the car in the first image as a brand-new full painting, keeping its design: an ivory-and-gold 1930s open-top touring car with chrome details and glowing warm headlamps, turned slightly to a three-quarter front view. It has a COMPLETE chrome windscreen frame: two upright chrome side posts AND a full horizontal chrome top bar joining them across the top, and a thick garland of orange and yellow marigolds hangs draped from that top bar. Marigold garlands are draped across the bonnet, and a red-rose-and-marigold garland runs across the front bumper. Show the WHOLE car including ALL FOUR wheels, complete and perfectly round, white-wall tyres with gold hubs, the full tyres down to the ground. Exactly four wheels. Keep the car exactly as small and as centred as in the first image: it occupies only the central 60 percent of the square canvas, with wide empty magenta space on every side (left, right, above and below the tyres); nothing touches or comes near the edges. Rich lavish painted style, fine detail, warm gold light, crisp edges. No ground, no road, no shadow. No number plate. The ENTIRE background, edge to edge, is one single flat pure magenta colour #FF00FF with nothing else in it. Absolutely no people, no faces, no hands, no figures, no text, no letters or numbers, no sparkles or lens flares. Clean crisp edges, no cast shadow on the background.",
+ "params": {
+  "aspect_ratio": "1:1",
+  "resolution": "2K",
+  "seed": 31,
+  "num_images": 1,
+  "output_format": "png"
+ },
+ "references": [
+  "out/v4-carref-pad.png"
+ ],
+ "returned_size": [
+  2048,
+  2048
+ ],
+ "secs": 48
+}

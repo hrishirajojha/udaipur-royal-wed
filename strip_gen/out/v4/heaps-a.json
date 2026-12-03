@@ -1,0 +1,21 @@
+{
+ "call": "v4 heaps a",
+ "endpoint": "fal-ai/nano-banana-pro/edit",
+ "seed": 12,
+ "prompt": "Using the first image only as a painting-style reference (the same lavish painted brushwork, fine detail, warm gold light, rich marigold and rose decoration, clean crisp edges), paint ONE long low horizontal drift of loose fresh flower petals lying on the ground, seen from the front at ground level: red and pink rose petals, orange and yellow marigold petals and a few whole marigold heads, heaped into two soft rounded mounds on the left and the right with a lower, thinner trail of petals joining them in the middle. The drift spans the full width of the image, is low and wide, with a flat bottom edge and a soft irregular top edge of individual petals. Photo-real painted petals with soft shading. The ENTIRE background, edge to edge, is one single flat pure magenta colour #FF00FF with nothing else in it. Absolutely no people, no faces, no hands, no figures, no text, no letters or numbers, no sparkles or lens flares. Clean crisp edges, no cast shadow on the background.",
+ "params": {
+  "aspect_ratio": "21:9",
+  "resolution": "2K",
+  "seed": 12,
+  "num_images": 1,
+  "output_format": "png"
+ },
+ "references": [
+  "/app/strip_gen/out/worlds/ref-style.png"
+ ],
+ "returned_size": [
+  3168,
+  1344
+ ],
+ "secs": 42
+}

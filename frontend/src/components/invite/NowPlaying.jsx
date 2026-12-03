@@ -55,9 +55,10 @@ const aboveCue = () => {
 
 const useFirstScreen = () => {
   const [first] = useState(() => window.innerHeight >= 700 && window.scrollY < 4);
-  const [bottom, setBottom] = useState(first ? aboveCue : 0);
+  const phone = window.innerWidth < 700;
+  const [bottom, setBottom] = useState(first && !phone ? aboveCue : 0);
   useEffect(() => {
-    if (!first) return undefined;
+    if (!first || phone) return undefined;
     const on = () => setBottom(aboveCue());
     window.addEventListener("resize", on);
     const t = setTimeout(on, 50);
@@ -65,8 +66,8 @@ const useFirstScreen = () => {
       window.removeEventListener("resize", on);
       clearTimeout(t);
     };
-  }, [first]);
-  return [first, bottom];
+  }, [first, phone]);
+  return [first, phone ? null : bottom];
 };
 
 export const NowPlaying = ({ apiRef }) => {
@@ -111,9 +112,10 @@ export const NowPlaying = ({ apiRef }) => {
     if (failed) audioRef.current.dataset.failed = "1";
   }, [failed]);
 
+  // The pill moves to its corner slot only after it has faded out (hidden), so the move is never a visible layout shift.
   const minimise = useCallback(() => {
     setOpen(false);
-    setCorner(true);
+    setTimeout(() => setCorner(true), 500);
   }, []);
 
   // First scroll folds the first-screen pill into the corner vinyl.
@@ -164,7 +166,7 @@ export const NowPlaying = ({ apiRef }) => {
       });
   }, []);
 
-  const pillStyle = corner ? undefined : { bottom: cueBottom };
+  const pillStyle = corner || cueBottom === null ? undefined : { bottom: cueBottom };
   return (
     <div className={`np${failed ? " is-failed" : ""}${open ? " is-open" : ""}${corner ? " is-cornered" : ""}`} data-testid="now-playing" data-playing={playing ? "1" : "0"} data-open={open ? "1" : "0"}>
       <audio ref={audioRef} preload="none" loop data-testid="song-audio">

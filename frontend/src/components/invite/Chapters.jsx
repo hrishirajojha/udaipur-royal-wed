@@ -141,7 +141,16 @@ const Hero = ({ c, palmRef }) => {
     return (
       <>
         <Petals />
-        <Art src={c.art.car} alt={c.alt} className="ch-car" testId="wedding-car" />
+        {/* The car box has the car's aspect, so the shadows and petal heaps stay locked to the tyres while it rises. */}
+        <div className="ch-car-box" data-testid="wedding-car-box">
+          <span className="ch-car-shadow" aria-hidden="true">
+            <i />
+            <i />
+          </span>
+          <Art src={c.art.car} alt={c.alt} className="ch-car" testId="wedding-car" />
+          <Art src={c.art.heap} alt="" className="ch-heap ch-heap-l" testId="wedding-heap-left" />
+          <Art src={c.art.heap} alt="" className="ch-heap ch-heap-r" testId="wedding-heap-right" />
+        </div>
       </>
     );
   return (
@@ -157,12 +166,13 @@ export const Chapters = ({ chapters, labels, rootRef, palmRef }) => (
   <div className="chapters" ref={rootRef} data-testid="chapters">
     <BackdropSprites />
     {chapters.map((c, i) => (
+      // The track reserves the chapter's whole scroll length in CSS (1 + 1.5 screens); the section sticks inside it.
+      <div className="ch-track" key={c.slug} data-track={c.slug} style={{ zIndex: 10 + i }}>
       <section
-        key={c.slug}
         id={`chapter-${c.slug}`}
         className={`chapter ch-${c.slug}`}
         data-chapter={c.slug}
-        style={{ "--ch-bg": c.bg, "--ch-ink": c.ink, "--ch-soft": c.soft, zIndex: 10 + i }}
+        style={{ "--ch-bg": c.bg, "--ch-ink": c.ink, "--ch-soft": c.soft }}
         aria-labelledby={`ch-name-${c.slug}`}
         data-testid={`chapter-${c.slug}`}
       >
@@ -177,17 +187,16 @@ export const Chapters = ({ chapters, labels, rootRef, palmRef }) => (
             </>
           )}
         </div>
+        {c.slug === "wedding" && <img data-src={c.art.aisle} alt="" className="ch-aisle" decoding="async" data-testid="wedding-aisle" />}
         <div className="ch-copy">
           <h2 className="ch-name" id={`ch-name-${c.slug}`} data-testid={`chapter-name-${c.slug}`}>
             {c.name}
           </h2>
           <p className="ch-when" data-testid={`chapter-when-${c.slug}`}>
-            {c.when.split(" · ").map((part, k, all) => (
-              <React.Fragment key={k}>
-                {k ? " · " : ""}
-                <span className={k === all.length - 1 ? "ch-when-part ch-venue" : "ch-when-part"}>{part}</span>
-              </React.Fragment>
-            ))}
+            {/* Date and time stay together; on phones the venue takes its own line and the separator drops. */}
+            <span className="ch-when-dt">{c.when.split(" · ").slice(0, -1).join(" · ")}</span>
+            <span className="ch-when-sep"> · </span>
+            <span className="ch-when-part ch-venue">{c.when.split(" · ").pop()}</span>
           </p>
           <p className="ch-dress" data-testid={`chapter-dress-${c.slug}`}>
             <span className="ch-dress-label">{labels.dress}</span> {c.dress}
@@ -198,6 +207,7 @@ export const Chapters = ({ chapters, labels, rootRef, palmRef }) => (
         </div>
         {c.slug !== "wedding" && c.slug !== "sangeet" && <canvas className="bd-fx" aria-hidden="true" data-testid={`${c.slug}-fx`} />}
       </section>
+      </div>
     ))}
   </div>
 );

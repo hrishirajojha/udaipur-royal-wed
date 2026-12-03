@@ -21,7 +21,7 @@
     return c;
   }
 
-  // groups: [{ n, minW, maxW, speed }]; lite mode puts far + near on one canvas at DPR 1.
+  // groups: [{ n, minW, maxW, speed }]; only the far swarm remains (behind the rising palace).
   function swarm(canvas, groups, blur, maxDpr) {
     var still = reduce();
     var ctx = canvas.getContext("2d"), W = 0, H = 0, dpr = 1;
@@ -100,12 +100,10 @@
   // Lanterns and fireworks start right after the first frame is painted, so the static first screen paints without waiting on them.
   function go() {
   var far = { n: B.lite ? 16 : 60, minW: 6, maxW: 22, speed: 0.35 };
-  var near = { n: B.lite ? 4 : 14, minW: 26, maxW: B.lite ? 52 : 72, speed: 0.55 };
   B.farN = far.n;
   if (B.lite) {
-    cv[2].remove();
-    B.swarms = [swarm(cv[0], [far, near], 0, 1)];
-  } else B.swarms = [swarm(cv[0], [far], 0.6, 1.5), swarm(cv[2], [near], 0, 1.5)];
+    B.swarms = [swarm(cv[0], [far], 0, 1)];
+  } else B.swarms = [swarm(cv[0], [far], 0.6, 1.5)];
   if (!B.visible) B.swarms.forEach(function (sw) { sw.pause(); });
 
   function mountFireworks() {

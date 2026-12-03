@@ -273,11 +273,21 @@ export const Finale = ({ copy, guest, invited, palace, reduced, phone, apiRef, s
     return () => io.disconnect();
   }, [phone]);
 
+  // Sprites, canvases and the fireworks engine are created only when the finale is a screen away.
   useEffect(() => {
-    bursts.current = reduced ? null : mountFinaleFireworks(fwRef.current, sectionRef.current, phone);
-    swarm.current = reduced ? null : mountSwarm(lanRef.current, sectionRef.current, phone);
     const t = timers.current;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting || reduced) return;
+        io.disconnect();
+        bursts.current = mountFinaleFireworks(fwRef.current, sectionRef.current, phone);
+        t.push(setTimeout(() => (swarm.current = mountSwarm(lanRef.current, sectionRef.current, phone)), 0));
+      },
+      { rootMargin: "100% 0px" },
+    );
+    io.observe(sectionRef.current);
     return () => {
+      io.disconnect();
       t.forEach(clearTimeout);
       if (bursts.current) bursts.current.stop();
       if (swarm.current) swarm.current.stop();

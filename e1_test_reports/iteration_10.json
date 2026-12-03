@@ -1,0 +1,106 @@
+{
+ "iteration": 10,
+ "mode": "retest",
+ "passed": 12,
+ "failed": 0,
+ "bugs": [],
+ "action_items": [
+  {
+   "type": "human_verification",
+   "severity": "low",
+   "detail": "iOS real-device checks (address bar show/hide, real touch scroll) are human-required per spec_deviations."
+  },
+  {
+   "type": "note",
+   "severity": "low",
+   "detail": "Stale GSAP-pin checks (p2-*, strip-seamless-teal, pill-*) were not re-run; the iteration 10 set is the p2x/p2y/p2v/v5 checks listed below."
+  }
+ ],
+ "retest_needed": false,
+ "checks": [
+  {
+   "criterion": "JRN-225 load CLS",
+   "name": "p2y-load-cls-throttled",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "3 cold loads 390x844 DPR3 touch, CPU 6x, ~400kbps/400ms: CLS 0.0009 each (tap-sky-tip only)"
+  },
+  {
+   "criterion": "JRN-225 scroll stability",
+   "name": "p2x-phone-scroll-stability",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "touch drag top->footer->top at 4x CPU: CLS 0.0011, scrollHeight 16758 at load/bottom/top, jumps []"
+  },
+  {
+   "criterion": "JRN-230 no colour strip",
+   "name": "p2y-chapter-bottom-no-strip",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "84 frames over chapters at heights 844/900/760: teal (#0F5E5A) share of bottom 80px never >2%"
+  },
+  {
+   "criterion": "JRN-228/229 car",
+   "name": "p2v-wedding-car",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "car 56vh at 1470x800 with 10vh below, 44.1vh at 390x844 with 12vh below. car.webp alpha>16 bbox (35,69,1165,978) of 1200x996, so the padding is transparent (edge rows only carry a faint alpha<=3 shadow)"
+  },
+  {
+   "criterion": "JRN-231 lanterns/loops",
+   "name": "p2v-phone-budget",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "palace section loops=1 (journey/art-fx); max loops/canvases 2 page-wide; no duplicates"
+  },
+  {
+   "criterion": "Phone polish",
+   "name": "p2y-phone-polish-text",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "320 & 390: all 4 countdown labels inside arches; every chapter-when has 2 lines (date/time, venue) with no dangling '\u00b7'; mehendi palm visible opacity 1 at chapter end"
+  },
+  {
+   "criterion": "Player regression",
+   "name": "p2x-phone-player-compact",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "pill 374x64 at y=772, 0 bytes before play, plays, no autoplay after reload"
+  },
+  {
+   "criterion": "Finale wish regression",
+   "name": "p2v-finale-wish",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "wish released and persisted, posts [], no dialogs (XSS text escaped), footer not covered"
+  },
+  {
+   "criterion": "Hashes/guest",
+   "name": "v5-chapter-hash-links",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "#mehendi y=7435, #reception y=13765 land with chapter top 0"
+  },
+  {
+   "criterion": "Console/greeting/meta",
+   "name": "p2x-clean-build-console",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "no overlay, 'Dear Guest', 0 app errors, no recorder requests (only dev ws noise)"
+  },
+  {
+   "criterion": "Cards/sticky tracks",
+   "name": "p2x-chapters-sticky-tracks",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "re-run: all 5 chapters sticky top 0 at 390 and 1470, hero transforms change with scroll, each event card lands on its chapter"
+  },
+  {
+   "criterion": "Opening fireworks",
+   "name": "v5-fireworks-tap-behaviour",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "sha 06757828...fec matches; swipe 0 bursts, tap bursts, flashes=1"
+  }
+ ]
+}

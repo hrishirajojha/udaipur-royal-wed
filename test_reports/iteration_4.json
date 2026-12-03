@@ -1,0 +1,32 @@
+{
+  "summary": "Frontend-only test (Playwright chromium) at 390x844 and 390x900 mobile+touch (html.is-lite on) and 1470x800 desktop. Passed: no console or page errors on either viewport; greeting reads 'Dear Priya & family'. Phone palace: at 700px the dome shows only the guest lantern (div.ln-guest with a sprite img and p.ln-guest-text 'Priya'); no other lantern DOM or canvases are visible at 1200/1700/2200/2800. __invite.loops() = {loops:1, canvases:1, tasks:['journey','art-fx'], engines:[]} at every sample. 0 .ln-layer/.ln-front/.ln-mid/.ln-back nodes, no canvas[data-testid=lanterns-near] on phone or desktop. The opening has canvas lanterns-far and fireworks-canvas. Wedding chapter: phone src /chapters/m/car.webp (828x687), desktop /chapters/car.webp; full round tyres are visible on both, nothing is cut flat. Trumpet is bottom-left and dhol bottom-right. Bottom-edge band scan: 177 samples on the first pass (every 150px through all chapters at 844, then at 900 after resizing, plus 3 resizes from 844 to 900 mid-scroll), then 108 samples every 30px around each join (cards-haldi, every chapter-to-chapter join, reception-finale) at 844 and 900. 0 rows were flat teal (#0F5E5A) and 0 were dark. scrollHeight stayed constant during a full scroll: 16758 at 390x844, 17541 at 390x900 (fresh load), 16739 at 1470x800. Finale: typing a wish gives counter 21/80, release works and the lantern rises (top 10 to -213px, fades out), finaleState goes to 'releasing'. Player: present, no autoplay (audio paused, sound.on false). Play works: audio plays, aria becomes 'Pause Kabira'. First screen: layout-shift CLS is 0.0009 (gate-title/tap-sky-tip); h1 drifts 70 to 59px over about 1s, which looks like the intro transform animation. All 4 QA pages return 200 with no broken images, and the #wedding-car-v3 anchor exists.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Wedding car .ch-car (chapters.css line 334)", "issue": "The car shadow is still doubled by CSS. .ch-car has filter: drop-shadow(0 18px 16px rgba(40,0,8,0.35)) on top of the contact shadow baked into car.webp. The drop-shadow copies the whole alpha silhouette, baked shadow included. The requirement says one soft contact shadow, not doubled by CSS, and strip-review says the CSS shadow was removed, but this filter remains. Remove it, or keep only a very faint one.", "selector": ".ch-car", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Reception to finale join (phone 390x844, scrollY ~15420)", "issues": ["Hard horizontal edge where the reception sticky box ends and the finale starts: dark navy lake bottom against the purple starry finale. It is not teal and not a gap, but the line is visible. The 15vh bleed does not soften it, because the finale paints over it."]},
+      {"screen": "Countdown arches (phone)", "issues": ["The 'MINUTES' and 'SECONDS' labels are wider than their arch outlines and touch the arch edges."]},
+      {"screen": "Mehendi end of track (phone)", "issues": ["Near the end of each track the chapter content fades out. This leaves a mostly empty green screen with only the bangles and leaves at the bottom, for roughly 1 viewport. It may be intended, but it reads as dead space."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Remove or greatly reduce filter: drop-shadow on .ch-car (chapters.css:334) so only the baked contact shadow shows",
+    "Optional: soften the reception-to-finale seam (gradient on the finale top, or let the reception bleed show above it)",
+    "Optional: when the viewport height changes, layout is not fully recomputed: 844 to 900 resize gives scrollHeight 17486, a fresh load at 900 gives 17541 (55px difference). No gap was seen.",
+    "Optional cleanup: dead .ln-back/.ln-front CSS rules remain in opening.css:228 and journey.css:657"
+  ],
+  "critical_code_review_comments": [
+    "chapters.css .ch-car keeps the CSS drop-shadow filter, which contradicts the 'shadow not doubled' note",
+    "Dead lantern-layer CSS selectors (.ln-back .sprite-lantern) are still present after LanternField was removed"
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "95%"},
+  "seed_data_creation": "None. One TEST_ wish was typed and released in the finale (client-side/localStorage only).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use new_context(is_mobile=True, has_touch=True) for lite mode. Track tops at 390x844: haldi 5323, mehendi 7433, sangeet 9543, wedding 11653, reception 13763, finale 15873. Band scan: clip the bottom 10px of the screen and check pixel colour with PIL (script at /tmp/bands.py). Do not write into frontend/public."
+}

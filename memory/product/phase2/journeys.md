@@ -100,3 +100,18 @@ superseded: [JRN-104, JRN-105, JRN-106, JRN-107, JRN-108, JRN-109, JRN-110, JRN-
 - **JRN-222** · steps: look at the bottom corners · expected: a realistic painted dhol bottom-right and brass trumpet bottom-left (no flat silhouettes), partly cut off by the edges, softly blurred, gently moving with scroll; on phone smaller and not overlapping the car.
 - **JRN-223** · steps: watch the birds on desktop; check phone · expected: desktop shows small realistic white pigeons flapping (3-frame sprite); phone shows no pigeons.
 - **JRN-224** · steps: compare the rest of the chapter · expected: palace silhouettes, floral canopy, petals, title and text unchanged; text contrast ≥4.5:1.
+
+## Phone stability (round 4)
+- **JRN-225** · steps: at 390x844 with 4x CPU, load /?guest=Priya, log scrollHeight, scroll slowly to the footer and back up, log scrollHeight again · expected: identical heights; layout-shift sum <0.1; the view never jumps back to an earlier section by itself; no long task >50ms while scrolling.
+- **JRN-226** · steps: load on a phone · expected: the player is a compact single row ≤64px at the bottom above the safe area, not over the middle of the sky; it folds into the vinyl on first scroll.
+- **JRN-227** · steps: open the preview and the console · expected: no "Compiled with problems" overlay; zero errors and zero warnings.
+- superseded: [JRN-197 (phone layout only)]
+
+## Car asset + chapter bottom strip (round 5)
+- **JRN-228** · steps: open the new car image on a checkerboard · expected: both tyres complete and round to the ground, a soft shadow under them, transparent padding all round; the bottom 5% and side 5% are transparent except the shadow.
+- **JRN-229** · steps: scroll the Wedding chapter until the car settles at 1470x800 and 390x844 · expected: visible ground space and the shadow under the tyres; the car is ≤58vh/≤46vh.
+- **JRN-230** · steps: on a phone (Android Chrome / iPhone Safari or emulation toggling the address bar) scroll slowly through all five chapters with the bar shown and hidden · expected: no teal or other colour strip at the bottom at any point; the trumpet and dhol sit on the chapter ground at the corners, never cut.
+- **JRN-231** · steps: at 390x844, 4x CPU, scroll from the opening through the palace to the carpet · expected: no lanterns float in front of the crown, facade, stairs, fountain or carpet (only the "Priya" lantern crosses the dome); smooth, no stutter; window.__invite.loops() ≤1 loop in the palace section; fountain water, petals, peacock and static fairy lights remain.
+- superseded: [JRN-228]
+- **JRN-232** · steps: scroll the Wedding chapter until the car settles at 1470x800 and 390x900 (bar hidden) · expected: the car has a complete windscreen frame with the garland hanging from its top bar; it sits on a perspective crimson-and-gold aisle runner with petals; the tyre bottoms are buried in painted petal heaps (no straight cut line visible); there are contact and body shadows; the aisle is visible below the car.
+- **JRN-233** · steps: if a new car was swapped in, open the checker page · expected: old vs new on a checkerboard plus zoom crops of the windscreen top and both tyres; all automated checks pass.
