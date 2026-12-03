@@ -1,0 +1,32 @@
+{
+ "seam": {
+  "desktop": {
+   "error": "boundary off screen: end=5387.46 scrollY=4679"
+  },
+  "mobile": {
+   "boundary_screen_row": 422,
+   "strip_side": {
+    "mode": "#0F5E5A",
+    "share": 1.0,
+    "max_delta_mode_vs_teal": 0
+   },
+   "page_side": {
+    "mode": "#0F5E5A",
+    "share": 1.0,
+    "max_delta_mode_vs_teal": 0
+   }
+  }
+ },
+ "load_runs_s": [
+  3.24,
+  3.65,
+  3.25
+ ],
+ "load_median_s": 3.25,
+ "webp_requested_at_first_screen": [
+  "strip-01.webp",
+  "strip-02.webp",
+  "strip-03.webp",
+  "strip-04.webp"
+ ]
+}

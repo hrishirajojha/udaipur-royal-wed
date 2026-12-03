@@ -392,3 +392,26 @@ Q-48 Tag: Stability.ScrollCLS — Scale: cumulative layout shift over load + ful
 - REQ-590 [always] The system shall show Share as a white button with a share icon.
 - REQ-591 [unwanted] If the Web Share API (with file sharing) is unavailable, then the system shall hide the Share button.
 - REQ-592 [always] The system shall give every button a visible focus ring, a pressed state that sinks 2px, and a ≥44px tap target.
+
+# Phone "smooth like butter" (user, round 8) — applies to phones (<700px) and low-end devices (deviceMemory ≤4, hardwareConcurrency ≤4, Save-Data); desktop unchanged
+- REQ-593 [always] The system shall delete the guest lantern over the dome on all devices (supersedes REQ-575).
+- REQ-594 [state] While in phone/low-end mode, the system shall mount zero canvases and zero requestAnimationFrame loops (no fireworks, lantern swarms, petals, confetti, fountain particles, glints, birds, parallax) and hide "Tap the sky".
+- REQ-595 [state] While in phone/low-end mode, the system shall show a still painted opening sky plate (fireworks + ~20 lanterns painted in, WebP <150KB) and a still finale sky plate (lanterns + 2–3 bursts, WebP <150KB).
+- REQ-596 [state] While in phone/low-end mode, the system shall allow only a one-time 500ms ease-out opacity+transform fade/slide per chapter hero on entry and the vinyl spin (paused when music is paused); wish release shows the confirmation + share card with no animation.
+- REQ-597 [state] While in phone/low-end mode, the system shall use native scroll with no smooth-scroll library, scroll-jacking, scroll-snap, GSAP pinning or scrubbing; chapters are stacked sections revealed by one shared IntersectionObserver (unobserve after).
+- REQ-598 [always] The system shall do no work in scroll/resize listeners (passive + rAF-throttled if unavoidable) and read no layout during scroll.
+- REQ-599 [always] The system shall never use background-attachment: fixed, nor position: fixed layers on phone except the music button.
+- REQ-600 [state] While in phone/low-end mode, the system shall use no CSS filter, backdrop-filter, mix-blend-mode, large/animated box-shadows, CSS masks on large images or SVG filters.
+- REQ-601 [always] The system shall animate only transform/opacity, with will-change only on the element currently animating (removed afterwards).
+- REQ-602 [always] The system shall apply content-visibility: auto with contain-intrinsic-size equal to the real height to every section below the first screen.
+- REQ-603 [state] While in phone/low-end mode, the system shall not render desktop-only layers (conditional render, not display:none).
+- REQ-604 [state] While on a phone, the system shall show the palace strip at 130vw centred (left −15vw) from 1280px-wide WebP q≈70 tiles, with dome, both pavilions and the full finial visible.
+- REQ-605 [always] The system shall serve phone-sized images via srcset/sizes with width/height or aspect-ratio and decoding="async"; only first-screen images are eager with fetchpriority="high"; others lazy.
+- REQ-606 [state] While on a phone, the system shall keep total image download for a full scroll <2.5MB with no image >300KB, and pre-decode the next section's main image one screen ahead.
+- REQ-607 [state] While in phone/low-end mode, the system shall never download fireworks.js, lantern code or GSAP.
+- REQ-608 [always] The system shall run no main-thread task >50ms after the first screen, deferring analytics and non-essentials to requestIdleCallback.
+- REQ-609 [always] The system shall preload only the 2 first-screen fonts (swap, size-adjusted fallbacks, Latin subset).
+- REQ-610 [always] The system shall keep REQ-557..572 (fixed page height, CLS <0.1, 100lvh + bleed, #0B1230).
+Q-49 Tag: Performance.PhoneFrames — Scale: % frames >16.7ms; frames >50ms; longest frame — Meter: Chrome trace, 390x844, 4x CPU, steady top→bottom scroll — Must: <5%, 0, ≤50ms — Plan: <2%, 0
+Q-50 Tag: Performance.LighthousePhone — Lighthouse mobile prod: LCP <2.5s, TBT <200ms, CLS <0.1, first-load KB reported
+Q-51 Tag: Performance.RealAndroid — screen recording on a real Android phone top→bottom→top — Meter: human

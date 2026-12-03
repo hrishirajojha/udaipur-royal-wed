@@ -116,3 +116,11 @@ superseded: [JRN-104, JRN-105, JRN-106, JRN-107, JRN-108, JRN-109, JRN-110, JRN-
 - **JRN-232** · steps: scroll the Wedding chapter until the car settles at 1470x800 and 390x900 (bar hidden) · expected: the car has a complete windscreen frame with the garland hanging from its top bar; it sits on a perspective crimson-and-gold aisle runner with petals; the tyre bottoms are buried in painted petal heaps (no straight cut line visible); there are contact and body shadows; the aisle is visible below the car.
 - **JRN-233** · steps: if a new car was swapped in, open the checker page · expected: old vs new on a checkerboard plus zoom crops of the windscreen top and both tyres; all automated checks pass.
 - **JRN-234** · steps: release a wish and inspect the share-card buttons at 390x844 and 1470x800 · expected: "Download" (gold, label fully readable over the sheen), "WhatsApp" (white, green official glyph, plum label), "Share" (white, share icon; hidden where Web Share with files is unsupported); all 52px tall, single-line labels, equal widths with a 12px gap on desktop; stacked full-width at 390 with Download first; focus ring and a 2px press visible.
+
+## Phone smooth (round 8)
+- superseded: [JRN-231 (guest lantern), JRN-162, JRN-220 (phone canvases)]
+- **JRN-235** · steps: on 390x844, document.querySelectorAll('canvas').length and the rAF loop counter with music paused · expected: 0 and 0; no fireworks.js/GSAP/lantern chunk requested; no "Tap the sky"; still painted sky plates in the opening and the finale.
+- **JRN-236** · steps: Chrome trace at 390x844, 4x CPU, steady scroll top→bottom · expected: <5% frames over 16.7ms, zero over 50ms.
+- **JRN-237** · steps: scroll the chapters on phone · expected: stacked sections, each hero fades/slides in once (500ms); no pinning; the dhol tap still works; desktop unchanged.
+- **JRN-238** · steps: palace on phone · expected: 130vw strip centred, dome finial and both pavilions visible, never cut at the top.
+- **JRN-239** · steps: full phone scroll HAR · expected: images <2.5MB total, none >300KB, no desktop files; Lighthouse LCP <2.5s, TBT <200ms, CLS <0.1.

@@ -1,0 +1,112 @@
+{
+ "desktop": {
+  "info": {
+   "layout": {
+    "mode": "desktop",
+    "vw": 1470,
+    "vh": 708,
+    "stripW": 1470,
+    "tileH": 1102.5,
+    "stripH": 5512.5,
+    "offset": -125.03999999999996,
+    "dome": 1021.5600000000002,
+    "domeTip": 580.5600000000001,
+    "carpet": 4284.96,
+    "height": 5387.46
+   },
+   "pacing": {
+    "screens": 5.552203389830509,
+    "scroll": 3930.96,
+    "vh": 708
+   },
+   "sw": 1470,
+   "cw": 1470
+  },
+  "shots": {
+   "0": {
+    "y": 0,
+    "section": "sky"
+   },
+   "15": {
+    "y": 728,
+    "section": "crown"
+   },
+   "30": {
+    "y": 1456,
+    "section": "crown"
+   },
+   "45": {
+    "y": 2184,
+    "section": "facade"
+   },
+   "60": {
+    "y": 2912,
+    "section": "courtyard"
+   },
+   "75": {
+    "y": 3640,
+    "section": "courtyard"
+   },
+   "90": {
+    "y": 4368,
+    "section": "carpet"
+   }
+  },
+  "errors": []
+ },
+ "mobile": {
+  "info": {
+   "layout": {
+    "mode": "mobile",
+    "vw": 390,
+    "vh": 844,
+    "stripW": 780,
+    "tileH": 585,
+    "stripH": 2925,
+    "offset": 317.68,
+    "dome": 926.0799999999999,
+    "domeTip": 692.08,
+    "carpet": 2657.68,
+    "height": 3242.68
+   },
+   "pacing": {
+    "screens": 2.648909952606635,
+    "scroll": 2235.68,
+    "vh": 844
+   },
+   "sw": 390,
+   "cw": 390
+  },
+  "shots": {
+   "0": {
+    "y": 0,
+    "section": "sky"
+   },
+   "15": {
+    "y": 648,
+    "section": "crown"
+   },
+   "30": {
+    "y": 1296,
+    "section": "facade"
+   },
+   "45": {
+    "y": 1944,
+    "section": "courtyard"
+   },
+   "60": {
+    "y": 2593,
+    "section": "carpet"
+   },
+   "75": {
+    "y": 3241,
+    "section": "carpet"
+   },
+   "90": {
+    "y": 3889,
+    "section": "carpet"
+   }
+  },
+  "errors": []
+ }
+}
