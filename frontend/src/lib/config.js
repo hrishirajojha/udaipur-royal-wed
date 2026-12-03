@@ -15,7 +15,7 @@ export const CONFIG = {
   countdownDone: "The celebrations have begun",
   timezone: "Asia/Kolkata",
   greeting: { prefix: "Dear", familySuffix: "& family", fallback: "Dear Guest", maxLength: 40 },
-  opening: { cue: "SCROLL TO ENTER", tip: "Tap the sky", plate: { desktop: "/sky/sky-desktop.webp", phone: "/sky/sky-phone.webp" } },
+  opening: { cue: "SCROLL TO ENTER", tip: "Tap the sky", plate: { desktop: "/sky/sky-desktop-v5.webp", phone: "/sky/sky-phone.webp" } },
   captions: { invited: "You are invited", venue: "Aravali Palace · Udaipur, Rajasthan" },
   invitation: {
     label: "INVITE",
@@ -68,7 +68,7 @@ export const CONFIG = {
     shareText: "You're invited to Vihaan & Tara's wedding celebrations:",
     palace: "/chapters/palace.webp",
   },
-  footer: { label: "Made with Emergent. Build yours in minutes", href: "https://app.emergent.sh/?utm_source=viral_build&utm_medium=organic_viral_build" },
+  footer: { brand: "Made with Emergent", cta: "Build yours with a simple prompt", href: "https://app.emergent.sh/?utm_source=viral_build&utm_medium=organic_viral_build" },
   strip: {
     // One-path switch for the painted strip.
     base: "/strip/",

@@ -1,0 +1,82 @@
+<!doctype html><meta charset="utf-8"><title>Phone butter pass</title><style>body{background:#111;color:#eee;font:14px/1.5 system-ui;margin:32px}figure{display:inline-block;margin:0 12px 20px 0;vertical-align:top}img{width:220px;display:block;border:1px solid #333}pre{background:#1b1b1b;padding:12px;white-space:pre-wrap}</style>
+<h1>Phone "smooth like butter"</h1>
+<p><a href="phone-scroll-4x.mp4">Recording: 390x844, 4x CPU, top to bottom to top (production build)</a> &middot; <a href="desktop-diff/">Desktop before/after diff</a> &middot; <a href="metrics.json">metrics.json</a></p>
+<p>Not tested: a real Android phone or iPhone Safari. Every measurement here is Chromium emulation; the recording on a real device is still to do.</p>
+<pre>{
+ "lighthouse_mobile_prod_3_runs": {
+  "score": [
+   98,
+   98,
+   98
+  ],
+  "lcp_ms": 2252,
+  "tbt_ms": [
+   37,
+   35,
+   36
+  ],
+  "cls": 0,
+  "first_load_kb": 1079,
+  "js_kb": 289
+ },
+ "cdp_trace_390x844_steady_scroll_top_to_bottom": {
+  "4x": {
+   "frames": 486,
+   "pct_over_16.7ms": 0.21,
+   "over_33ms": 1,
+   "over_50ms": 0,
+   "longest_ms": 43.5,
+   "main_tasks_over_50ms": 0
+  },
+  "6x": {
+   "frames": 486,
+   "pct_over_16.7ms": 0.21,
+   "over_33ms": 1,
+   "over_50ms": 0,
+   "longest_ms": 36.5,
+   "main_tasks_over_50ms": 0
+  },
+  "note": "Frame intervals are the gaps between DrawFrame trace events during a synthesized smooth scroll. The single slow frame is the first frame of the gesture. Frames over 16.7ms are counted above 18.4ms (one frame plus 10% vsync jitter)."
+ },
+ "phone_console": {
+  "canvas_elements": 0,
+  "raf_live": 0,
+  "raf_calls": 0,
+  "raf_with_music_playing": 0,
+  "vinyl": "CSS spin, running only while playing",
+  "canvas_after_share_card": 0
+ },
+ "har_full_phone_scroll": {
+  "images": 38,
+  "image_kb": 2132,
+  "largest": "/chapters/m/palace.webp 270KB",
+  "desktop_files": [],
+  "forbidden_scripts": [],
+  "scripts": [
+   "main.js 189KB",
+   "3.chunk.js 62KB",
+   "78.chunk.js 8KB",
+   "plus analytics: emergent-main.js, array.js, surveys.js, web-vitals, dead-clicks (deferred to idle)"
+  ]
+ },
+ "cold_load_cls_6x_cpu_slow_4g_5_runs": [
+  0.0011,
+  0.0011,
+  0.0011,
+  0.0011,
+  0.0011
+ ],
+ "page_height": "9732px, constant from load to the bottom",
+ "finale_closing_line_contrast": {
+  "median": 9.06,
+  "p5": 4.75,
+  "note": "Gold text (#e8b95a) against the actual background pixels behind it"
+ },
+ "chapter_bottom_80px_scan_390x844_and_390x900": {
+  "haldi": 0,
+  "mehendi": 0,
+  "sangeet": "2 rows: the dark base of the painted stage front (art, not a band)",
+  "wedding": 0,
+  "reception": 0
+ }
+}</pre><figure><a href="sections/chapter-ch-haldi.jpg"><img src="sections/chapter-ch-haldi.jpg" loading="lazy"></a><figcaption>chapter-ch-haldi</figcaption></figure><figure><a href="sections/chapter-ch-mehendi.jpg"><img src="sections/chapter-ch-mehendi.jpg" loading="lazy"></a><figcaption>chapter-ch-mehendi</figcaption></figure><figure><a href="sections/chapter-ch-reception.jpg"><img src="sections/chapter-ch-reception.jpg" loading="lazy"></a><figcaption>chapter-ch-reception</figcaption></figure><figure><a href="sections/chapter-ch-sangeet.jpg"><img src="sections/chapter-ch-sangeet.jpg" loading="lazy"></a><figcaption>chapter-ch-sangeet</figcaption></figure><figure><a href="sections/chapter-ch-wedding.jpg"><img src="sections/chapter-ch-wedding.jpg" loading="lazy"></a><figcaption>chapter-ch-wedding</figcaption></figure><figure><a href="sections/finale-closing.jpg"><img src="sections/finale-closing.jpg" loading="lazy"></a><figcaption>finale-closing</figcaption></figure><figure><a href="sections/finale-share-card.jpg"><img src="sections/finale-share-card.jpg" loading="lazy"></a><figcaption>finale-share-card</figcaption></figure><figure><a href="sections/finale.jpg"><img src="sections/finale.jpg" loading="lazy"></a><figcaption>finale</figcaption></figure><figure><a href="sections/opening.jpg"><img src="sections/opening.jpg" loading="lazy"></a><figcaption>opening</figcaption></figure><figure><a href="sections/palace-carpet.jpg"><img src="sections/palace-carpet.jpg" loading="lazy"></a><figcaption>palace-carpet</figcaption></figure><figure><a href="sections/palace-dome.jpg"><img src="sections/palace-dome.jpg" loading="lazy"></a><figcaption>palace-dome</figcaption></figure><figure><a href="sections/palace-facade.jpg"><img src="sections/palace-facade.jpg" loading="lazy"></a><figcaption>palace-facade</figcaption></figure><figure><a href="sections/palace-fountain.jpg"><img src="sections/palace-fountain.jpg" loading="lazy"></a><figcaption>palace-fountain</figcaption></figure>

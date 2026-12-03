@@ -46,3 +46,9 @@ A cinematic royal wedding invitation (12–14 Feb 2027, Udaipur). It opens on a 
 - Keepsake card: guest greeting hero (page rules), the guest's own wish in Cormorant italic quotes (≤3 lines, auto-shrink), plain-text drawing, detached canvas → <img> on phone, rebuilt from localStorage on reload.
 - Desktop henna memory: scroll-tied draw on first visit; `vt-henna-done` flag (try/catch) → finished static henna on later visits; blocked storage falls back silently.
 - Chapter quick links: "Jump to" row above event cards + gold footer row (Tenor Sans, dot separators, 3+2 split ≤480px), 44px targets, exact hash landing. Evidence: /qa/round9/.
+
+## Round 10 (Dec 2026) — REQ-618..624, JRN-243/244
+- Header: no halo (text-shadow 0 1px 2px only), names clamp(56px,15vw,120px) at 9svh phone / 12svh desktop, Pinyon "&" matched, date pill 20px below (max 92vw). One shared rule block in opening.css for the boot shell and the app.
+- New painted sky plates v5 (fal nano-banana-pro/edit): calm indigo title band; bursts in corners/edges; lanterns low. /sky/sky-still-v5.webp (79KB), /sky/sky-desktop-v5.webp; on /strip-review/.
+- Footer: dark scrim removed; the phone finale plate is scaled/shifted so the closing line sits on clean sky; two-line "Made with Emergent / Build yours with a simple prompt" link, no divider.
+- Open: desktop live fireworks (user's mount options, default titleBottom 0.34) still cross the names in about half of samples.

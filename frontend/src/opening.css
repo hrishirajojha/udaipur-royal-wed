@@ -239,3 +239,56 @@
         bottom: calc(env(safe-area-inset-bottom, 0px) + 8px + 64px + 14px);
     }
 }
+
+/* ── Header (REQ-618..620): names and date on clean sky, no halo. Shared by the boot shell and the app. ── */
+.gate-top,
+.names-layer .gate-top {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 9vh);
+    padding-top: calc(env(safe-area-inset-top, 0px) + 9svh);
+}
+
+.gate-names,
+.set-desktop .gate-names {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: italic 300 clamp(56px, 15vw, 120px) / 1 var(--f-names);
+    letter-spacing: 0;
+    text-shadow: 0 1px 2px rgba(11, 18, 48, 0.55);
+}
+
+.gate-names .amp {
+    font: 400 1.12em / 1 var(--f-script);
+    font-style: normal;
+    color: #e8b95a;
+    padding: 0 0.14em 0 0.08em;
+    transform: translateY(-0.02em);
+    text-shadow: 0 1px 2px rgba(11, 18, 48, 0.55);
+}
+
+.dates-line,
+.set-desktop .dates-line {
+    box-sizing: border-box;
+    max-width: 92vw;
+    margin-top: 20px;
+    padding: 9px 16px;
+    font: 13px var(--f-label);
+    letter-spacing: 0.2em;
+    text-align: center;
+    overflow: hidden;
+}
+
+@media (min-width: 700px) {
+    .gate-top,
+    .names-layer .gate-top {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 12vh);
+        padding-top: calc(env(safe-area-inset-top, 0px) + 12svh);
+    }
+
+    .dates-line,
+    .set-desktop .dates-line {
+        padding: 9px 20px;
+        font-size: 15px;
+        letter-spacing: 0.24em;
+    }
+}

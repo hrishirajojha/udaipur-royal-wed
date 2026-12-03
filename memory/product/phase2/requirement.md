@@ -424,3 +424,12 @@ Q-51 Tag: Performance.RealAndroid — screen recording on a real Android phone t
 - REQ-615 [unwanted] If localStorage is unavailable, then the system shall fall back to the scroll-tied drawing with no error.
 - REQ-616 [always] The system shall show small gold quick links "Haldi · Mehendi · Sangeet · Wedding · Reception" in a row in the footer, each jumping to its chapter.
 - REQ-617 [always] The system shall show a small "Jump to" menu on the invitation listing the five chapters, each jumping to its chapter (interpreted: the user picked both options).
+
+# Header + footer polish (user, round 10)
+- REQ-618 [always] The system shall remove the dark blurry halo/scrim behind "Vihaan & Tara", using only text-shadow: 0 1px 2px rgba(11,18,48,0.55).
+- REQ-619 [always] The system shall place the names centred at ~9svh from the top on phone (12svh desktop), font-size clamp(56px, 15vw, 120px), line-height 1, letter-spacing 0, with the Pinyon gold "&" sized to match and vertically centred.
+- REQ-620 [always] The system shall place the date pill 20px below the names, max-width 92vw, 13px, letter-spacing .2em on phone, never touching the screen edges.
+- REQ-621 [always] The system shall regenerate the phone and desktop sky plates so the band behind the names and date (top ~30% height, centre 80% width) is calm darker indigo with no fireworks; painted fireworks sit left/right below that band and in the upper corners; lanterns lower down.
+- REQ-622 [always] The system shall keep the names on one line with nothing overlapping or touching the edges at 360, 390 and 430px.
+- REQ-623 [always] The system shall remove the dark radial scrim behind the closing line and the Emergent link; the closing line keeps the gold-foil gradient plus text-shadow: 0 1px 2px rgba(58,31,79,0.5) only.
+- REQ-624 [always] The system shall render the footer link as two lines in one link to https://app.emergent.sh/?utm_source=viral_build&utm_medium=organic_viral_build (new tab): "Made with Emergent" (Tenor Sans 13px, .2em) and "Build yours with a simple prompt" (Cormorant Garamond italic 17px, no letter-spacing), centred, without the divider line (supersedes the earlier single-line copy).

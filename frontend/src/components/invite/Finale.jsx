@@ -388,8 +388,9 @@ export const Finale = ({ copy, guest, invited, palace, reduced, phone, apiRef, s
       <footer className="closing" data-testid="site-footer">
         <p data-testid="closing-line">{closing.line}</p>
         <ChapterLinks className="fv-quick" testId="footer-chapters" label="Chapters" onJump={onJump} />
-        <a href={closing.footer.href} target="_blank" rel="noopener noreferrer" data-testid="footer-emergent-link">
-          {closing.footer.label}
+        <a className="made-with" href={closing.footer.href} target="_blank" rel="noopener" data-testid="footer-emergent-link">
+          <span className="mw-brand">{closing.footer.brand}</span>
+          <span className="mw-cta">{closing.footer.cta}</span>
         </a>
       </footer>
     </section>

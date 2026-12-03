@@ -1,0 +1,12 @@
+{
+ "endpoint": "fal-ai/nano-banana-pro/edit",
+ "seed": 5202,
+ "prompt": "Keep this dusk sky painting EXACTLY as it is (same colours, gradient, pink clouds and composition). CRITICAL LAYOUT RULE: the top 32 percent of the image height, across the central 80 percent of the width, must stay a completely calm, smooth, slightly darker deep indigo sky: no fireworks, no sparks, no lanterns, no bright clouds, no dark smudges or shadows, nothing at all, because large title text sits there. Paint two small round firework bursts in the very top-left and top-right corners (inside the outer 10 percent of the width only), and two larger round firework bursts in gold and rose at the far left and far right just below the calm band, at about 36 to 50 percent of the height. Paint about twelve small glowing Indian paper sky lanterns (warm orange and gold, softly glowing) only in the lower 45 percent of the image, spread wide. Fireworks are ROUND chrysanthemum bursts only (spherical sprays of glowing sparks): absolutely no star shapes, no five-pointed stars, no crescent moons, no moon, no text, no letters, no people, no faces, no buildings added. Rich painted style with fine brushwork, matching the first image exactly in colour and light.",
+ "aspect_ratio": "3:2",
+ "reference": "out/v5/sky-desktop-base.png",
+ "returned_size": [
+  2528,
+  1696
+ ],
+ "secs": 40
+}
