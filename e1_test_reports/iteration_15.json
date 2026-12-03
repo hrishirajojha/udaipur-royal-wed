@@ -1,0 +1,22 @@
+{
+  "iteration": 15,
+  "mode": "retest",
+  "passed": 7,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "human_verification", "severity": "low", "detail": "Real-device checks (per spec_deviations) still need a human."},
+    {"type": "note", "severity": "low", "detail": "The gold bursts at the far left and right edges of the 1470 opening sky (y~110-450) appear in the same place in every screenshot. They look like art painted into the sky plate, not live sparks: no firework canvas produces pixels there. Please confirm this is intended."},
+    {"type": "note", "severity": "low", "detail": "The auto-burst canvas (top 304px at 1470 / 338px at 1920) has a CSS mask: linear-gradient(transparent 0 -> black 72px). The raw canvas has bright pixels in its top rows (edgeLit 17-55 of 101 samples), but the mask fades them. Screenshots show no hard horizontal cut line."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-245 Desktop fireworks clear of the title", "name": "p4-desktop-fireworks-clear-title", "lane": "browser", "status": "passed", "evidence": "The check was updated to sample only canvas.sky-fw (auto, top 304/338) and canvas.sky-fw-tap (full height), ignoring fw-smoke and lanterns-far. 4 runs at 1470x800 and 4 at 1920x1080, 101 samples at 250ms each: hits=0 in the names box [96-230] and the date-pill box [250-288] on every run. The auto canvas was lit in 101/101 samples. A real mouse tap 60px above the names lit the tap canvas (found=1). An earlier tap probe failed once with a 1.4s window, which was too short for the rocket's climb; it passed after widening to 3.6s. fireworks.js sha256 06757828...fec matches."},
+    {"criterion": "Quick-link tap targets", "name": "p3-quick-links", "lane": "browser", "status": "passed", "evidence": "All 10 jump-to and footer-chapter links h=44 at phone and desktop. Each one lands on its chapter (desk cur=haldi..reception). No overflow at 320."},
+    {"criterion": "Desktop names settle", "name": "p4-desktop-names-settle", "lane": "browser", "status": "passed", "evidence": "1470x800, sampled every 200ms from 1.25s to 6s: effective opacity 1, gap 20px in every sample, names top fixed at 96. CLS 0.0025."},
+    {"criterion": "Desktop names settle (layout regression)", "name": "p4-header-names-pill", "lane": "browser", "status": "passed", "evidence": "gap=20 at 360/390/430/1470, names centred."},
+    {"criterion": "Phone regression", "name": "p3-phone-zero-canvas-raf", "lane": "browser", "status": "passed", "evidence": "raf5s=0, tapSky=0, 0 canvases in all chapters and finale, bad=[]. Ad-hoc probe at 390x844 with ?guest=Priya: plate currentSrc=/sky/sky-still-v6-828.webp, canvases 0, CLS 0, scrollHeight 9958->9959, 'Dear Priya & family' shown, 0 console errors."},
+    {"criterion": "Phone regression (wish -> keepsake)", "name": "p3-keepsake-card", "lane": "browser", "status": "passed", "evidence": "Card reads 'Dear Priya & family ... #VihaanWedsTara' and downloads vihaan-tara-invite.png. Long-name and XSS cases are escaped. The only console errors were dev websocket noise."},
+    {"criterion": "Phone regression (core flows)", "name": "p4-core-flows-regression", "lane": "browser", "status": "passed", "evidence": "og title ok, autoplay false, leak [], errs []."}
+  ]
+}
