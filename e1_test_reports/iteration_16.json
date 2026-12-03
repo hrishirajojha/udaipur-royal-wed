@@ -1,0 +1,18 @@
+{"iteration":16,"target":"https://udaipur-royal-wed.emergent.host (LIVE production, read-only)","passed":11,"failed":0,
+"bugs":[],
+"action_items":[{"type":"human_verification","severity":"low","item":"Real iPhone checks (silent switch, lock-screen Media Session controls) need a person to test on a real device."}],
+"retest_needed":true,
+"notes":["p2x-phone-scroll-stability is flaky: on the first run scrollHeight went from 9958 to 9959 (1px of late subpixel settle, no jumps, CLS 0.0002). The rerun held a constant 9959.","curl of the raw HTML: og:title is 'Vihaan &amp; Tara · 12-14 Feb 2027 · Udaipur'. og:image https://udaipur-royal-wed.emergent.host/og/og-image.jpg returns 200 image/jpeg. A ranged request for /audio/kabira-encore.mp3 returns 206 audio/mpeg, content-range bytes 0-99/2022641.","New check live-prod-smoke was added; it confirms page.url() is the production host. Live 'Dear Guest' on the bare / URL is covered by p4-core-flows-regression / p3-keepsake-card (A4 'Dear Guest')."],
+"checks":[
+{"criterion":"Live greeting + meta","name":"live-prod-smoke","lane":"browser","status":"passed","evidence":"url=https://udaipur-royal-wed.emergent.host/?guest=Priya, 'Dear Priya & family' visible; 0 audio requests before play; after play only kabira-encore.mp3 is requested; 'Pause Kabira' label shown; mediaSession title 'Kabira (Encore)'; footer link 'Made with Emergent / Build yours with a simple prompt' -> app.emergent.sh/?utm_source=viral_build&utm_medium=organic_viral_build"},
+{"criterion":"Live greeting + meta / song","name":"p4-core-flows-regression","lane":"browser","status":"passed","evidence":"og 'Vihaan & Tara · 12-14 Feb 2027 · Udaipur', empty Release shook, autoplay=false after reload, wish leak=[], errs=[]"},
+{"criterion":"Live desktop opening","name":"p4-desktop-fireworks-clear-title","lane":"browser","status":"passed","evidence":"1470 and 1920 widths: hits=0 on names/pill over 101 samples, sky tap found=1"},
+{"criterion":"Live desktop opening","name":"p4-desktop-names-settle","lane":"browser","status":"passed","evidence":"opacity 1, gap 20px held across all samples 1.4-5.8s, cls 0.0024"},
+{"criterion":"Live phone","name":"p3-phone-zero-canvas-raf","lane":"browser","status":"passed","evidence":"canvas 0 in every chapter, raf5s=0, tapSky=0, bad=[]"},
+{"criterion":"Live phone","name":"p2y-load-cls-throttled","lane":"browser","status":"passed","evidence":"cls 0.0003 on all 3 runs"},
+{"criterion":"Live phone","name":"p2x-phone-scroll-stability","lane":"browser","status":"flaky","evidence":"run1 h0 9958 -> 9959 (1px); rerun h0=hb=ht=9959, jumps=[]"},
+{"criterion":"Live phone","name":"p2y-chapter-bottom-no-strip","lane":"browser","status":"passed","evidence":"n=36 samples, bad=[]"},
+{"criterion":"Live phone","name":"p3-quick-links","lane":"browser","status":"passed","evidence":"all 20 jump-to/footer-chapter links land on their chapters (phone + desktop)"},
+{"criterion":"Live finale + keepsake","name":"p3-keepsake-card","lane":"browser","status":"passed","evidence":"'Dear Priya & family. “May your days be full of laughter”'; download vihaan-tara-invite.png; XSS wish rendered as text"},
+{"criterion":"Live finale + keepsake","name":"p4-ics-five-events","lane":"browser","status":"passed","evidence":"vihaan-tara-celebrations.ics has 5 VEVENT"}
+]}
