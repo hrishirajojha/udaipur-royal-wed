@@ -469,3 +469,78 @@
         transition: none;
     }
 }
+
+/* Chapter quick links (invitation "Jump to" row and the finale footer row) */
+.chapter-links ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.chapter-links li {
+    display: flex;
+    align-items: center;
+}
+
+.chapter-links li + li::before {
+    content: "\00B7";
+    color: rgba(243, 207, 127, 0.75);
+    padding: 0 3px;
+}
+
+.chapter-links .cl-break {
+    display: none;
+}
+
+/* Narrow screens: a neat 3 + 2 split, never a dangling dot */
+@media (max-width: 480px) {
+    .chapter-links .cl-break {
+        display: block;
+        flex-basis: 100%;
+        height: 0;
+    }
+
+    .chapter-links .cl-break + li::before {
+        content: none;
+    }
+}
+
+.chapter-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 7px;
+    font: 11px "Tenor Sans", sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #f3cf7f;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: color 0.2s ease;
+}
+
+.chapter-links a:hover {
+    color: #fff1c9;
+}
+
+.chapter-links a:focus-visible {
+    outline: 2px solid #fff1c9;
+    outline-offset: -4px;
+}
+
+.inv-jump {
+    margin: -4px auto 16px;
+    max-width: 520px;
+    text-align: center;
+}
+
+.inv-jump .cl-lead {
+    display: block;
+    font: italic 300 15px var(--f-names);
+    letter-spacing: 0.04em;
+    color: rgba(247, 235, 211, 0.82);
+}

@@ -124,3 +124,8 @@ superseded: [JRN-104, JRN-105, JRN-106, JRN-107, JRN-108, JRN-109, JRN-110, JRN-
 - **JRN-237** · steps: scroll the chapters on phone · expected: stacked sections, each hero fades/slides in once (500ms); no pinning; the dhol tap still works; desktop unchanged.
 - **JRN-238** · steps: palace on phone · expected: 130vw strip centred, dome finial and both pavilions visible, never cut at the top.
 - **JRN-239** · steps: full phone scroll HAR · expected: images <2.5MB total, none >300KB, no desktop files; Lighthouse LCP <2.5s, TBT <200ms, CLS <0.1.
+
+## Round 9
+- **JRN-240** · steps: ?guest=Priya, write "May your days be full of laughter", release, download · expected: the card shows "Dear Priya & family", the wish in quotes, "Vihaan & Tara · 12-14 Feb 2027 · Udaipur" and "#VihaanWedsTara"; with an 80-char wish and a 40-char name nothing overflows; without ?guest= it says "Dear Guest"; an HTML string shows literally.
+- **JRN-241** · steps: desktop, clear storage, scroll through Mehendi slowly; reload and scroll there again · expected: first visit the henna draws with scroll (and reverses on scroll up); after it completes, later visits show it finished; with storage blocked it still draws with scroll.
+- **JRN-242** · steps: tap each footer quick link and each "Jump to" item on phone and desktop · expected: lands on that chapter's top; links are gold, small, single row (wrapping neatly on 320px), keyboard accessible, ≥44px tap targets.

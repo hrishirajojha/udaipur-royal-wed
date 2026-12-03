@@ -41,3 +41,8 @@ A cinematic royal wedding invitation (12–14 Feb 2027, Udaipur). It opens on a 
 - Mini player covers the dhol on phone; reception star grid looks regular
 - Real Android and iPhone Safari recordings (user)
 - Pass 2 (on hold)
+
+## Round 9 (Dec 2026) — REQ-611..617, JRN-240..242
+- Keepsake card: guest greeting hero (page rules), the guest's own wish in Cormorant italic quotes (≤3 lines, auto-shrink), plain-text drawing, detached canvas → <img> on phone, rebuilt from localStorage on reload.
+- Desktop henna memory: scroll-tied draw on first visit; `vt-henna-done` flag (try/catch) → finished static henna on later visits; blocked storage falls back silently.
+- Chapter quick links: "Jump to" row above event cards + gold footer row (Tenor Sans, dot separators, 3+2 split ≤480px), 44px targets, exact hash landing. Evidence: /qa/round9/.

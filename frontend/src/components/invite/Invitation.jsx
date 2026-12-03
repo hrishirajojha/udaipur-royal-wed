@@ -1,3 +1,4 @@
+import { ChapterLinks } from "@/components/invite/ChapterLinks";
 import { useEffect, useRef } from "react";
 
 export const Monogram = ({ text, monoRef, className = "", testId = "monogram" }) => (
@@ -95,6 +96,7 @@ export const Invitation = ({ config, reduced, sectionRef, monoRef, damaskRef, ex
       <p className="inv-hashtag" data-testid="hashtag">{config.hashtag}</p>
     </div>
     <h3 className="inv-heading">{config.invitation.eventsHeading}</h3>
+    <ChapterLinks className="inv-jump" testId="jump-to" label="Jump to a chapter" lead="Jump to" onJump={onCard} />
     <ol className="event-cards" data-testid="event-cards">
       {config.events.map((e) => (
         <EventCard key={e.id} event={e} onCard={onCard} />

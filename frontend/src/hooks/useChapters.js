@@ -96,6 +96,23 @@ class Confetti {
   }
 }
 
+// Desktop henna memory: once the drawing has been completed, later visits show it finished.
+const HENNA_KEY = "vt-henna-done";
+const hennaDone = () => {
+  try {
+    return window.localStorage.getItem(HENNA_KEY) === "1";
+  } catch (e) {
+    return false;
+  }
+};
+const markHenna = () => {
+  try {
+    window.localStorage.setItem(HENNA_KEY, "1");
+  } catch (e) {
+    /* storage blocked: keep the scroll-tied drawing */
+  }
+};
+
 const henna = (palm, p) => {
   const groups = palm.querySelectorAll(".pm-group");
   if (!groups.length) return;
@@ -282,7 +299,25 @@ export function useChapters({ rootRef, palmRef, lenisRef, reduced, phone, apiRef
       });
       later(() => {
           if (slug === "mehendi") {
-            ScrollTrigger.create({ trigger: trk, start: "top top", end: () => `+=${vh() * PIN}`, invalidateOnRefresh: true, onUpdate: (st) => palmRef.current && henna(palmRef.current, st.progress) });
+            if (hennaDone()) {
+              palmRef.current.classList.add("is-done");
+              palmRef.current.style.setProperty("--henna", `rgb(${MAROON.join(",")})`);
+            } else {
+              let marked = false;
+              ScrollTrigger.create({
+                trigger: trk,
+                start: "top top",
+                end: () => `+=${vh() * PIN}`,
+                invalidateOnRefresh: true,
+                onUpdate: (st) => {
+                  if (palmRef.current) henna(palmRef.current, st.progress);
+                  if (!marked && st.progress >= 0.999) {
+                    marked = true;
+                    markHenna();
+                  }
+                },
+              });
+            }
           }
 
       });

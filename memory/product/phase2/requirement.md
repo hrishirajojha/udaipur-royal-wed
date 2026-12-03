@@ -415,3 +415,12 @@ Q-48 Tag: Stability.ScrollCLS — Scale: cumulative layout shift over load + ful
 Q-49 Tag: Performance.PhoneFrames — Scale: % frames >16.7ms; frames >50ms; longest frame — Meter: Chrome trace, 390x844, 4x CPU, steady top→bottom scroll — Must: <5%, 0, ≤50ms — Plan: <2%, 0
 Q-50 Tag: Performance.LighthousePhone — Lighthouse mobile prod: LCP <2.5s, TBT <200ms, CLS <0.1, first-load KB reported
 Q-51 Tag: Performance.RealAndroid — screen recording on a real Android phone top→bottom→top — Meter: human
+
+# Keepsake card, henna memory, quick links (user, round 9)
+- REQ-611 [always] The system shall show on the 1080x1920 share card the guest greeting ("Dear Priya & family" via the ?guest= rules; "Dear Guest" with no guest) as the hero line, plus the guest's own wish in quotes, keeping "Vihaan & Tara · 12-14 Feb 2027 · Udaipur" and "#VihaanWedsTara" (supersedes the "Priya is invited" line).
+- REQ-612 [always] The system shall fit an 80-character wish and a 40-character name on the card without overflow (wrap, max 3 lines, auto-shrink), rendering them as plain text.
+- REQ-613 [state] While a desktop guest scrolls through Mehendi for the first time, the system shall keep the henna drawing tied to scroll.
+- REQ-614 [event] When the desktop henna drawing completes, the system shall remember it in localStorage (try/catch) and show the henna finished on every later visit.
+- REQ-615 [unwanted] If localStorage is unavailable, then the system shall fall back to the scroll-tied drawing with no error.
+- REQ-616 [always] The system shall show small gold quick links "Haldi · Mehendi · Sangeet · Wedding · Reception" in a row in the footer, each jumping to its chapter.
+- REQ-617 [always] The system shall show a small "Jump to" menu on the invitation listing the five chapters, each jumping to its chapter (interpreted: the user picked both options).

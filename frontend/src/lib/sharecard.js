@@ -42,7 +42,36 @@ const lantern = (g, x, y, s, a) => {
   g.restore();
 };
 
-export async function drawShareCard(canvas, { invited, line, tag, palace }) {
+// Greedy word wrap into at most `max` lines; returns null if it doesn't fit at this font.
+const wrap = (g, text, maxW, max) => {
+  const lines = [];
+  let cur = "";
+  for (const w of text.split(/\s+/).filter(Boolean)) {
+    const t = cur ? `${cur} ${w}` : w;
+    if (g.measureText(t).width <= maxW) cur = t;
+    else {
+      if (!cur || g.measureText(w).width > maxW) return null;
+      lines.push(cur);
+      cur = w;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines.length <= max ? lines : null;
+};
+
+// Largest size (down to min) at which the text wraps into `max` lines; the last resort hard-breaks by characters.
+const fitLines = (g, text, font, size, min, maxW, max) => {
+  for (let s = size; s >= min; s -= 2) {
+    g.font = font.replace("{s}", s);
+    const lines = wrap(g, text, maxW, max);
+    if (lines) return { s, lines };
+  }
+  g.font = font.replace("{s}", min);
+  const per = Math.ceil(text.length / max);
+  return { s: min, lines: Array.from({ length: max }, (_, i) => text.slice(i * per, (i + 1) * per)).filter(Boolean) };
+};
+
+export async function drawShareCard(canvas, { greeting, wish, line, tag, palace }) {
   canvas.width = W;
   canvas.height = H;
   const g = canvas.getContext("2d");
@@ -104,27 +133,26 @@ export async function drawShareCard(canvas, { invited, line, tag, palace }) {
   g.font = '86px "Pinyon Script"';
   g.fillText("V & T", W / 2, 300);
 
-  // "{Name} is invited": one line if it fits, else the name on its own line.
+  // Keepsake: the guest greeting, then the guest's own wish in quotes. Plain fillText only, so any markup shows literally.
   const maxW = W - 220;
   g.fillStyle = IVORY;
-  const one = fit(g, invited.full, '{s}px "Pinyon Script"', 136, maxW, 92);
-  g.font = `${one}px "Pinyon Script"`;
-  if (g.measureText(invited.full).width <= maxW) {
-    g.fillText(invited.full, W / 2, 560);
-  } else {
-    const s = fit(g, invited.name, '{s}px "Pinyon Script"', 120, maxW, 48);
-    g.font = `${s}px "Pinyon Script"`;
-    g.fillText(invited.name, W / 2, 520);
-    g.font = '104px "Pinyon Script"';
-    g.fillText(invited.rest, W / 2, 650);
+  const gr = fitLines(g, greeting, '{s}px "Pinyon Script"', 128, 60, maxW, 2);
+  const gl = gr.s * 1.12;
+  let y = 470 - ((gr.lines.length - 1) * gl) / 2;
+  gr.lines.forEach((t, i) => g.fillText(t, W / 2, y + i * gl));
+  y += (gr.lines.length - 1) * gl;
+  if (wish) {
+    g.fillStyle = GOLD;
+    const wl = fitLines(g, `\u201C${wish}\u201D`, 'italic 300 {s}px "Cormorant Garamond"', 62, 34, maxW - 40, 3);
+    const lh = wl.s * 1.22;
+    wl.lines.forEach((t, i) => g.fillText(t, W / 2, y + 96 + i * lh));
   }
-
   g.fillStyle = IVORY;
   const ls = fit(g, line, '{s}px "Tenor Sans"', 38, maxW, 24);
   g.font = `${ls}px "Tenor Sans"`;
-  g.fillText(line, W / 2, 770);
+  g.fillText(line, W / 2, 880);
   g.fillStyle = GOLD;
-  g.fillRect(W / 2 - 60, 815, 120, 2);
+  g.fillRect(W / 2 - 60, 925, 120, 2);
   g.font = '58px "Italiana"';
   g.fillText(tag, W / 2, H - 120);
   return fontsOk;

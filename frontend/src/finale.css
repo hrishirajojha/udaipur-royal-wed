@@ -447,3 +447,22 @@
         transition: none;
     }
 }
+
+/* Footer chapter links: gold on a soft plum band so they read over the amber sky */
+.finale .closing .fv-quick {
+    margin: 3vh auto 0;
+    max-width: 560px;
+    padding: 2px 10px;
+    border-radius: 14px;
+    background: rgba(42, 20, 60, 0.55);
+}
+
+.finale .closing .fv-quick a {
+    display: inline-flex;
+    margin-top: 0;
+    padding: 0 7px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: #f3cf7f;
+    border-bottom: 0;
+}

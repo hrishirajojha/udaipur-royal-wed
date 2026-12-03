@@ -1,8 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useMemo, useCallback, useEffect, useRef, useState } from "react";
 import { Download, Share2 } from "lucide-react";
 import { cardBlob, drawShareCard } from "@/lib/sharecard";
 import { spriteUrl } from "@/components/invite/SpriteLantern";
 import { BUTTER } from "@/lib/device";
+import { ChapterLinks } from "@/components/invite/ChapterLinks";
+import { buildGreeting } from "@/lib/greeting";
+import { CONFIG } from "@/lib/config";
 
 const KEY = "vihaan-tara-wish";
 const MAX = 80;
@@ -105,7 +108,9 @@ const WhatsAppGlyph = () => (
   </svg>
 );
 
-const ShareCard = ({ copy, invited, palace, wish, apiRef }) => {
+// The keepsake greets the guest with the page's own rules ("Dear Priya & family", "Dear Sharma Family", "Dear Guest").
+const ShareCard = ({ copy, palace, wish, apiRef }) => {
+  const greeting = useMemo(() => buildGreeting(window.location.search, CONFIG.greeting), []);
   const canvasRef = useRef(null);
   const [blob, setBlob] = useState(null);
   const [cardSrc, setCardSrc] = useState(null);
@@ -115,7 +120,7 @@ const ShareCard = ({ copy, invited, palace, wish, apiRef }) => {
     // Phones draw on a detached canvas (never in the DOM, dropped after toBlob) and show the result as an <img>.
     let cv = BUTTER ? document.createElement("canvas") : canvasRef.current;
     let url = null;
-    drawShareCard(cv, { invited, line: copy.cardLine, tag: copy.hashtag, palace }).then(async (fontsOk) => {
+    drawShareCard(cv, { greeting, wish, line: copy.cardLine, tag: copy.hashtag, palace }).then(async (fontsOk) => {
       const b = await cardBlob(cv);
       if (!live) return;
       setBlob(b);
@@ -133,7 +138,7 @@ const ShareCard = ({ copy, invited, palace, wish, apiRef }) => {
       live = false;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [copy, invited, palace, apiRef]);
+  }, [copy, greeting, wish, palace, apiRef]);
   const download = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -156,9 +161,9 @@ const ShareCard = ({ copy, invited, palace, wish, apiRef }) => {
         </p>
       )}
       {BUTTER ? (
-        <img className="fv-card-canvas" src={cardSrc || undefined} width="1080" height="1920" alt={`${invited.full}. ${copy.cardLine}. ${copy.hashtag}`} data-testid="share-card-image" />
+        <img className="fv-card-canvas" src={cardSrc || undefined} width="1080" height="1920" alt={`${greeting}. ${wish ? `“${wish}”. ` : ""}${copy.cardLine}. ${copy.hashtag}`} data-testid="share-card-image" />
       ) : (
-        <canvas ref={canvasRef} className="fv-card-canvas" data-testid="share-card-canvas" role="img" aria-label={`${invited.full}. ${copy.cardLine}. ${copy.hashtag}`} />
+        <canvas ref={canvasRef} className="fv-card-canvas" data-testid="share-card-canvas" role="img" aria-label={`${greeting}. ${wish ? `“${wish}”. ` : ""}${copy.cardLine}. ${copy.hashtag}`} />
       )}
       <div className={`fv-actions${canFiles ? " has-share" : ""}`} data-testid="share-actions">
         <button type="button" className="btn fv-act" onClick={download} disabled={!blob} data-testid="share-download-button">
@@ -180,7 +185,7 @@ const ShareCard = ({ copy, invited, palace, wish, apiRef }) => {
   );
 };
 
-export const Finale = ({ copy, guest, invited, palace, reduced, phone, apiRef, scrollBy, onCard, closing }) => {
+export const Finale = ({ copy, guest, invited, palace, reduced, phone, apiRef, scrollBy, onCard, onJump, closing }) => {
   const saved = useRef(store.read()).current;
   const [state, setState] = useState(saved ? "released" : "idle");
   const [wish, setWish] = useState(saved ? saved.wish : "");
@@ -374,7 +379,7 @@ export const Finale = ({ copy, guest, invited, palace, reduced, phone, apiRef, s
           <>
             <p className="kicker">{copy.kicker}</p>
             <h2 id="finale-title" className="names">{copy.names}</h2>
-            <ShareCard copy={copy} invited={invited} palace={palace} wish={wish.trim()} apiRef={apiRef} />
+            <ShareCard copy={copy} palace={palace} wish={wish.trim()} apiRef={apiRef} />
           </>
         )}
       </form>
@@ -382,6 +387,7 @@ export const Finale = ({ copy, guest, invited, palace, reduced, phone, apiRef, s
 
       <footer className="closing" data-testid="site-footer">
         <p data-testid="closing-line">{closing.line}</p>
+        <ChapterLinks className="fv-quick" testId="footer-chapters" label="Chapters" onJump={onJump} />
         <a href={closing.footer.href} target="_blank" rel="noopener noreferrer" data-testid="footer-emergent-link">
           {closing.footer.label}
         </a>

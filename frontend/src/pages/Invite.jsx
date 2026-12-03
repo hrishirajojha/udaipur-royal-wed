@@ -347,7 +347,7 @@ export default function Invite() {
       </Invitation>
       <Chapters chapters={CONFIG.chapters.list} labels={{ dress: CONFIG.chapters.dressLabel }} rootRef={chaptersRef} palmRef={palmRef} />
       <div className="finale-bleed" aria-hidden="true" />
-      <Finale copy={CONFIG.finale} guest={guest} invited={invited} palace={CONFIG.finale.palace} reduced={reduced} phone={L.mode === "mobile"} apiRef={finaleApi} scrollBy={scrollBy} onCard={cardShutter} closing={{ line: CONFIG.coupleLine, footer: CONFIG.footer }} />
+      <Finale copy={CONFIG.finale} guest={guest} invited={invited} palace={CONFIG.finale.palace} reduced={reduced} phone={L.mode === "mobile"} apiRef={finaleApi} scrollBy={scrollBy} onCard={cardShutter} onJump={scrollToChapter} closing={{ line: CONFIG.coupleLine, footer: CONFIG.footer }} />
       {late && (
         <Suspense fallback={null}>
           <Below chapterHook={{ rootRef: chaptersRef, palmRef, lenisRef, reduced, phone: L.mode === "mobile", apiRef: chaptersApi, coverRef }} onReady={onBelowReady} />

@@ -195,6 +195,11 @@
     fill: #f3dcc0;
 }
 
+/* A repeat visit: the henna is already finished */
+.ch-palm.is-done .pm-group {
+    --gp: 1 !important;
+}
+
 .pm-outline path {
     fill: #6b4a2e;
 }

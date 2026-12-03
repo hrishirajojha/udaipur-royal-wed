@@ -181,7 +181,7 @@ export default function PhoneInvite() {
       </Invitation>
       <Chapters chapters={CONFIG.chapters.list} labels={{ dress: CONFIG.chapters.dressLabel }} rootRef={chaptersRef} palmRef={palmRef} />
       <div className="finale-bleed" aria-hidden="true" />
-      <Finale copy={CONFIG.finale} guest={guest} invited={invited} palace={CONFIG.finale.palace} reduced phone apiRef={finaleApi} scrollBy={scrollBy} onCard={cardShutter} closing={{ line: CONFIG.coupleLine, footer: CONFIG.footer }} />
+      <Finale copy={CONFIG.finale} guest={guest} invited={invited} palace={CONFIG.finale.palace} reduced phone apiRef={finaleApi} scrollBy={scrollBy} onCard={cardShutter} onJump={scrollToChapter} closing={{ line: CONFIG.coupleLine, footer: CONFIG.footer }} />
       <NowPlaying apiRef={songApi} />
     </div>
   );
