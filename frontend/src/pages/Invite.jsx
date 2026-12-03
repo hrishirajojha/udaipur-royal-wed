@@ -93,7 +93,7 @@ export const CONFIG = {
     cardLine: "Vihaan & Tara · 12-14 Feb 2027 · Udaipur",
     hashtag: "#VihaanWedsTara",
     download: "Download",
-    whatsapp: "Share on WhatsApp",
+    whatsapp: "WhatsApp",
     share: "Share",
     shareTitle: "Vihaan & Tara",
     shareText: "You're invited to Vihaan & Tara's wedding celebrations:",

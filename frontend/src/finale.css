@@ -356,31 +356,83 @@
     box-shadow: 0 10px 30px rgba(58, 31, 79, 0.25);
 }
 
+/* Share actions: equal columns (3, or 2 without Share), one line each; stacked below 420px of card width. */
+.finale .fv-share {
+    container-type: inline-size;
+}
+
 .finale .fv-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
     margin-top: 16px;
 }
 
+.finale .fv-actions.has-share {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Three columns are narrow: a touch smaller type so icon, gap and label fit inside the 20px padding. */
+.finale .fv-actions.has-share .btn {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+}
+
+@container (max-width: 419px) {
+    .finale .fv-actions,
+    .finale .fv-actions.has-share {
+        grid-template-columns: 1fr;
+    }
+
+    .finale .fv-actions.has-share .btn {
+        font-size: 12px;
+        letter-spacing: 0.12em;
+    }
+}
+
 .finale .fv-actions .btn {
-    flex: 1 1 140px;
-    height: 48px;
+    height: 52px;
+    min-height: 44px;
+    padding: 0 20px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
     font-size: 12px;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    color: var(--plum);
+}
+
+.finale .fv-actions .btn > * {
+    position: relative;
+    z-index: 1;
+    flex: none;
+}
+
+/* The sweep runs behind the icon and label, so the label is never washed out. */
+.finale .fv-actions .btn::after {
+    z-index: 0;
+    opacity: 0.35;
 }
 
 .finale .fv-actions .btn-ghost {
     background: #fff;
-    box-shadow: 0 0 0 1.5px #d8b876 inset;
+    box-shadow: 0 0 0 1.5px #d8b876 inset, 0 6px 16px rgba(58, 31, 79, 0.12);
 }
 
 .finale .fv-actions .btn-ghost::after {
     display: none;
+}
+
+.finale .fv-actions .btn:focus-visible {
+    outline: 3px solid var(--plum);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.9);
+}
+
+.finale .fv-actions .btn:active:not(:disabled) {
+    transform: translateY(2px);
 }
 
 @media (prefers-reduced-motion: reduce) {

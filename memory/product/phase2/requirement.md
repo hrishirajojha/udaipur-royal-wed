@@ -381,3 +381,14 @@ Q-48 Tag: Stability.ScrollCLS — Scale: cumulative layout shift over load + ful
 - REQ-581 [always] The system shall add a dark tight contact shadow under each tyre plus a soft wide shadow under the body.
 - REQ-582 [always] The system shall keep max-height 58vh desktop / 46vh phone, fully visible when settled, with the aisle visible below, and the rise-from-below animation settling it on the aisle.
 - REQ-583 [optional] Where a new fal.ai car passes every check (bottom 15% and left/right 10% transparent; curved tyre bottoms with no straight run >20px; windscreen top bar connecting both posts with the garland hanging from it; no extra wheels, melted chrome, text or people), the system shall swap it in, keeping the aisle, petals and shadows; otherwise, after 2 failed attempts, keep the old car.
+
+# Share-card buttons (user, round 7)
+- REQ-584 [always] The system shall label the share-card buttons "Download", "WhatsApp", "Share", each on one line (white-space: nowrap).
+- REQ-585 [always] The system shall give all three buttons 52px height, padding 0 20px, a 20px icon + 10px gap + label, centred content, and the same font size and letter-spacing.
+- REQ-586 [always] The system shall lay the buttons out as an equal-width grid with a 12px gap (3 columns, or 2 when Share is hidden) (interpreted).
+- REQ-587 [state] While the viewport is under 420px wide, the system shall stack the buttons full-width in one column, Download first.
+- REQ-588 [always] The system shall show WhatsApp as a white button with the official WhatsApp glyph (inline SVG, #25D366) and a deep plum label, keeping the wa.me link with ?guest=.
+- REQ-589 [always] The system shall keep Download as the gold primary button with its shine sweep behind the icon and text (lower z-index, opacity ≈0.35).
+- REQ-590 [always] The system shall show Share as a white button with a share icon.
+- REQ-591 [unwanted] If the Web Share API (with file sharing) is unavailable, then the system shall hide the Share button.
+- REQ-592 [always] The system shall give every button a visible focus ring, a pressed state that sinks 2px, and a ≥44px tap target.
