@@ -31,7 +31,7 @@
                 window.__butter = b;
                 if (b) document.documentElement.classList.add("is-butter");
                 // The live sky (lanterns + the fireworks engine) is only fetched for the full page.
-                else document.write('<script defer src="/boot-sky.js?v=r10c1"><\/script><script defer id="fw-script" src="/vendor/fireworks.js?v=06757828bb"><\/script>');
+                else document.write('<script defer src="/boot-sky.js?v=r10d1"><\/script><script defer id="fw-script" src="/vendor/fireworks.js?v=06757828bb"><\/script>');
             })();
         </script>
         <link rel="preload" href="/fonts/cormorant-garamond-italic-300.woff2" as="font" type="font/woff2" crossorigin />
@@ -67,7 +67,7 @@
     </head>
     <body>
         <noscript>You need to enable JavaScript to open this invitation.</noscript>
-        <div id="boot-track"><div class="sky-stack"><section id="boot-sky" class="opening-sky" aria-label="Opening sky" data-testid="opening-sky"><div class="sky-drift"><picture><source media="(max-width: 699px)" srcset="/sky/sky-still-v5.webp" /><source media="(orientation: portrait)" srcset="/sky/sky-phone.webp" /><img class="sky-layer sky-plate" src="/sky/sky-desktop-v5.webp" alt="" fetchpriority="high" data-testid="sky-plate" /></picture></div><canvas class="sky-layer" data-testid="lanterns-far"></canvas><canvas class="sky-layer sky-fw" aria-label="Fireworks. Tap the sky to launch one." data-testid="fireworks-canvas"></canvas><div class="sky-tip" data-testid="tap-sky-tip">Tap the sky</div></section></div></div>
+        <div id="boot-track"><div class="sky-stack"><section id="boot-sky" class="opening-sky" aria-label="Opening sky" data-testid="opening-sky"><div class="sky-drift"><picture><source media="(max-width: 699px)" srcset="/sky/sky-still-v5.webp" /><source media="(orientation: portrait)" srcset="/sky/sky-phone.webp" /><img class="sky-layer sky-plate" src="/sky/sky-desktop-v5.webp" alt="" fetchpriority="high" data-testid="sky-plate" /></picture></div><canvas class="sky-layer" data-testid="lanterns-far"></canvas><canvas class="sky-layer sky-fw" aria-label="Fireworks. Tap the sky to launch one." data-testid="fireworks-canvas"></canvas><canvas class="sky-layer sky-fw-tap" aria-hidden="true" data-testid="fireworks-tap-canvas"></canvas><div class="sky-tip" data-testid="tap-sky-tip">Tap the sky</div></section></div></div>
         <div id="boot-strip-clip" aria-hidden="true"><div id="boot-strip" class="strip"></div></div>
         <div id="root"><div class="boot-shell" aria-hidden="true"><section class="journey boot-journey"><div class="gate"><div class="gate-bottom cue" id="boot-cue"><span class="dear" id="boot-dear">Dear Guest</span>SCROLL TO ENTER<i aria-hidden="true"></i></div></div></section><div class="names-layer" id="boot-names"><div class="gate-top"><div class="gate-title"><h1 class="gate-names">Vihaan<b class="amp">&amp;</b>Tara</h1><p class="dates-line">Fri 12 – Sun 14 February 2027</p></div></div></div></div></div>
         <script>

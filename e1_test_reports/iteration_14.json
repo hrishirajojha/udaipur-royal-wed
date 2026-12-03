@@ -1,0 +1,107 @@
+{
+ "iteration": 14,
+ "mode": "retest",
+ "passed": 8,
+ "failed": 2,
+ "retest_needed": true,
+ "bugs": [
+  {
+   "severity": "medium",
+   "criterion": "JRN-245 Desktop fireworks clear of the title",
+   "check": "p4-desktop-fireworks-clear-title",
+   "evidence": "At 1470x800 the spark canvas (.sky-fw:not(.fw-smoke), canvas #3 in the opening sky) lit bright pixels ((r+g+b)*a/255>240) inside the gate-names box in 13 of 102 samples (250ms apart, ~30s) and inside the dates-line pill box in 9. No guest taps were made. At 1920x1080 the result was 0 of 86. Captured frame (.screenshots/fwhit2.png, canvas dumped over black with the title box drawn in red): an automatic burst centred near y\u22480 in the top-left corner throws gold streaks into the left edge of the names box (about x 411-435, y 100-270), and a burst rising from below pokes into the bottom of the box (about x 1000, y 280). boot-sky.js mounts with minY 0.62 / maxY 0.68 / titleBottom 0.42, but bursts still appear at the very top of the sky (also visible in the earlier 1470 screenshot). The fireworks.js sha256 is unchanged (06757828...45fec)."
+  },
+  {
+   "severity": "low",
+   "criterion": "JRN-246 Footer (quick-link pills)",
+   "check": "p3-quick-links",
+   "evidence": "Every Jump-to and footer chapter link still lands on its chapter (ok:true at 390 and 1470). The check fails only on its 44px tap-target rule: the footer-chapters-* pills now measure 40px tall at 390 and 1470 (the jump-to links are 44). They were 44px in iteration 13. This is polish, not a broken link."
+  }
+ ],
+ "action_items": [
+  {
+   "type": "human_verification",
+   "detail": "Real-device checks (iOS/Android butter, haptics, actual GPU blur halo) are human-required per spec_deviations."
+  },
+  {
+   "type": "note",
+   "detail": "Desktop 1470: the names-to-pill gap is 10px (phones are 20px, matching ~20px). In the 1470 screenshot the names also look semi-transparent, with lanterns showing through, possibly an entrance fade still running. Worth a look."
+  },
+  {
+   "type": "note",
+   "detail": "No backend lane: static site with no API (seed_facts). Console: only the dev-server ws://localhost:443 HMR socket errors, which is platform noise. 0 app errors in p4-core-flows-regression."
+  }
+ ],
+ "checks": [
+  {
+   "criterion": "JRN-243 Header (phone + desktop)",
+   "name": "p4-header-names-pill",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "At 360/390/430/1470 the names box is one line (height about 1.1x line-height), centred (offset 0), and at the top (67-106px). Pill gap is 20/20/20/10px, side margins 31/46/66/555px, filter none, canvases 0 on phone. On phone the painted fireworks sit only at the corners."
+  },
+  {
+   "criterion": "JRN-245 Desktop fireworks clear of the title",
+   "name": "p4-desktop-fireworks-clear-title",
+   "lane": "browser",
+   "status": "failed",
+   "evidence": "1470: bright spark pixels in the names box 13/102 samples and the pill box 9/102. 1920: 0/86. sha256 OK."
+  },
+  {
+   "criterion": "JRN-246 Footer",
+   "name": "p4-footer-light-pills-link",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "No dark bg, scrim or shadow. Pills are rgba(247,235,211,.92) with #3A1F4F text, well over 4.5:1. Closing-line gradient #3A1F4F->#5A1C38. Link reads 'Made with Emergent\\nBuild yours with a simple prompt', correct utm href, target _blank, 0 hr, no horizontal overflow at 360."
+  },
+  {
+   "criterion": "JRN-246 Footer / quick links land (prior JRN-242)",
+   "name": "p3-quick-links",
+   "lane": "browser",
+   "status": "failed",
+   "evidence": "All 20 links land on their chapters. Footer pill height is 40px, below the check's 44px tap-target rule."
+  },
+  {
+   "criterion": "Phone butter + stability regression",
+   "name": "p3-phone-butter-cpu4x",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "cls 0, scrollHeight constant at 9967, raf 0, canvases 0, long frames 0 at CPU 4x."
+  },
+  {
+   "criterion": "Phone butter + stability regression",
+   "name": "p3-phone-zero-canvas-raf",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "0 canvases in every chapter, raf5s 0, bad:[]."
+  },
+  {
+   "criterion": "Core flows regression",
+   "name": "p4-core-flows-regression",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Shows 'Dear Guest' and, with ?guest=Priya, 'Dear Priya & family'. og:title is correct. No media requests before play; play then pause works; no autoplay after reload. Empty release shakes. The wish card keeps the wish after reload, and 0 requests carried the wish. #wedding lands. 0 app console errors."
+  },
+  {
+   "criterion": "Core flows regression",
+   "name": "p4-ics-five-events",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "vihaan-tara-celebrations.ics has 5 VEVENT."
+  },
+  {
+   "criterion": "Core flows regression (keepsake greeting + wish)",
+   "name": "p3-keepsake-card",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Card alt reads 'Dear Priya & family. \"May your days...\"'. Download works; long input and XSS input are handled."
+  },
+  {
+   "criterion": "Core flows regression (desktop)",
+   "name": "p3-desktop-regression",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "12 canvases at the top, sticky player, finale fireworks and lanterns present after release."
+  }
+ ]
+}

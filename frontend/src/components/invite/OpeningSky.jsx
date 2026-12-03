@@ -41,10 +41,11 @@ export const OpeningSky = ({ tip, apiRef, onTap, onBootTap }) => {
     hero.querySelector(".sky-tip").textContent = tip;
     B.onTap = (e) => tapRef.current && tapRef.current(e);
     if (B.firstTapDone && onBootTap) onBootTap(B);
-    const canvas = hero.querySelector(".sky-fw:not(.fw-smoke)");
+    const canvases = [hero.querySelector(".sky-fw:not(.fw-smoke)"), hero.querySelector(".sky-fw-tap")].filter(Boolean);
     const quality = { fps: 60, far: B.farN, reduced: false };
     // Auto-quality (fps over 2s windows while the sky is shown); burst sounds only while the song plays, every 3rd frame.
-    const listen = burstListener(canvas);
+    const listeners = canvases.map(burstListener);
+    const listen = (t) => listeners.forEach((l) => l(t));
     let t0 = 0;
     let frames = 0;
     let n = 0;

@@ -51,7 +51,7 @@
   }
 
   var hero = document.getElementById("boot-sky");
-  var B = (window.__bootSky = { fwMinY: 0.62, liteFw: { maxParticles: 600, trailScale: 0.7, maxDpr: 1, smoke: false, glow: false, interval: [1300, 2600], openingSalvo: 2 }, hero: hero, lanternSprite: lanternSprite, engine: null, swarms: [], firstMove: 0, firstRocket: 0, onTap: null, firstTapDone: false, gyro: null, visible: true, opacity: 1, react: false });
+  var B = (window.__bootSky = { fwMinY: 0.36, fwMaxY: 0.5, liteFw: { maxParticles: 600, trailScale: 0.7, maxDpr: 1, smoke: false, glow: false, interval: [1300, 2600], openingSalvo: 2 }, hero: hero, lanternSprite: lanternSprite, engine: null, swarms: [], firstMove: 0, firstRocket: 0, onTap: null, firstTapDone: false, gyro: null, visible: true, opacity: 1, react: false });
   if (!hero) return;
   var stack = hero.parentNode;
 
@@ -112,7 +112,15 @@
       hero.dataset.taps = String(Number(hero.dataset.taps || 0) + 1);
       (B.onTap || bootFirstTap)(e);
     };
-    B.engine = window.RoyalFireworks.mount(cv[1], Object.assign({ tapTarget: hero, onTap: onTap, minY: B.fwMinY, maxY: 0.68, titleBottom: 0.42 }, B.lite ? B.liteFw : {}));
+    // Two instances of the same engine: automatic bursts on a canvas that starts below the date pill
+    // (sparks can never reach the names), guest taps on a full-height canvas (taps still launch anywhere).
+    var RF = window.RoyalFireworks, lite = B.lite ? B.liteFw : {};
+    var auto = RF.mount(cv[1], Object.assign({ interactive: false, minY: B.fwMinY, maxY: B.fwMaxY, titleBottom: 0 }, lite));
+    var tap = RF.mount(cv[2], Object.assign({ smoke: false }, lite, { autoplay: false, tapTarget: hero, onTap: onTap }));
+    tap.play();
+    B.engine = { auto: auto, tap: tap, launch: tap.launch, salvo: auto.salvo,
+      play: function () { auto.play(); tap.play(); }, pause: function () { auto.pause(); tap.pause(); },
+      destroy: function () { auto.destroy(); tap.destroy(); } };
     B.fwMounted = Math.round(performance.now());
     if (!B.visible) B.engine.pause();
     // First rocket = first frame the fireworks canvas has anything drawn on it.
