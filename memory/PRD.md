@@ -54,3 +54,4 @@ A cinematic royal wedding invitation (12–14 Feb 2027, Udaipur). It opens on a 
 - Open: desktop live fireworks (user's mount options, default titleBottom 0.34) still cross the names in about half of samples.
 - Round 10b: desktop opening fireworks: auto engine on a canvas starting 16px below the date pill (minY 0.36, maxY 0.5 of that canvas, top fade) + a full-height tap-only engine (fireworks.js untouched); footer quick links as ivory pills; closing line plum-wine gradient (#3A1F4F→#5A1C38) and plum link, ≥4.5:1 at every glyph pixel; new phone finale plate v5 with a golden lower glow; desktop finale gradient warmed and live lanterns masked out of the footer band.
 - Round 10d: phone LCP fix — opening sky plate served as 828w (q70, 38KB) / 1080w (q62, 52KB) srcset with matching preload; local Lighthouse mobile LCP 2252→1952ms.
+- Round 10e: audio is mp3 only (single <source type=audio/mpeg>); m4a removed.

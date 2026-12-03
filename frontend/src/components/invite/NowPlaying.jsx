@@ -170,7 +170,6 @@ export const NowPlaying = ({ apiRef }) => {
   return (
     <div className={`np${failed ? " is-failed" : ""}${open ? " is-open" : ""}${corner ? " is-cornered" : ""}`} data-testid="now-playing" data-playing={playing ? "1" : "0"} data-open={open ? "1" : "0"}>
       <audio ref={audioRef} preload="none" loop data-testid="song-audio">
-        <source src="/audio/kabira-encore.m4a" type="audio/mp4" />
         <source src="/audio/kabira-encore.mp3" type="audio/mpeg" />
       </audio>
       {!failed && (
