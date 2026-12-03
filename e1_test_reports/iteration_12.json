@@ -1,0 +1,7 @@
+{"passed":4,"failed":0,"bugs":[],"action_items":[{"type":"human_verification","detail":"Real-device phone scroll recording (spec deviation, human-required)."}],"retest_needed":false,
+"checks":[
+{"criterion":"JRN-236 Phone smoothness","name":"p3-phone-smooth-images","lane":"browser","status":"passed","evidence":"3 runs, 390x844 CPU4x: over50=0/0/0, over16 1/400 (0.3%), 2/404 (0.5%), 1/400 (0.3%); max frame 33ms; long tasks []; LoAF []; palm-done.webp loaded"},
+{"criterion":"Hash change on a loaded page","name":"p3-hash-change-loaded","lane":"browser","status":"passed","evidence":"phone & 1470x800: wedding/sangeet/haldi/reception chapter top = 0px after each hash change, stable after 800ms"},
+{"criterion":"Phone zero canvases regression","name":"p3-phone-zero-canvas-raf","lane":"browser","status":"passed","evidence":"canvas 0 in all chapters, raf5s 0, after wish 0, bad (posthog) []"},
+{"criterion":"Mehendi phone look","name":"p3-mehendi-phone-look","lane":"browser","status":"passed","evidence":"single img chapters/m/palm-done.webp natural 937px vs 232px rendered, opacity 1, 0 canvases; screenshot shows full henna, readable text, no foreign band at bottom (clean hand-off to Sangeet)"}
+]}
