@@ -110,6 +110,16 @@ const Bangles = () =>
     </div>
   ));
 
+// ~60 scattered round stars (seeded, so every load is the same): varied size and brightness, thinning towards the lake.
+const rnd = (i, n) => {
+  const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453;
+  return x - Math.floor(x);
+};
+const STARS = Array.from({ length: 60 }, (_, i) => {
+  const top = rnd(i, 2) ** 1.3 * 56;
+  return { left: `${(rnd(i, 1) * 100).toFixed(2)}%`, top: `${top.toFixed(2)}%`, "--d": `${(1 + rnd(i, 3) * 2.2).toFixed(2)}px`, "--o": ((0.35 + rnd(i, 4) * 0.6) * (1 - top / 80)).toFixed(2) };
+});
+
 // Painted brass trumpet (left) and wedding dhol (right), cut off by the bottom corners; phones load the pre-blurred /chapters/m/ files.
 const Band = () => (
   <div className="bd-band" aria-hidden="true">
@@ -189,7 +199,13 @@ const MID = {
     </>
   ),
   wedding: <span className="bd-pattern" />,
-  reception: <span className="bd-twinkles" />,
+  reception: (
+    <span className="bd-twinkles">
+      {STARS.map((st, i) => (
+        <i key={i} style={st} />
+      ))}
+    </span>
+  ),
 };
 
 const FRONT = {

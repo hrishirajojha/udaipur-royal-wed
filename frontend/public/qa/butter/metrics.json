@@ -21,7 +21,7 @@
    "pct_over_16.7ms": 0.21,
    "over_33ms": 1,
    "over_50ms": 0,
-   "longest_ms": 43.6,
+   "longest_ms": 43.5,
    "main_tasks_over_50ms": 0
   },
   "6x": {
@@ -29,7 +29,7 @@
    "pct_over_16.7ms": 0.21,
    "over_33ms": 1,
    "over_50ms": 0,
-   "longest_ms": 49.4,
+   "longest_ms": 36.5,
    "main_tasks_over_50ms": 0
   },
   "note": "Frame intervals are the gaps between DrawFrame trace events during a synthesized smooth scroll. The single slow frame is the first frame of the gesture. Frames over 16.7ms are counted above 18.4ms (one frame plus 10% vsync jitter)."
@@ -39,7 +39,8 @@
   "raf_live": 0,
   "raf_calls": 0,
   "raf_with_music_playing": 0,
-  "vinyl": "CSS spin, running only while playing"
+  "vinyl": "CSS spin, running only while playing",
+  "canvas_after_share_card": 0
  },
  "har_full_phone_scroll": {
   "images": 38,
@@ -61,5 +62,17 @@
   0.0011,
   0.0011
  ],
- "page_height": "9732px, constant from load to the bottom"
+ "page_height": "9732px, constant from load to the bottom",
+ "finale_closing_line_contrast": {
+  "median": 9.06,
+  "p5": 4.75,
+  "note": "Gold text (#e8b95a) against the actual background pixels behind it"
+ },
+ "chapter_bottom_80px_scan_390x844_and_390x900": {
+  "haldi": 0,
+  "mehendi": 0,
+  "sangeet": "2 rows: the dark base of the painted stage front (art, not a band)",
+  "wedding": 0,
+  "reception": 0
+ }
 }

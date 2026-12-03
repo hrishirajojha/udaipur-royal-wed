@@ -114,9 +114,6 @@
 /* Finale: the painted sky plate sits behind the arch card */
 .is-butter .finale .fv-plate {
     width: 100%;
-    height: auto;
-    object-fit: cover;
-    object-position: 50% 0;
     pointer-events: none;
 }
 
@@ -132,4 +129,30 @@
 /* No tilt layers on phones (an identity transform would still trap the band under the aisle) */
 .is-butter .bd-tilt:has(> .bd-band) {
     transform: none !important;
+}
+
+/* Stacked chapters on phones: no cross-fade overlay onto the previous chapter's bottom; each colour runs to its own edge */
+.is-butter .chapter::before {
+    display: none;
+}
+
+/* Finale: the painted sky covers the whole section (no plate edge), and the closing line gets a soft dark backing */
+.is-butter .finale .fv-plate {
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+}
+
+.is-butter .finale .closing::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: -34px;
+    width: 140%;
+    height: 180px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(24, 12, 40, 0.9) 0 55%, rgba(24, 12, 40, 0.72) 78%, rgba(24, 12, 40, 0));
+    pointer-events: none;
 }

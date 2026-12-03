@@ -551,12 +551,16 @@
 .bd-twinkles {
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(circle, rgba(255, 244, 214, 0.75) 0 1px, transparent 1.6px), radial-gradient(circle, rgba(255, 230, 180, 0.55) 0 0.8px, transparent 1.4px), radial-gradient(circle, rgba(255, 248, 230, 0.9) 0 1.4px, transparent 2px);
-    background-size: 57px 61px, 83px 79px, 131px 113px;
-    background-position: 0 0, 31px 17px, 70px 40px;
-    -webkit-mask-image: linear-gradient(180deg, #000 0 52%, transparent 64%);
-    mask-image: linear-gradient(180deg, #000 0 52%, transparent 64%);
     animation: bd-twinkle 3.4s ease-in-out infinite alternate;
+}
+
+.bd-twinkles i {
+    position: absolute;
+    width: var(--d);
+    height: var(--d);
+    border-radius: 50%;
+    background: #fff4dc;
+    opacity: var(--o);
 }
 
 .bd-boats {

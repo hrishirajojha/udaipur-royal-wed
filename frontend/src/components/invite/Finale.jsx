@@ -108,19 +108,30 @@ const WhatsAppGlyph = () => (
 const ShareCard = ({ copy, invited, palace, wish, apiRef }) => {
   const canvasRef = useRef(null);
   const [blob, setBlob] = useState(null);
+  const [cardSrc, setCardSrc] = useState(null);
   const [canFiles, setCanFiles] = useState(false);
   useEffect(() => {
     let live = true;
-    drawShareCard(canvasRef.current, { invited, line: copy.cardLine, tag: copy.hashtag, palace }).then(async (fontsOk) => {
-      const b = await cardBlob(canvasRef.current);
+    // Phones draw on a detached canvas (never in the DOM, dropped after toBlob) and show the result as an <img>.
+    let cv = BUTTER ? document.createElement("canvas") : canvasRef.current;
+    let url = null;
+    drawShareCard(cv, { invited, line: copy.cardLine, tag: copy.hashtag, palace }).then(async (fontsOk) => {
+      const b = await cardBlob(cv);
       if (!live) return;
       setBlob(b);
-      apiRef.current.card = { w: canvasRef.current.width, h: canvasRef.current.height, fontsOk, bytes: b.size };
+      apiRef.current.card = { w: cv.width, h: cv.height, fontsOk, bytes: b.size };
+      if (BUTTER) {
+        cv.width = 0;
+        cv = null;
+        url = URL.createObjectURL(b);
+        setCardSrc(url);
+      }
       const file = new File([b], "vihaan-tara-invite.png", { type: "image/png" });
       setCanFiles(Boolean(navigator.canShare && navigator.share && navigator.canShare({ files: [file] })));
     });
     return () => {
       live = false;
+      if (url) URL.revokeObjectURL(url);
     };
   }, [copy, invited, palace, apiRef]);
   const download = () => {
@@ -144,7 +155,11 @@ const ShareCard = ({ copy, invited, palace, wish, apiRef }) => {
           “{wish}”
         </p>
       )}
-      <canvas ref={canvasRef} className="fv-card-canvas" data-testid="share-card-canvas" role="img" aria-label={`${invited.full}. ${copy.cardLine}. ${copy.hashtag}`} />
+      {BUTTER ? (
+        <img className="fv-card-canvas" src={cardSrc || undefined} width="1080" height="1920" alt={`${invited.full}. ${copy.cardLine}. ${copy.hashtag}`} data-testid="share-card-image" />
+      ) : (
+        <canvas ref={canvasRef} className="fv-card-canvas" data-testid="share-card-canvas" role="img" aria-label={`${invited.full}. ${copy.cardLine}. ${copy.hashtag}`} />
+      )}
       <div className={`fv-actions${canFiles ? " has-share" : ""}`} data-testid="share-actions">
         <button type="button" className="btn fv-act" onClick={download} disabled={!blob} data-testid="share-download-button">
           <Download size={20} strokeWidth={1.6} aria-hidden="true" />
