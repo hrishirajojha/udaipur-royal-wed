@@ -31,12 +31,14 @@ const fit = (g, text, font, size, maxW, min) => {
 };
 
 // Same lantern design as the page (reference sprite), body centred on (x, y).
+// Phones never load boot-sky.js, so they draw the same sprite from its exported file.
+let still = null;
 const lantern = (g, x, y, s, a) => {
   const w = Math.round(22 * s);
-  const spr = lanternSprite(w);
+  const spr = still ? { img: still, width: 2 * w, height: (2 * w * still.naturalHeight) / still.naturalWidth } : lanternSprite(w);
   g.save();
   g.globalAlpha = a;
-  g.drawImage(spr, x - w, y - 1.05 * spr.height / 2, spr.width, spr.height);
+  g.drawImage(spr.img || spr, x - w, y - 1.05 * spr.height / 2, spr.width, spr.height);
   g.restore();
 };
 
@@ -46,6 +48,7 @@ export async function drawShareCard(canvas, { invited, line, tag, palace }) {
   const g = canvas.getContext("2d");
   const fontsOk = await cardFontsReady();
   const img = await loadImage(palace);
+  if (!window.__bootSky && !still) still = await loadImage("/chapters/m/lantern.webp");
 
   const sky = g.createLinearGradient(0, 0, 0, H);
   sky.addColorStop(0, "#0B1230");

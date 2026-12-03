@@ -1,0 +1,36 @@
+{
+  "summary": "Frontend-only test of the phone 'butter' still page (390x844, is_mobile+has_touch) and desktop 1470x800, using Playwright chromium. PASSED on phone: html.is-butter, __butter===true, PhoneInvite (.is-still) rendered. 0 canvases at load and at every 400px scroll step down to the finale. No 'Tap the sky' tip, no guest lantern (0 .ln-guest). The first screen shows the painted sky plate (lanterns + bursts), 'Vihaan & Tara' with the & visible (gold, opacity 1), the date pill, 'Dear Priya & family' and the scroll cue. Strip is 1.3x the viewport (507px); dome and pavilions visible. Invitation card has countdown and event cards. All 5 chapters render correctly: henna complete, car on crimson aisle, trumpet bottom-left, dhol bottom-right, reception lanterns clear of the text. scrollHeight stayed 9732 the whole way. Each .chapter gets is-entering+is-in (hero/copy opacity 0.61 at 250ms, 1 after the 500ms transition, is-entering removed). All 5 event-card taps scroll their chapter to top 0. Music: play gives sound().on true and .np-disc.is-spinning; the dhol still reacts to taps while music plays (beat-a class/data-beat). No fireworks.js, boot-sky.js, sky-desktop/sky-phone or desktop /chapters/*.webp requests. ?butter=1 on desktop and ?butter=0 on phone both work. DESKTOP: no change. Lenis on, fireworks+lanterns canvases, Tap the sky tip, no guest lantern, chapter pins present. Finale has live canvases; wish release goes to 'releasing' with the flight, then the share card with download enabled. 0 console errors. FAILED on phone: (1) the wish release throws, so the share card never builds; (2) the #wedding deep link lands on the wrong section; (3) desktop strip tiles 02-06 are downloaded; (4) a canvas appears in the share card.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Finale ShareCard on phone (lib/sharecard.js:1,36)", "issue": "After Release, the page throws 2 errors: 'Cannot read properties of undefined (reading lanternSprite)'. The Emergent error overlay covers the screen. sharecard.js imports lanternSprite from lib/skyswarm, which calls window.__bootSky.lanternSprite(w). On butter pages boot-sky.js is never loaded, so __bootSky is undefined. drawShareCard rejects, the blob is never set, [data-testid=share-download-button] stays disabled for good, and the card canvas stays blank. Fix: on BUTTER, draw the lantern from an Image of /chapters/m/lantern.webp (as SpriteLantern.spriteUrl does), or guard window.__bootSky.", "selector": "[data-testid=share-download-button], [data-testid=share-card-canvas]", "priority": "CRITICAL"},
+      {"component": "PhoneInvite hash landing (PhoneInvite.jsx:120)", "issue": "/?guest=Priya#wedding lands at scrollY 2532, which is in the invitation/palace area. The Wedding chapter is at 7159. el.parentElement is .ch-track, so el.offsetTop (0) + .ch-track.offsetTop (2532) leaves out the chapters container's own offset (4627). Fix: window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY), or use the scrollToChapter logic.", "selector": "#chapter-wedding", "priority": "HIGH"},
+      {"component": "PhoneInvite useStillArt (PhoneInvite.jsx:24)", "issue": "Phones download the desktop strip tiles /strip/strip-02..06.webp on top of the /m/ ones, wasting several MB. document.querySelectorAll('img[data-src]') searches the whole document, so it also catches the boot shell's #boot-strip tiles. It sets img.src to the desktop URL (phoneSrc only rewrites /chapters/) before the boot shell's fill() has copied data-srcset into the <source>. The browser then picks the img src. Confirmed with setter instrumentation: boot img.src at 897ms, boot source.srcset at 1012ms. Fix: scope the query to rootRef.current (chapters) or exclude #boot-strip.", "selector": "#boot-strip img.strip-tile", "priority": "HIGH"},
+      {"component": "Finale ShareCard on phone", "issue": "The requirement is ZERO canvases at all times, but after release <canvas data-testid=share-card-canvas> is mounted (Finale.jsx:147). It is static, not a loop, but it breaks the spec. Fix: on BUTTER, draw it offscreen (document.createElement, not attached) and show an <img> of the blob.", "selector": "[data-testid=share-card-canvas]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Phone finale", "issues": ["The closing line 'Two people. One very long celebration.' sits on a large painted lantern in plate-phone.webp, so the text has low contrast.", "There is a hard horizontal edge where plate-phone.webp ends, just above the footer ('Made with Emergent'), and then a flat gradient below it."]},
+      {"screen": "Phone wedding chapter", "issues": ["The mini vinyl player button (bottom-right) covers the dhol illustration."]},
+      {"screen": "Phone reception chapter", "issues": ["The static stars are laid out on a visible regular square grid, which looks artificial."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "CRITICAL: fix sharecard.js lanternSprite on butter (window.__bootSky is undefined). The wish share card / download is broken on all phones and an error overlay shows.",
+    "Fix the PhoneInvite hash landing: use getBoundingClientRect().top + scrollY. #wedding currently lands 4627px too high.",
+    "Scope useStillArt's img[data-src] query to the chapters root so phones stop downloading the desktop /strip/strip-02..06.webp tiles.",
+    "Replace the share-card <canvas> with an offscreen canvas plus an <img> on BUTTER to keep 0 canvases.",
+    "Optional: improve the contrast of the finale closing line on phone, soften the plate/footer seam, and move the mini player off the dhol."
+  ],
+  "critical_code_review_comments": [
+    "lib/sharecard.js and lib/skyswarm.js depend on window.__bootSky, but the butter path never loads boot-sky.js. Any shared code that touches __bootSky needs a BUTTER fallback.",
+    "PhoneInvite.useStillArt queries the document globally, not under rootRef, so it changes the static shell's DOM."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "80%"},
+  "seed_data_creation": "None. TEST_ wishes were only written to the browser's localStorage, in throwaway contexts.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use browser.new_context(viewport 390x844, is_mobile=True, has_touch=True). Phone tops at 390x844: invitation ~2120, chapters container 4627, haldi 4627, mehendi 5471, sangeet 6315, wedding 7159, reception 8003, scrollHeight 9732. To find who sets strip URLs, use an add_init_script that hooks the HTMLImageElement.src / HTMLSourceElement.srcset setters. The finale wish error appears only on phone (butter)."
+}

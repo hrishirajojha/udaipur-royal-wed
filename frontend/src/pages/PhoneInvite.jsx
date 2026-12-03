@@ -21,7 +21,7 @@ const chapterEl = (slug) => document.getElementById(`chapter-${slug}`);
 // Chapter art: phone files, native lazy loading; the next chapter's images load and decode one screen early.
 const useStillArt = (rootRef) =>
   useLayoutEffect(() => {
-    document.querySelectorAll("img[data-src]").forEach((img) => {
+    rootRef.current.parentElement.querySelectorAll(".chapters img[data-src], .finale img[data-src]").forEach((img) => {
       img.loading = "lazy";
       img.decoding = "async";
       img.src = phoneSrc(img.dataset.src);
@@ -117,7 +117,7 @@ export default function PhoneInvite() {
     if (!CONFIG.chapters.list.some((c) => c.slug === slug)) return;
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
       const el = chapterEl(slug);
-      if (el) window.scrollTo(0, el.offsetTop + el.parentElement.offsetTop);
+      if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY);
     });
   }, []);
 

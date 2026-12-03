@@ -28,7 +28,16 @@ A cinematic royal wedding invitation (12–14 Feb 2027, Udaipur). It opens on a 
   - Painted crimson-and-gold aisle runner with 15vh bleed
   - Petal heaps and contact shadows that ride with the car
   - QA at /qa/wedding-v4/
+- Phone "butter" pass (Dec 2026):
+  - Phones and low-end devices get a still page (PhoneInvite) with native scroll, zero canvases and zero rAF loops
+  - fal.ai painted sky plates replace the live sky; phones never download GSAP, fireworks or the lantern code
+  - Guest dome lantern removed on all devices; desktop unchanged (diff in /qa/butter/desktop-diff)
+  - Proof in /qa/butter/
 - QA pages: /qa/wedding-v3, /qa/chapters-lvh, /qa/palace-nolanterns, /strip-review#wedding-car-v3
 
 ## Backlog
+- Phone share card: draw off-screen and show an image, so no canvas is ever mounted
+- Phone finale: closing-line contrast on the plate; seam where the plate ends above the footer
+- Mini player covers the dhol on phone; reception star grid looks regular
+- Real Android and iPhone Safari recordings (user)
 - Pass 2 (on hold)
