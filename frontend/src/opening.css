@@ -63,8 +63,9 @@
     position: absolute;
     right: 16px;
     top: calc(env(safe-area-inset-top, 0px) + 16px);
-    font: 12px var(--f-label);
-    letter-spacing: 0.12em;
+    font: 500 14px var(--f-label);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
     opacity: 0.7;
     color: var(--ivory);
     pointer-events: none;
@@ -147,8 +148,8 @@
     padding: 0;
     text-align: center;
     pointer-events: none;
-    font: 12px var(--f-label);
-    letter-spacing: 0.34em;
+    font: 500 14px var(--f-label);
+    letter-spacing: 0.18em;
     color: var(--ivory);
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
 }
@@ -271,8 +272,13 @@
     box-sizing: border-box;
     max-width: 92vw;
     margin-top: 20px;
-    padding: 9px 16px;
-    font: 13px var(--f-label);
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 298px;
+    height: 36px;
+    font: 500 14px / 1 var(--f-label);
     letter-spacing: 0.2em;
     text-align: center;
     overflow: hidden;
@@ -287,7 +293,9 @@
 
     .dates-line,
     .set-desktop .dates-line {
-        padding: 9px 20px;
+        width: 360px;
+        height: 38px;
+        padding: 0 20px;
         font-size: 15px;
         letter-spacing: 0.24em;
     }

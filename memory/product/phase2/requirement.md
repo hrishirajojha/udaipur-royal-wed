@@ -440,3 +440,17 @@ Q-51 Tag: Performance.RealAndroid — screen recording on a real Android phone t
 - REQ-627 [always] The system shall fill the closing line with a #3A1F4F → #6B1F3A gradient (background-clip: text, Pinyon Script) with no shadow, at ≥4.5:1 against the sky behind it at every point.
 - REQ-628 [always] The system shall render the two-line Emergent link in solid #3A1F4F with a 1px plum underline on line 2 only, at ≥4.5:1.
 - REQ-629 [unwanted] If any footer text measures below 4.5:1, then the system shall darken that text towards #2A1433 (never adding shadows or bands).
+
+# One typeface (user, round 11) — Cormorant Garamond everywhere; header unchanged as the reference
+- REQ-630 [always] The system shall use only Cormorant Garamond, plus a Pinyon Script subset containing only the "&" glyph, removing Italiana, Tenor Sans and every other font.
+- REQ-631 [always] The system shall set display text (couple names everywhere, chapter titles, finale names, closing line, V & T monogram) in Cormorant Garamond 300 italic with the header's proportions.
+- REQ-632 [always] The system shall use the gold Pinyon "&" only in the header names and the finale names, and Cormorant's own italic "&" everywhere else.
+- REQ-633 [always] The system shall set labels (INVITE, THE CELEBRATIONS, DRESS CODE, YOUR WISH, NOW PLAYING, countdown labels, date pill, button text) in Cormorant 500 uppercase, letter-spacing .18em, ≥14px on phones (≥15px for quick-read items).
+- REQ-634 [always] The system shall set event details in Cormorant 500, 17–18px, letter-spacing .04em.
+- REQ-635 [always] The system shall set body text in Cormorant 400/500, ≥17px on phones, line-height 1.55, italic only where already italic.
+- REQ-636 [always] The system shall set countdown numbers in Cormorant 300 with lining-nums tabular-nums.
+- REQ-637 [always] The system shall set the player title in Cormorant 600 italic, with the subtitle and "NOW PLAYING" in the label style.
+- REQ-638 [always] The system shall set inputs in Cormorant 18px with italic placeholders.
+- REQ-639 [always] The system shall self-host only the weights used (300, 300i, 400, 500, 600i; Latin WOFF2), preloading 300i and 500, with font-display: swap and a size-adjusted serif fallback (no CLS).
+- REQ-640 [always] The system shall never use weight 300 below 20px (500 instead).
+- REQ-641 [always] The system shall render the keepsake share card in the same font mapping.

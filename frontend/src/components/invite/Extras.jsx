@@ -24,6 +24,9 @@ const Arch = () => (
   </svg>
 );
 
+// Short unit names so the 14px labels sit inside the arches on a 320px phone.
+const CD_SHORT = { minutes: "mins", seconds: "secs" };
+
 export const Countdown = ({ target, doneLabel }) => {
   const end = new Date(target).getTime();
   const [now, setNow] = useState(() => Date.now());
@@ -44,7 +47,7 @@ export const Countdown = ({ target, doneLabel }) => {
         <li key={label} className="cd-unit" data-testid={`countdown-${label}`}>
           <Arch />
           <span className="cd-num">{label === "days" ? v : String(v).padStart(2, "0")}</span>
-          <span className="cd-label">{label}</span>
+          <span className="cd-label">{CD_SHORT[label] || label}</span>
         </li>
       ))}
     </ol>

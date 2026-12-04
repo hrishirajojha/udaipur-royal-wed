@@ -13,22 +13,14 @@ const loadImage = (src) =>
     im.src = src;
   });
 
-const FONTS = ['120px "Pinyon Script"', '60px "Italiana"', '40px "Tenor Sans"', 'italic 300 56px "Cormorant Garamond"'];
+const CG = '"Cormorant Garamond", "Cormorant Fallback", serif';
+const FONTS = ['italic 300 56px "Cormorant Garamond"', 'italic 500 40px "Cormorant Garamond"', '500 40px "Cormorant Garamond"'];
 
 export async function cardFontsReady() {
   await Promise.all(FONTS.map((f) => document.fonts.load(f)));
   await document.fonts.ready;
   return FONTS.every((f) => document.fonts.check(f));
 }
-
-const fit = (g, text, font, size, maxW, min) => {
-  let s = size;
-  for (; s > min; s -= 2) {
-    g.font = font.replace("{s}", s);
-    if (g.measureText(text).width <= maxW) break;
-  }
-  return s;
-};
 
 // Same lantern design as the page (reference sprite), body centred on (x, y).
 // Phones never load boot-sky.js, so they draw the same sprite from its exported file.
@@ -130,30 +122,41 @@ export async function drawShareCard(canvas, { greeting, wish, line, tag, palace 
   g.textAlign = "center";
   g.textBaseline = "alphabetic";
   g.fillStyle = GOLD;
-  g.font = '86px "Pinyon Script"';
+  g.font = `italic 300 96px ${CG}`;
   g.fillText("V & T", W / 2, 300);
 
   // Keepsake: the guest greeting, then the guest's own wish in quotes. Plain fillText only, so any markup shows literally.
   const maxW = W - 220;
   g.fillStyle = IVORY;
-  const gr = fitLines(g, greeting, '{s}px "Pinyon Script"', 128, 60, maxW, 2);
+  const one = fitLines(g, greeting, `italic 300 {s}px ${CG}`, 120, 84, maxW, 1);
+  const gr = g.measureText(one.lines[0]).width <= maxW && one.lines.join(" ") === greeting ? one : fitLines(g, greeting, `italic 300 {s}px ${CG}`, 120, 60, maxW, 2);
   const gl = gr.s * 1.12;
   let y = 470 - ((gr.lines.length - 1) * gl) / 2;
   gr.lines.forEach((t, i) => g.fillText(t, W / 2, y + i * gl));
   y += (gr.lines.length - 1) * gl;
   if (wish) {
     g.fillStyle = GOLD;
-    const wl = fitLines(g, `\u201C${wish}\u201D`, 'italic 300 {s}px "Cormorant Garamond"', 62, 34, maxW - 40, 3);
+    const wl = fitLines(g, `\u201C${wish}\u201D`, `italic 500 {s}px ${CG}`, 62, 34, maxW - 40, 3);
     const lh = wl.s * 1.22;
     wl.lines.forEach((t, i) => g.fillText(t, W / 2, y + 96 + i * lh));
   }
   g.fillStyle = IVORY;
-  const ls = fit(g, line, '{s}px "Tenor Sans"', 38, maxW, 24);
-  g.font = `${ls}px "Tenor Sans"`;
-  g.fillText(line, W / 2, 880);
+  // Label style: Cormorant 500, uppercase, .18em tracking (where the canvas supports letterSpacing).
+  const label = line.toUpperCase();
+  const track = (px) => { if ("letterSpacing" in g) g.letterSpacing = `${Math.round(px * 0.18)}px`; };
+  let ls = 36;
+  for (; ls > 22; ls -= 2) {
+    g.font = `500 ${ls}px ${CG}`;
+    track(ls);
+    if (g.measureText(label).width <= maxW) break;
+  }
+  g.font = `500 ${ls}px ${CG}`;
+  track(ls);
+  g.fillText(label, W / 2, 880);
+  if ("letterSpacing" in g) g.letterSpacing = "0px";
   g.fillStyle = GOLD;
   g.fillRect(W / 2 - 60, 925, 120, 2);
-  g.font = '58px "Italiana"';
+  g.font = `italic 300 64px ${CG}`;
   g.fillText(tag, W / 2, H - 120);
   return fontsOk;
 }

@@ -185,6 +185,12 @@ const ShareCard = ({ copy, palace, wish, apiRef }) => {
   );
 };
 
+// The gold Pinyon "&" accent, as in the header names.
+const Names = ({ text }) => {
+  const [first, second] = text.split(" & ");
+  return second ? <>{first}<b className="amp">&amp;</b>{second}</> : text;
+};
+
 export const Finale = ({ copy, guest, invited, palace, reduced, phone, apiRef, scrollBy, onCard, onJump, closing }) => {
   const saved = useRef(store.read()).current;
   const [state, setState] = useState(saved ? "released" : "idle");
@@ -350,7 +356,7 @@ export const Finale = ({ copy, guest, invited, palace, reduced, phone, apiRef, s
         {state !== "released" ? (
           <>
             <p className="kicker">{copy.kicker}</p>
-            <h2 id="finale-title" className="names">{copy.names}</h2>
+            <h2 id="finale-title" className="names"><Names text={copy.names} /></h2>
             <p className="sub">{copy.sub}</p>
             <label htmlFor="wish-input">{copy.label}</label>
             <div className="field">
@@ -378,7 +384,7 @@ export const Finale = ({ copy, guest, invited, palace, reduced, phone, apiRef, s
         ) : (
           <>
             <p className="kicker">{copy.kicker}</p>
-            <h2 id="finale-title" className="names">{copy.names}</h2>
+            <h2 id="finale-title" className="names"><Names text={copy.names} /></h2>
             <ShareCard copy={copy} palace={palace} wish={wish.trim()} apiRef={apiRef} />
           </>
         )}

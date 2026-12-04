@@ -10,7 +10,7 @@
     padding: 12vh 16px 4vh;
     background: linear-gradient(180deg, #141c4a 0%, #2a1e55 18%, #4a2156 36%, #8a2f5e 52%, #d46a47 61%, #f0a04b 69%, #f6bc68 100%);
     color: var(--ivory);
-    font: 400 17px/1.55 "Cormorant Garamond", Georgia, serif;
+    font: 500 17px/1.55 var(--f-names);
     pointer-events: auto;
 }
 
@@ -136,8 +136,8 @@
 }
 
 .finale .kicker {
-    font: 13px "Tenor Sans", sans-serif;
-    letter-spacing: 0.28em;
+    font: 500 14px var(--f-label);
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: #8a5a1e;
     margin: 0;
@@ -145,7 +145,8 @@
 
 .finale .names {
     margin: 6px 0 4px;
-    font: 400 clamp(46px, 11vw, 76px)/1.05 "Pinyon Script", cursive;
+    font: italic 300 clamp(52px, 13vw, 88px)/1 var(--f-names);
+    letter-spacing: 0;
     background: linear-gradient(100deg, #8e5f14 0%, #c9922e 30%, #f2cf7a 45%, #c9922e 60%, #8e5f14 100%);
     background-size: 220% 100%;
     -webkit-background-clip: text;
@@ -159,18 +160,24 @@
     to { background-position: -120% 0; }
 }
 
+.finale .names .amp {
+    font: 400 1.12em / 1 var(--f-script);
+    padding: 0 0.14em 0 0.08em;
+}
+
 .finale .sub {
     margin: 0 auto 22px;
     max-width: 30ch;
     font-style: italic;
     font-size: 18px;
+    font-weight: 500;
     color: #5b3a5e;
 }
 
 .finale label {
     display: block;
-    font: 12px "Tenor Sans", sans-serif;
-    letter-spacing: 0.3em;
+    font: 500 14px var(--f-label);
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: #8a5a1e;
     margin-bottom: 8px;
@@ -187,7 +194,7 @@
     border: 1.5px solid #d8b876;
     background: #fff;
     padding: 0 16px;
-    font: 400 18px "Cormorant Garamond", serif;
+    font: 500 18px var(--f-names);
     color: var(--plum);
     outline: none;
     transition: box-shadow 0.2s, border-color 0.2s;
@@ -206,7 +213,7 @@
 
 .finale .count {
     text-align: right;
-    font: 12px "Tenor Sans", sans-serif;
+    font: 500 14px var(--f-label);
     color: #8a6e7e;
     margin: 6px 2px 16px;
 }
@@ -219,8 +226,8 @@
     border: 0;
     border-radius: 999px;
     cursor: pointer;
-    font: 15px "Tenor Sans", sans-serif;
-    letter-spacing: 0.22em;
+    font: 500 15px var(--f-label);
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--plum);
     background: linear-gradient(180deg, #f8d57e 0%, #f2b54f 55%, #e8892b 100%);
@@ -260,7 +267,7 @@
 .finale .note {
     margin: 14px 0 0;
     font-style: italic;
-    font-size: 16px;
+    font-size: 17px;
     color: #6b5070;
 }
 
@@ -282,7 +289,8 @@
 
 .finale .closing p {
     margin: 0;
-    font: 400 clamp(34px, 6vw, 62px)/1.15 "Pinyon Script", cursive;
+    font: italic 300 clamp(36px, 7vw, 64px)/1.15 var(--f-names);
+    letter-spacing: 0;
     background: linear-gradient(100deg, #3a1f4f, #5a1c38);
     -webkit-background-clip: text;
     background-clip: text;
@@ -301,12 +309,13 @@
 }
 
 .finale .closing .made-with .mw-brand {
-    font: 13px "Tenor Sans", sans-serif;
-    letter-spacing: 0.2em;
+    font: 500 14px var(--f-label);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
 }
 
 .finale .closing .made-with .mw-cta {
-    font: italic 400 17px "Cormorant Garamond", serif;
+    font: italic 500 17px var(--f-names);
     letter-spacing: 0;
     white-space: nowrap;
     text-decoration: underline 1px #3a1f4f;
@@ -343,7 +352,7 @@
     right: 0;
     top: 34px;
     text-align: center;
-    font: 22px "Pinyon Script", cursive;
+    font: italic 500 22px var(--f-names);
     color: #5a1e1e;
     white-space: nowrap;
 }
@@ -351,8 +360,8 @@
 /* after release: our share card lives inside the arch, below the curve */
 .finale .fv-share-kicker {
     margin: 0 0 6px;
-    font: 13px "Tenor Sans", sans-serif;
-    letter-spacing: 0.28em;
+    font: 500 14px var(--f-label);
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: #8a5a1e;
 }
@@ -362,6 +371,7 @@
     max-width: 30ch;
     font-style: italic;
     font-size: 19px;
+    font-weight: 500;
     color: #5b3a5e;
     overflow-wrap: anywhere;
 }
@@ -392,8 +402,8 @@
 
 /* Three columns are narrow: a touch smaller type so icon, gap and label fit inside the 20px padding. */
 .finale .fv-actions.has-share .btn {
-    font-size: 11px;
-    letter-spacing: 0.06em;
+    font-size: 14px;
+    letter-spacing: 0.18em;
 }
 
 @container (max-width: 419px) {
@@ -403,8 +413,8 @@
     }
 
     .finale .fv-actions.has-share .btn {
-        font-size: 12px;
-        letter-spacing: 0.12em;
+        font-size: 14px;
+        letter-spacing: 0.18em;
     }
 }
 
@@ -416,8 +426,8 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    font-size: 12px;
-    letter-spacing: 0.12em;
+    font-size: 14px;
+    letter-spacing: 0.18em;
     white-space: nowrap;
     color: var(--plum);
 }
@@ -489,8 +499,9 @@
     min-height: 44px;
     margin: 0;
     padding: 0 16px;
-    font: 13px "Tenor Sans", sans-serif;
-    letter-spacing: 0.12em;
+    font: 500 14px var(--f-label);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
     color: #3a1f4f;
     background: none;
     border: 0;

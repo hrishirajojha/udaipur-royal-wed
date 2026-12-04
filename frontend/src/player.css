@@ -111,7 +111,7 @@
 }
 
 .np-label b {
-    font: 400 7px var(--f-label);
+    font: 500 7px var(--f-label);
     letter-spacing: 0.06em;
     color: var(--np-plum);
     transform: translateY(-7px);
@@ -139,8 +139,8 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    font: 400 13px var(--f-label);
-    letter-spacing: 0.24em;
+    font: 500 14px var(--f-label);
+    letter-spacing: 0.18em;
 }
 
 .np-bars {
@@ -173,14 +173,15 @@
 }
 
 .np-title {
-    font: italic 700 26px/1.05 var(--f-names);
+    font: italic 600 26px/1.05 var(--f-names);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
 .np-sub {
-    font: 400 14px var(--f-label);
+    font: 500 14px var(--f-label);
+    letter-spacing: 0.04em;
     color: var(--np-gold);
     white-space: nowrap;
     overflow: hidden;
@@ -189,8 +190,9 @@
 
 .np-spotify {
     align-self: flex-start;
-    font: 400 12px var(--f-label);
-    letter-spacing: 0.08em;
+    font: 500 14px var(--f-label);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
     color: rgba(247, 235, 211, 0.7);
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -295,8 +297,9 @@
     border-radius: 999px;
     background: var(--np-plum);
     color: var(--ivory);
-    font: 400 13px var(--f-label);
-    letter-spacing: 0.12em;
+    font: 500 14px var(--f-label);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
     box-shadow: 3px 3px 0 #c2406f;
     cursor: pointer;
     pointer-events: auto;
@@ -350,7 +353,7 @@
     }
 
     .np-now {
-        font-size: 10px;
+        font-size: 14px;
         gap: 8px;
     }
 

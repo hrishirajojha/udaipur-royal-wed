@@ -406,8 +406,10 @@ html.lenis body {
 
 .cd-num {
     position: relative;
-    font-family: var(--f-head);
-    font-size: 30px;
+    font-family: var(--f-names);
+    font-weight: 300;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: 34px;
     line-height: 1;
     color: var(--ivory);
     font-variant-numeric: tabular-nums;
@@ -417,8 +419,9 @@ html.lenis body {
     position: relative;
     margin-top: 6px;
     font-family: var(--f-label);
-    font-size: 9.5px;
-    letter-spacing: 0.2em;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: rgba(247, 235, 211, 0.75);
 }
@@ -426,8 +429,8 @@ html.lenis body {
 /* Every label clears its arch by at least 4px: tighter type on phones, a wider arch on larger screens. */
 @media (max-width: 699px) {
     .cd-label {
-        font-size: 8px;
-        letter-spacing: 0.1em;
+        font-size: 14px;
+        letter-spacing: 0.18em;
     }
 }
 
@@ -438,14 +441,16 @@ html.lenis body {
     }
 
     .cd-label {
-        letter-spacing: 0.1em;
+        letter-spacing: 0.18em;
     }
 }
 
 .countdown-done {
     margin: 0;
-    font-family: var(--f-head);
-    font-size: 26px;
+    font-family: var(--f-names);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 30px;
     color: var(--ivory);
 }
 
@@ -467,8 +472,10 @@ html.lenis body {
     background: rgba(11, 18, 48, 0.25);
     color: var(--ivory);
     font-family: var(--f-label);
-    font-size: 12.5px;
-    letter-spacing: 0.16em;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 15px;
+    letter-spacing: 0.18em;
     cursor: pointer;
     transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
 }
