@@ -1,0 +1,168 @@
+{
+ "tag": "webkit-phone-timing",
+ "video": {
+  "src": "fireworks-m.webm",
+  "rect": {
+   "x": 0,
+   "y": 0,
+   "width": 390,
+   "height": 844,
+   "top": 0,
+   "right": 390,
+   "bottom": 844,
+   "left": 0
+  },
+  "fullscreen": false,
+  "playsinline": true,
+  "muted": true,
+  "paused": false,
+  "opacity": "1",
+  "blend": "screen",
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605",
+  "at2400": {
+   "src": "fireworks-m.webm",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "top": 0,
+    "right": 390,
+    "bottom": 844,
+    "left": 0
+   },
+   "fullscreen": false,
+   "paused": false,
+   "opacity": "1",
+   "blend": "screen"
+  }
+ },
+ "end": {
+  "intro": true,
+  "lock": false,
+  "canvases": 0,
+  "done": false
+ },
+ "introLog": [
+  {
+   "ev": "real",
+   "t": -7,
+   "media": 0
+  },
+  {
+   "ev": "burst1",
+   "t": 1474,
+   "media": 0.58
+  },
+  {
+   "ev": "burst2",
+   "t": 1474,
+   "media": 0.58
+  }
+ ],
+ "probe": [
+  {
+   "ev": "vt-intro-tap",
+   "t": -15,
+   "media": 0
+  },
+  {
+   "ev": "video-playing",
+   "t": 1,
+   "media": 0.001
+  },
+  {
+   "ev": "bank-part",
+   "t": 1480,
+   "media": 0.001
+  },
+  {
+   "ev": "vt-intro-unlock",
+   "t": 2781,
+   "media": 0.001
+  }
+ ],
+ "requests": [
+  [
+   13,
+   "req",
+   "far-left-m.webp"
+  ],
+  [
+   13,
+   "req",
+   "far-right-m.webp"
+  ],
+  [
+   13,
+   "req",
+   "near-left-m.webp"
+  ],
+  [
+   13,
+   "req",
+   "near-right-m.webp"
+  ],
+  [
+   14,
+   "req",
+   "intro.css"
+  ],
+  [
+   14,
+   "req",
+   "intro.js"
+  ],
+  [
+   16,
+   "done",
+   "far-left-m.webp"
+  ],
+  [
+   17,
+   "done",
+   "intro.css"
+  ],
+  [
+   20,
+   "done",
+   "intro.js"
+  ],
+  [
+   22,
+   "done",
+   "far-right-m.webp"
+  ],
+  [
+   22,
+   "done",
+   "near-left-m.webp"
+  ],
+  [
+   22,
+   "done",
+   "near-right-m.webp"
+  ],
+  [
+   179,
+   "req",
+   "fireworks-m.webm"
+  ],
+  [
+   180,
+   "done",
+   "fireworks-m.webm"
+  ],
+  [
+   236,
+   "req",
+   "fireworks-m.webm"
+  ],
+  [
+   237,
+   "done",
+   "fireworks-m.webm"
+  ]
+ ],
+ "errors": []
+}

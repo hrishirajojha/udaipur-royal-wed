@@ -1,0 +1,30 @@
+{
+  "iteration": 20,
+  "phase": "3",
+  "passed": 7,
+  "failed": 1,
+  "retest_needed": true,
+  "bugs": [
+    {
+      "severity": "medium",
+      "criterion": "JRN-265 no haze after 30s",
+      "check": "p8-no-haze-after-30s",
+      "evidence": "Desktop DPR2, return visit, 30s of auto fireworks. The share of .sky-fw pixels with alpha>0 never dropped below 1%. Running, sampled every 250ms for 5-15s, the lowest value was 1470x835: 18.9-19.8% (smoke canvas), 15.4% (fireworks-canvas); 1920x1080: 12-21%. Auto launches come every 0.9-2.6s and willow life is 2.8-3.4s, smoke puffs last 5s, so there is never a gap between bursts: the sky is always covered by live trails plus smoke puffs (alpha 0.18). The screenshot at /app/.emergent/haze-1920.png shows many long falling streaks and soft grey puffs. The engine calls clearRect every frame, so this is constant live coverage, not built-up residue. A tester attempt to stop new launches by overriding document.visibilityState did not stop them. Frontend-only (static site, no API involved)."
+    }
+  ],
+  "action_items": [
+    {"type": "note", "detail": "JRN-266 'no burst clipped by horizontal edge' is not asserted automatically. Haze screenshots at 1470 and 1920 show bursts cut off at the left and right viewport edges, so this needs a human look."},
+    {"type": "note", "detail": "The smoke canvas (.sky-fw.fw-smoke) backing store is 1x (1470 at 1470 CSS). This matches the listed deviation and was excluded from the 2x assertion."},
+    {"type": "note", "detail": "No backend lane: the app is static and wishes are stored in localStorage only."}
+  ],
+  "checks": [
+    {"criterion": "JRN-260 phone first visit loads only light clouds", "name": "p8-phone-first-visit-light-clouds", "lane": "browser", "status": "passed", "evidence": "4 requests: far-left-m 39700B, far-right-m 40626B, near-left-m 39794B, near-right-m 40726B"},
+    {"criterion": "JRN-261 return visit skips intro", "name": "p8-return-visit-skips-intro", "lane": "browser", "status": "passed", "evidence": "{lock:false,scrollY:0,scrollTo calls:0,intro visible:false,intro reqs:0}"},
+    {"criterion": "JRN-262/263 ?intro and blocked storage", "name": "p8-intro-param-and-blocked-storage", "lane": "browser", "status": "passed", "evidence": "?intro:4 cloud reqs, ?intro&guest=Priya:4; localStorage throwing -> intro shown, tap works, errs:[]"},
+    {"criterion": "JRN-264 tap hand-off", "name": "p8-tap-handoff-music-fireworks", "lane": "browser", "status": "passed", "evidence": "player aria-label Pause after tap; vt-lock removed; wheel scroll y=295; 0 sky-fw draw calls before __vtIntroDone"},
+    {"criterion": "JRN-265 no haze after 30s", "name": "p8-no-haze-after-30s", "lane": "browser", "status": "failed", "evidence": "alpha>0 share 1470: smoke 20.3%, fw 12.9%; 1920: smoke 29.7%, fw 11.3% (expected <1%)"},
+    {"criterion": "JRN-266 full-cover sharp canvases", "name": "p8-full-cover-sharp-canvases", "lane": "browser", "status": "passed", "evidence": "sky 1470x835@0; all 4 canvases 1470x835@top0; fireworks/tap/lanterns width 2940; lantern filter none"},
+    {"criterion": "JRN-267 2x sky image", "name": "p8-sky-2x-image", "lane": "browser", "status": "passed", "evidence": "desktop currentSrc ends sky-desktop-v5@2x.webp; phone @2x requests: []"},
+    {"criterion": "JRN-268 phone static mode", "name": "p8-phone-static-mode", "lane": "browser", "status": "passed", "evidence": "{canvas:0, rAF calls over 2s:0, fireworks.js reqs:[], errs:[]}"}
+  ]
+}

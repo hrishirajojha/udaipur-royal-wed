@@ -1,0 +1,173 @@
+{
+ "tag": "chromium-desktop-timing",
+ "video": {
+  "src": "fireworks.webm",
+  "rect": {
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 900,
+   "top": 0,
+   "right": 1440,
+   "bottom": 900,
+   "left": 0
+  },
+  "fullscreen": false,
+  "playsinline": true,
+  "muted": true,
+  "paused": false,
+  "opacity": "1",
+  "blend": "screen",
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko)",
+  "at2400": {
+   "src": "fireworks.webm",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 1440,
+    "height": 900,
+    "top": 0,
+    "right": 1440,
+    "bottom": 900,
+    "left": 0
+   },
+   "fullscreen": false,
+   "paused": false,
+   "opacity": "1",
+   "blend": "screen"
+  }
+ },
+ "end": {
+  "intro": false,
+  "lock": false,
+  "canvases": 13,
+  "done": true
+ },
+ "introLog": [
+  {
+   "ev": "real",
+   "t": -7,
+   "media": 0
+  },
+  {
+   "ev": "burst1",
+   "t": 14,
+   "media": 0.0199
+  },
+  {
+   "ev": "burst2",
+   "t": 313,
+   "media": 0.3186
+  }
+ ],
+ "probe": [
+  {
+   "ev": "vt-intro-tap",
+   "t": -7,
+   "media": 0
+  },
+  {
+   "ev": "bank-nudge",
+   "t": 14,
+   "media": 0.02
+  },
+  {
+   "ev": "video-playing",
+   "t": 23,
+   "media": 0.029
+  },
+  {
+   "ev": "bank-part",
+   "t": 313,
+   "media": 0.319
+  },
+  {
+   "ev": "vt-intro-unlock",
+   "t": 1613,
+   "media": 1.619
+  },
+  {
+   "ev": "video-ended",
+   "t": 3587,
+   "media": 3.584
+  },
+  {
+   "ev": "vt-intro-done",
+   "t": 4013,
+   "media": 3.584
+  }
+ ],
+ "requests": [
+  [
+   11,
+   "req",
+   "intro.css"
+  ],
+  [
+   12,
+   "req",
+   "intro.js"
+  ],
+  [
+   14,
+   "req",
+   "far-left.webp"
+  ],
+  [
+   14,
+   "req",
+   "far-right.webp"
+  ],
+  [
+   14,
+   "req",
+   "near-left.webp"
+  ],
+  [
+   14,
+   "req",
+   "near-right.webp"
+  ],
+  [
+   16,
+   "done",
+   "intro.css"
+  ],
+  [
+   27,
+   "done",
+   "near-left.webp"
+  ],
+  [
+   27,
+   "done",
+   "far-right.webp"
+  ],
+  [
+   27,
+   "done",
+   "far-left.webp"
+  ],
+  [
+   28,
+   "done",
+   "near-right.webp"
+  ],
+  [
+   28,
+   "done",
+   "intro.js"
+  ],
+  [
+   33,
+   "req",
+   "fireworks.webm"
+  ],
+  [
+   41,
+   "done",
+   "fireworks.webm"
+  ]
+ ],
+ "errors": []
+}

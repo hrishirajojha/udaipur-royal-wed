@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QA: real firework footage in the intro</title>
+<style>
+body{margin:0;padding:32px;background:#14101c;color:#efe6da;font:15px/1.5 Georgia,serif}
+h1{font-weight:400;font-size:28px;margin:0 0 6px}h2{font-weight:400;font-size:19px;margin:40px 0 10px;color:#f3c98a}
+img,video{max-width:100%;border:1px solid #3a2f48;display:block;margin:8px 0}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}.row figure{margin:0;flex:0 0 auto}
+.row img{height:420px;width:auto}figcaption{font-size:13px;color:#b9aec4}
+table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid #3a2f48;padding:5px 10px;text-align:left;font-size:14px}
+code{background:#251d31;padding:1px 5px}a{color:#f3c98a}
+</style></head><body>
+<h1>Real firework footage in the cloud intro</h1>
+<p>Production build served locally (gzip, same files as preview). Every number on this page comes from the JSON files linked below.</p>
+
+<h2>1. The clip (final encodes)</h2>
+<p>Phone, 9:16 <code>fireworks-m</code>: rocket, centre gold chrysanthemum at 0.29 s, pair at 0.58 s, drooping glitter, fade.</p>
+<img src="stills-phone-916.jpg" alt="phone clip stills">
+<p>Desktop, 16:9 <code>fireworks</code>: centre shell already breaking on frame 0, pair at 0.29 s.</p>
+<img src="stills-desktop-169.jpg" alt="desktop clip stills">
+<img src="still-desktop-full-0.75s.jpg" alt="desktop full frame 0.75s">
+<p>Source and edit notes: <a href="/intro/fireworks-credits.txt">/intro/fireworks-credits.txt</a>. Black level: <a href="black-levels.txt">black-levels.txt</a>.</p>
+<table><tr><th>file</th><th>size</th></tr>
+<tr><td>fireworks-m.mp4 (720×1280, H.264 CRF 30, 3.3 s, no audio, faststart)</td><td>572 KB</td></tr>
+<tr><td>fireworks-m.webm (720×1280, VP9)</td><td>544 KB</td></tr>
+<tr><td>fireworks.mp4 (1920×1080, H.264 CRF 28, 3.6 s, no audio, faststart)</td><td>1,691 KB</td></tr>
+<tr><td>fireworks.webm (1920×1080, VP9)</td><td>1,693 KB</td></tr></table>
+
+<h2>2. Phone 390×844, Chromium: tap → real bursts over the clouds</h2>
+<div class="row">
+<figure><img src="chromium-phone-0-clouds.jpg"><figcaption>clouds, before tap</figcaption></figure>
+<figure><img src="chromium-phone-1-burst.jpg"><figcaption>+450 ms</figcaption></figure>
+<figure><img src="chromium-phone-2-pair.jpg"><figcaption>+900 ms</figcaption></figure>
+<figure><img src="chromium-phone-3-parting.jpg"><figcaption>+1500 ms</figcaption></figure>
+<figure><img src="chromium-phone-4-open.jpg"><figcaption>+2400 ms</figcaption></figure>
+</div>
+<h2>3. Desktop 1440×900 @2x, Chromium</h2>
+<div class="row">
+<figure><img src="chromium-desktop-0-clouds.jpg" style="height:300px"><figcaption>clouds</figcaption></figure>
+<figure><img src="chromium-desktop-1-burst.jpg" style="height:300px"><figcaption>+450 ms</figcaption></figure>
+<figure><img src="chromium-desktop-2-pair.jpg" style="height:300px"><figcaption>+900 ms</figcaption></figure>
+<figure><img src="chromium-desktop-3-parting.jpg" style="height:300px"><figcaption>+1500 ms</figcaption></figure>
+</div>
+
+<h2>4. Phone screen recording of the tap</h2>
+<video src="phone-tap-recording.mp4" controls muted playsinline style="height:640px"></video>
+
+<h2>5. Sync log (ms from tap; media = clip time when it happened)</h2>
+<table><tr><th>run</th><th>BURST1 / BURST2 constants</th><th>clouds nudge</th><th>clouds part</th><th>unlock</th><th>done</th></tr>
+<tr><td>Chromium phone</td><td>0.29 / 0.58 s</td><td>262 ms (media 0.277)</td><td>546 ms (media 0.560)</td><td>1846 (part +1300)</td><td>4246 (part +3700)</td></tr>
+<tr><td>Chromium desktop</td><td>0 / 0.29 s</td><td>14 ms (media 0.020)</td><td>313 ms (media 0.319)</td><td>1613 (part +1300)</td><td>4013 (part +3700)</td></tr>
+<tr><td>WebKit (iPhone 13 profile), run A</td><td>0.29 / 0.58 s</td><td>549 ms (media 0.557)</td><td>554 ms (media 0.561)</td><td>1854</td><td>4254</td></tr>
+<tr><td>WebKit (iPhone 13 profile), run B (latest, in webkit-phone-timing.json)</td><td>0.29 / 0.58 s</td><td colspan="2">clip stuck at 0.001 s in headless WebKit; the stall guard parted the clouds at 1480 ms (BURST2 + 0.9 s)</td><td>2781 (part +1300)</td><td>part +3700</td></tr>
+<tr><td>Chromium phone, Slow 4G, tap as soon as the clouds are in</td><td>clip not ready → canvas fallback</td><td>951 ms</td><td>1251 ms</td><td>2552</td><td>—</td></tr></table>
+<p>Headless WebKit on Linux (GStreamer, software decode) is unreliable for playback: in run A its main thread was blocked for about 0.5 s at play start, so nudge and part landed together; in run B the clip never advanced and the stall guard took over. Playback is inline, not fullscreen (<code>fullscreen:false, playsinline:true</code>, rect = viewport), with blend <code>screen</code>. Real iPhone Safari still needs a human check (JRN-286).</p>
+<p>JSON: <a href="chromium-phone-timing.json">chromium-phone-timing</a> · <a href="chromium-desktop-timing.json">chromium-desktop-timing</a> · <a href="webkit-phone-timing.json">webkit-phone-timing</a> · <a href="chromium-phone-slow4g-timing.json">chromium-phone-slow4g-timing</a> · <a href="chromium-phone.json">chromium-phone</a> · <a href="chromium-desktop.json">chromium-desktop</a></p>
+
+<h2>6. Loading, return visit, frames, Lighthouse</h2>
+<table>
+<tr><td>Phone first visit, request order</td><td>4 × <code>-m.webp</code> clouds requested and finished first, then <code>fireworks-m.webm</code></td></tr>
+<tr><td>Return visit (phone + desktop)</td><td>0 cloud requests, 0 video requests, no #vt-intro (<a href="trace-return-x1.json">trace-return-x1.json</a>)</td></tr>
+<tr><td>Phone frame trace, tap → +4.5 s, no throttle</td><td>59.8 fps, 1 frame over 20 ms, p95 16.8 ms, no long tasks, 0 console errors</td></tr>
+<tr><td>Same at 4× CPU</td><td>55 fps (the canvas fallback at 4× CPU: 31.6 fps). Long tasks 50–164 ms around the tap and at unlock (<a href="trace-return-x4.json">trace-return-x4.json</a>)</td></tr>
+<tr><td>Clouds 90% visible, phone Slow 4G ×3</td><td>1926 / 1900 / 1933 ms (phase 3: ~1.95 s)</td></tr>
+<tr><td>Lighthouse mobile, first visit ×3</td><td>score 96 / 97 / 96, LCP 2703 / 2553 / 2703 ms, TBT 61 / 48 / 62 ms, CLS 0 / 0 / 0, transfer 1214 KB (669 KB before; +545 KB is the clip, fetched after the clouds)</td></tr>
+</table>
+</body></html>

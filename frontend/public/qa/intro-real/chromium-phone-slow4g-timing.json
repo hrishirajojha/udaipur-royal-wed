@@ -1,0 +1,143 @@
+{
+ "tag": "chromium-phone-slow4g-timing",
+ "video": {
+  "src": "fireworks-m.webm",
+  "rect": {
+   "x": 0,
+   "y": 0,
+   "width": 390,
+   "height": 844,
+   "top": 0,
+   "right": 390,
+   "bottom": 844,
+   "left": 0
+  },
+  "fullscreen": false,
+  "playsinline": true,
+  "muted": true,
+  "paused": true,
+  "opacity": "0",
+  "blend": "screen",
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko)",
+  "at2400": {
+   "src": "fireworks-m.webm",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844,
+    "top": 0,
+    "right": 390,
+    "bottom": 844,
+    "left": 0
+   },
+   "fullscreen": false,
+   "paused": true,
+   "opacity": "0",
+   "blend": "screen"
+  }
+ },
+ "end": {
+  "intro": false,
+  "lock": false,
+  "canvases": 0,
+  "done": false
+ },
+ "introLog": [
+  {
+   "ev": "canvas",
+   "t": -6,
+   "media": null
+  }
+ ],
+ "probe": [
+  {
+   "ev": "vt-intro-tap",
+   "t": -7,
+   "media": 0
+  },
+  {
+   "ev": "bank-nudge",
+   "t": 950,
+   "media": 0
+  },
+  {
+   "ev": "bank-part",
+   "t": 1254,
+   "media": 0
+  },
+  {
+   "ev": "vt-intro-unlock",
+   "t": 2558,
+   "media": 0
+  }
+ ],
+ "requests": [
+  [
+   592,
+   "req",
+   "intro.css"
+  ],
+  [
+   594,
+   "req",
+   "far-left-m.webp"
+  ],
+  [
+   594,
+   "req",
+   "far-right-m.webp"
+  ],
+  [
+   594,
+   "req",
+   "near-left-m.webp"
+  ],
+  [
+   594,
+   "req",
+   "near-right-m.webp"
+  ],
+  [
+   599,
+   "req",
+   "intro.js"
+  ],
+  [
+   1208,
+   "done",
+   "intro.css"
+  ],
+  [
+   2449,
+   "done",
+   "intro.js"
+  ],
+  [
+   2674,
+   "done",
+   "far-left-m.webp"
+  ],
+  [
+   2873,
+   "done",
+   "far-right-m.webp"
+  ],
+  [
+   3031,
+   "done",
+   "near-left-m.webp"
+  ],
+  [
+   3048,
+   "done",
+   "near-right-m.webp"
+  ],
+  [
+   3050,
+   "req",
+   "fireworks-m.webm"
+  ]
+ ],
+ "errors": []
+}

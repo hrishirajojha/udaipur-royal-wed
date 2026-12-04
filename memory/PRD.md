@@ -58,3 +58,15 @@ A cinematic royal wedding invitation (12–14 Feb 2027, Udaipur). It opens on a 
 - Round 11 (REQ-630..641): one typeface — Cormorant Garamond (300, 300i, 500, 500i, 600i static Latin WOFF2) + a 2.8KB Pinyon '&' subset; Italiana/Tenor/full Pinyon removed; size-adjusted Times fallback; labels 500 uppercase .18em ≥14px; countdown units shortened to mins/secs.
 - Round 12 (REQ-642..657): user-supplied cloud + fireworks intro installed byte-for-byte in public/intro/ (first in <body>); first-visit-only via localStorage vt-intro-seen (inline gate before intro.js), ?intro forces it, footer 'Replay the intro' pill; desktop auto fireworks wait for vt-intro-done; Lenis stop/start + hash landing after vt-intro-unlock; tap starts the song.
 - Round 12b: intro v2 package installed; head decision script (window.__vtShowIntro) creates the 8 media-scoped cloud preloads only when the intro will show, else html.vt-skip + strip-01 high preloads; cloud <img>/<source> use data-src/data-srcset, copied by the single intro.js top edit (also window.vtReplayIntro); below-fold images (strip 2+, splashes, peacock, pigeons, desktop chapter mount) wait for vt-intro-tap; strip tile 1 low priority while the intro is up.
+
+
+## Dec 2026 — Intro v3 + Sharp sky
+- Intro v3 installed verbatim (first-visit gating, -m clouds on phone, ?intro replay; package replay drops ?guest). Cloud pre-position CSS in index.html removes a 0.26 desktop CLS on hash loads.
+- Sharp sky: fireworks engine v6 (sha 50351adf…), full-cover canvases, maxDpr 2, unblurred lanterns at DPR 2, fal ESRGAN 2x desktop sky (srcset 1920w/3840w). Phone unchanged (0 canvas/rAF, no @2x).
+- Backlog P0: real firework footage in the intro (stock/fal video, mp4/webm encodes, video layer in #vt-intro, BURST1/BURST2 sync, WebKit tests).
+
+## Dec 2026 — Phase 4: real firework footage in the intro
+- No Pexels/Pixabay clip fit the brief. The clips are fal.ai Kling v3 Pro (Universal Key), 9:16 and 16:9, edited so the side pair bursts 0.29–0.33 s after the centre shell. Blacks crushed (background mean ≤0.52/255).
+- /intro/fireworks{,-m}.{mp4,webm}: 1.69 MB / 572 KB mp4. The clip loads after all four clouds and never on return visits. If not ready at tap, the canvas fireworks run unchanged.
+- The clip is synced with requestVideoFrameCallback, plus timeupdate and a rAF poll as fallbacks. A stall guard parts the clouds at BURST2+0.9 s. The video is lifted to <body> at tap so the screen blend reaches the page.
+- QA gallery: /qa/intro-real/. Real-iPhone inline check is still human-only.

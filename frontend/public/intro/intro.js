@@ -33,7 +33,11 @@
     });
   }
   // clouds fade in as each image arrives (instant if already cached), so nothing pops in on a slow connection
-  cv.querySelectorAll('.vt-bank img').forEach(img=>{ const show=()=>img.classList.add('vt-in');
+  /* real firework footage: starts loading only once all four clouds are in, so it never competes with them */
+  const [BURST1,BURST2]=phone?[0.29,0.58]:[0,0.29], vid=cv.querySelector('.vt-real'); let clouds=0;
+  const loadVid=()=>{ if(!vid||reduce) return; const ext=vid.canPlayType('video/webm; codecs="vp9"')?'webm':'mp4';
+    vid.preload='auto'; vid.src=`/intro/fireworks${phone?'-m':''}.${ext}`; };
+  cv.querySelectorAll('.vt-bank img').forEach(img=>{ const show=()=>{ img.classList.add('vt-in'); if(++clouds===4) loadVid(); };
     if(img.complete&&img.naturalWidth) show(); else { img.addEventListener('load',show,{once:true}); img.addEventListener('error',show,{once:true}); } });
   place(); addEventListener('resize',()=>{ if(!cv.classList.contains('vt-parted')) place(); });
 
@@ -119,13 +123,33 @@
     cv.querySelectorAll('.vt-bank').forEach(el=>{ const near=el.dataset.layer.startsWith('near');
       el.style.transition=`transform ${near?1.35:1.75}s cubic-bezier(.12,.8,.2,1)`; el.style.transform=`translateX(${el.dataset.out}px) scale(${el.dataset.scale})`; });
     timers.push(setTimeout(()=>{ cv.classList.add('vt-done'); html.classList.remove('vt-lock'); dispatchEvent(new Event('vt-intro-unlock')); },1300));
-    timers.push(setTimeout(()=>cv.remove(),2600));
+    timers.push(setTimeout(()=>{ partDone=true; drop(); },2600));
     timers.push(setTimeout(()=>{ window.__vtIntroDone=true; dispatchEvent(new Event('vt-intro-done')); },3700)); };
+  let partDone=false, vidDone=true; const drop=()=>{ if(partDone&&vidDone) cv.remove(); };
+  const log=(ev,media)=>(window.__vtIntroLog=window.__vtIntroLog||[]).push({ev,t:Math.round(performance.now()),media});
+  function real(){ const W=innerWidth, H=innerHeight, flashEl=cv.querySelector('.vt-flash'); let b1=false, b2=false;
+    vidDone=false; if(vid.currentTime) vid.currentTime=0;
+    // #vt-intro is its own stacking context, so a blend inside it only sees the clouds: once they part the clip's black would show.
+    // Lifted to <body> (same z as the intro, painted after it) the screen blend reaches the page below as well.
+    Object.assign(vid.style,{position:'fixed',zIndex:2147483000}); document.body.appendChild(vid); vid.style.opacity=1;
+    const at=t=>{ if(!b1&&t>=BURST1-.02){ b1=true; log('burst1',t); flash(W/2,H*.42); nudge(); }
+      if(!b2&&t>=BURST2-.02){ b2=true; log('burst2',t); part(); timers.push(setTimeout(()=>{ flashEl.style.opacity=0; },80)); } };
+    const rv='requestVideoFrameCallback' in vid, tick=(_,m)=>{ at(m.mediaTime); if(!b2) vid.requestVideoFrameCallback(tick); };
+    if(rv) vid.requestVideoFrameCallback(tick); vid.addEventListener('timeupdate',()=>at(vid.currentTime));   // timeupdate: fallback when frame callbacks are missing or stall
+    const poll=()=>{ at(vid.currentTime); if(!b2) requestAnimationFrame(poll); }; requestAnimationFrame(poll);
+    const end=()=>{ if(vidDone) return; vid.style.transition='opacity .4s'; vid.style.opacity=0; timers.push(setTimeout(()=>{ vid.remove(); vidDone=true; drop(); },400)); };
+    vid.addEventListener('ended',end,{once:true});
+    timers.push(setTimeout(()=>at(BURST2),(BURST2+.9)*1000), setTimeout(end,6000));      // a stalled clip never holds the clouds or the intro
+    vid.play().catch(()=>{ vid.style.opacity=0; vidDone=true; if(!b1) canvasShow(W/2); else if(!b2) at(BURST2); }); }
   function open(tx){ if(cv.classList.contains('vt-lit')) return; cv.classList.add('vt-lit');
     try{ localStorage.setItem('vt-intro-seen','1'); }catch(_){}     // only once they have actually tapped
     dispatchEvent(new Event('vt-intro-tap'));                       // synchronous: a music player can call audio.play() here
-    const W=innerWidth, H=innerHeight, x=Math.min(W*.6,Math.max(W*.4,tx??W/2)), y=H*.38;
+    const W=innerWidth, x=Math.min(W*.6,Math.max(W*.4,tx??W/2));
     if(reduce){ part(); return; }
+    if(vid&&vid.readyState>=3){ log('real',vid.currentTime); real(); return; }
+    if(vid){ vid.removeAttribute('src'); vid.load(); }               // slow connection: the drawn fireworks below, unchanged
+    log('canvas'); canvasShow(x); }
+  function canvasShow(x){ const W=innerWidth, H=innerHeight, y=H*.38;
     rise(x,H+10,x,y,950);
     const sy=y+H*.06; timers.push(setTimeout(()=>{ rise(W*(phone?.12:.21),H+10,W*(phone?.1:.2),sy,900); rise(W*(phone?.88:.79),H+10,W*(phone?.9:.8),sy,900); },350));
     timers.push(setTimeout(()=>{ flash(x,y);

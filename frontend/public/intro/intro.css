@@ -42,5 +42,7 @@ html.vt-lock, html.vt-lock body{overflow:hidden!important;overscroll-behavior:no
 #vt-intro.vt-lit .vt-hint,#vt-intro.vt-lit .vt-halo{opacity:0}
 #vt-intro.vt-parted .vt-sun{opacity:0}
 #vt-intro:focus-visible{outline:2px solid #fff;outline-offset:-6px}
+#vt-intro .vt-words,#vt-intro .vt-hint{z-index:6}
+html .vt-real{mix-blend-mode:screen!important}
 canvas.vt-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483001}
 @media (prefers-reduced-motion:reduce){#vt-intro .vt-bank img,#vt-intro .vt-hint i{animation:none}}

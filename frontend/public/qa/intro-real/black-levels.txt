@@ -1,0 +1,5 @@
+Background = 8x8-pixel blocks whose brightest channel stays below 24/255 (no spark, glow or smoke in them); all frames, decoded with ffmpeg.
+fireworks-m.mp4: 572 KB, 79 frames | background blocks 67% of frame | mean RGB [0.19099999964237213, 0.09300000220537186, 0.08500000089406967] | max 23 | pixels exactly 0: 95.4% | top corners mean (worst frame) 0.000
+fireworks-m.webm: 544 KB, 79 frames | background blocks 68% of frame | mean RGB [0.1809999942779541, 0.09399999678134918, 0.08900000154972076] | max 23 | pixels exactly 0: 95.0% | top corners mean (worst frame) 0.000
+fireworks.mp4: 1691 KB, 86 frames | background blocks 54% of frame | mean RGB [0.5149999856948853, 0.2669999897480011, 0.24699999392032623] | max 23 | pixels exactly 0: 89.7% | top corners mean (worst frame) 0.000
+fireworks.webm: 1693 KB, 86 frames | background blocks 55% of frame | mean RGB [0.4729999899864197, 0.25600001215934753, 0.24799999594688416] | max 23 | pixels exactly 0: 89.7% | top corners mean (worst frame) 0.000

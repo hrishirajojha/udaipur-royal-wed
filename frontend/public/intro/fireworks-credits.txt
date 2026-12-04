@@ -1,0 +1,14 @@
+Intro firework footage (fireworks.mp4 / fireworks.webm / fireworks-m.mp4 / fireworks-m.webm)
+
+Stock searched first (Pexels / Pixabay, free licence) - no clip matched the brief:
+- https://www.pexels.com/video/fireworks-in-the-dark-with-a-black-background-19033551/ (Pexels Licence): small distant shells, orange/red and multicolour, no single large gold chrysanthemum.
+- https://www.pexels.com/video/fireworks-856934/ (Pexels Licence): tree silhouettes along the bottom (ground in frame).
+- Pixabay "gold fireworks" / "firework flower": the matching results were 3D renders/particle overlays rather than real footage. The Pixabay API needs a key, which this project does not have.
+
+Footage used: AI-generated with fal.ai through the Emergent Universal Key (owned by the site owner; no third-party licence).
+- 16:9 source: fal-ai/kling-video/v3/pro/text-to-video, 1920x1080, 24 fps, 4 s
+- 9:16 source: fal-ai/kling-video/v3/pro/text-to-video, 1080x1920, 24 fps, 4 s
+- Prompt: "Real fireworks footage, locked-off camera, pure black night sky. At 0.5 seconds one large gold champagne chrysanthemum firework bursts in the centre, thin glittering white-gold tails, stars drooping as they fade. 0.3 seconds later two matching gold chrysanthemums burst at the same moment on the left and right, slightly lower. Falling gold glitter, faint grey smoke. Photorealistic, shot on a cinema camera, high dynamic range, no ground, no people, no text, no watermark, no camera movement."
+- Veo 3.1 (fal-ai/veo3.1) takes were generated as well but not used: debris from earlier bursts in the first frame and heavier smoke.
+
+Edit: the models always put the side pair 1.3-1.8 s after the centre shell. The centre shell is kept as shot. The model's own late pair is masked out and replaced by two smaller copies of the same real shell (mirrored, rotated 12-19 degrees, scaled 0.52-0.62), screen-blended 0.29-0.33 s later, lower left and lower right. Then: denoise (hqdn3d), black point 30 -> 0, and a fade over the last 0.6-0.7 s.

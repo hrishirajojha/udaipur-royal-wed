@@ -1,0 +1,31 @@
+{
+ "return_visit": {
+  "phone": {
+   "intro_requests": [
+    "intro.css",
+    "intro.js"
+   ],
+   "video_requests": [],
+   "intro_el": false
+  },
+  "desktop": {
+   "intro_requests": [
+    "intro.css",
+    "intro.js"
+   ],
+   "video_requests": [],
+   "intro_el": false
+  }
+ },
+ "frame_trace_phone": {
+  "cpu_throttle": 1.0,
+  "frames": 269,
+  "avg_fps": 59.8,
+  "frames_over_20ms": 1,
+  "worst_ms": 33.4,
+  "p95_ms": 16.8,
+  "long_tasks_ms": [],
+  "mode": "real",
+  "errors": []
+ }
+}
