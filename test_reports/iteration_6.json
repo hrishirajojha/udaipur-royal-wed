@@ -1,0 +1,27 @@
+{
+  "summary": "Phase 4 intro (real firework footage) tested on the preview URL with Chromium (browser-use-chromium), phone 390x844@3 touch and desktop 1440x900@2. All requested flows pass. Phone: the 4 -m.webp clouds are requested first and fireworks-m.webm is requested only after the 4th cloud finishes (e.g. last cloud done at 571 ms, webm requested at 573 ms). Tap with readyState 4 logs real, then burst1 at media 0.292 (+270 ms) and burst2 at 0.583 (+555 ms). The bank nudges, then parts; unlock comes 1300 ms after part and vt-intro-done 3700 ms after part. The video has mix-blend-mode screen, is moved to BODY, position fixed, z 2147483000, muted, playsinline, no controls, no poster. After the intro, #vt-intro and .vt-real are gone and the page has 0 canvases (checked again after 1.5 s more). Music plays on phone and the page scrolls. Desktop: fireworks.webm, burst1 at 0.02, burst2 at 0.292, same unlock/done timing; afterwards there are 13 site canvases (site fireworks run). Return visit on phone and desktop: no /intro/*.webp and no video requests (only intro.css/js), no intro element, __vtIntroDone true. ?intro with video aborted, or tapping on throttled Slow 4G before the clip is ready (readyState 0): log 'canvas', the intro completes, unlocks and removes itself, 0 canvases on phone. Screenshots show no dark box. /api/openapi.json returns 200 (a plain urllib request gets 403 from the edge; the browser request gets 200). The QA gallery loads: 12/12 images and the video plays. The Emergent link is correct. No console errors except the expected net::ERR_FAILED from the deliberately aborted video route. One issue outside the intro: on desktop, if the guest taps within about 1 s of load (before NowPlaying mounts), the music never starts.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Desktop intro tap -> music start", "issue": "The music can miss an early tap on desktop, and this is outside the intro files. If the guest taps within about 1 s of 'load' (the clip is already ready at about 0.7 s on the dev preview), [data-testid=now-playing] and the audio element have not mounted yet, so nobody hears the synchronous vt-intro-tap event. The song stays paused (data-playing=0) and the pill shows the play button. Tapping 1.5 s or 4 s after ready: music plays. This is not caused by phase 4 (taps have always been accepted before the player mounts), but fast real footage makes an early tap more likely. Phone did not show it in these runs. Fix: on mount, if window.__vtIntroTapped is set, NowPlaying should try play() (sticky user activation usually allows it), or show the play chip.", "affected_selectors": ["[data-testid=now-playing]", "[data-testid=song-audio]"]}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/tests/intro_phase4_test.py", "/app/tests/intro_phase4_timing.py", "/app/tests/intro_phase4_early.py", "/app/tests/intro_phase4_music.py", "/app/tests/intro_phase4_results.json"],
+  "action_items": [
+    "Optional (outside the intro files): in NowPlaying, handle a tap that came before mount (check window.__vtIntroTapped on mount and try play / show the chip), so an early desktop tap does not lose the music.",
+    "Minor spec note on REQ-724: once the video is moved to <body> at z 2147483000 it paints above #vt-intro, including the words. The words fade out on vt-lit at the same moment, so nothing is visible, but strictly it is no longer 'below the words'."
+  ],
+  "critical_code_review_comments": [
+    "intro.js real(): the timeupdate listener and the 6 s end() timer are never removed. They are harmless because the guards are idempotent and the video is removed, but they could be cleaned up.",
+    "intro.js open() fallback: when not ready, removeAttribute('src') + load() correctly stops the download, and only one video request was seen.",
+    "A screenshot taken during playback delayed burst2 detection to media 0.667 (rAF/rVFC stalled by the capture). Timing runs without screenshots were exact (0.583). This is a test artefact, not a bug."
+  ],
+  "updated_files": ["/app/tests/intro_phase4_test.py", "/app/tests/intro_phase4_timing.py", "/app/tests/intro_phase4_early.py", "/app/tests/intro_phase4_music.py"],
+  "success_rate": {"backend": "N/A (skipped; openapi 200)", "frontend": "100% of requested intro checks; 1 minor music issue outside the intro"},
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use /usr/local/bin/browser-use-chromium. Do not screenshot during the first 700 ms after the tap when measuring burst timing, because it stalls rAF. Playwright route with a delay did not keep the clip un-ready; use CDP Network.emulateNetworkConditions (slow 4G) with wait_until='commit' to tap before readyState>=3. A plain urllib request to the preview gets 403; use the Playwright request context. WebKit was not tested (per the note)."
+}

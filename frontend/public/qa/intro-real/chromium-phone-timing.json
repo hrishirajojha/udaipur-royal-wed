@@ -46,54 +46,54 @@
  "introLog": [
   {
    "ev": "real",
-   "t": -15,
+   "t": -14,
    "media": 0
   },
   {
    "ev": "burst1",
-   "t": 262,
-   "media": 0.292
+   "t": 258,
+   "media": 0.2704
   },
   {
    "ev": "burst2",
-   "t": 545,
+   "t": 558,
    "media": 0.583
   }
  ],
  "probe": [
   {
    "ev": "vt-intro-tap",
-   "t": -17,
+   "t": -15,
    "media": 0
   },
   {
    "ev": "video-playing",
-   "t": -4,
-   "media": 0.01
+   "t": -5,
+   "media": 0.008
   },
   {
    "ev": "bank-nudge",
-   "t": 262,
-   "media": 0.277
+   "t": 258,
+   "media": 0.271
   },
   {
    "ev": "bank-part",
-   "t": 546,
-   "media": 0.56
+   "t": 558,
+   "media": 0.571
   },
   {
    "ev": "vt-intro-unlock",
-   "t": 1846,
-   "media": 1.86
+   "t": 1859,
+   "media": 1.872
   },
   {
    "ev": "video-ended",
-   "t": 3278,
+   "t": 3280,
    "media": 3.292
   },
   {
    "ev": "vt-intro-done",
-   "t": 4246,
+   "t": 4259,
    "media": 3.292
   }
  ],
@@ -114,17 +114,17 @@
    "far-left-m.webp"
   ],
   [
-   15,
+   14,
    "req",
    "far-right-m.webp"
   ],
   [
-   15,
+   14,
    "req",
    "near-left-m.webp"
   ],
   [
-   15,
+   14,
    "req",
    "near-right-m.webp"
   ],
@@ -136,35 +136,35 @@
   [
    24,
    "done",
+   "far-right-m.webp"
+  ],
+  [
+   24,
+   "done",
    "far-left-m.webp"
   ],
   [
    24,
    "done",
-   "far-right-m.webp"
-  ],
-  [
-   25,
-   "done",
    "near-right-m.webp"
   ],
   [
-   26,
+   24,
    "done",
    "near-left-m.webp"
   ],
   [
-   26,
+   30,
    "done",
    "intro.js"
   ],
   [
-   34,
+   35,
    "req",
    "fireworks-m.webm"
   ],
   [
-   38,
+   41,
    "done",
    "fireworks-m.webm"
   ]

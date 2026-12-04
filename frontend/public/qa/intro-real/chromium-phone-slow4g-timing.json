@@ -63,12 +63,12 @@
   },
   {
    "ev": "bank-part",
-   "t": 1254,
+   "t": 1251,
    "media": 0
   },
   {
    "ev": "vt-intro-unlock",
-   "t": 2558,
+   "t": 2552,
    "media": 0
   }
  ],
@@ -104,7 +104,7 @@
    "intro.js"
   ],
   [
-   1208,
+   1207,
    "done",
    "intro.css"
   ],
@@ -114,7 +114,7 @@
    "intro.js"
   ],
   [
-   2674,
+   2648,
    "done",
    "far-left-m.webp"
   ],

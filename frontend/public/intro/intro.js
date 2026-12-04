@@ -140,6 +140,10 @@
     const end=()=>{ if(vidDone) return; vid.style.transition='opacity .4s'; vid.style.opacity=0; timers.push(setTimeout(()=>{ vid.remove(); vidDone=true; drop(); },400)); };
     vid.addEventListener('ended',end,{once:true});
     timers.push(setTimeout(()=>at(BURST2),(BURST2+.9)*1000), setTimeout(end,6000));      // a stalled clip never holds the clouds or the intro
+    // the first frame callback can arrive late while the music and site start: a burst at clip time 0 fires right away,
+    // and part() is scheduled from 'playing'; frame callbacks still correct both if they come first
+    at(vid.currentTime);
+    vid.addEventListener('playing',()=>{ at(vid.currentTime); if(!b2) timers.push(setTimeout(()=>at(BURST2),Math.max(0,BURST2-vid.currentTime)*1000)); },{once:true});
     vid.play().catch(()=>{ vid.style.opacity=0; vidDone=true; if(!b1) canvasShow(W/2); else if(!b2) at(BURST2); }); }
   function open(tx){ if(cv.classList.contains('vt-lit')) return; cv.classList.add('vt-lit');
     try{ localStorage.setItem('vt-intro-seen','1'); }catch(_){}     // only once they have actually tapped

@@ -1,0 +1,782 @@
+{
+ "phone": {
+  "pre": {
+   "rs": 4,
+   "src": "fireworks-m.webm",
+   "clouds": 4,
+   "inIntro": true,
+   "muted": true,
+   "pi": true,
+   "controls": false,
+   "poster": ""
+  },
+  "mid": {
+   "parent": "BODY",
+   "blend": "screen",
+   "z": "2147483000",
+   "pos": "fixed",
+   "paused": false,
+   "opacity": "1"
+  },
+  "end": {
+   "intro": false,
+   "vid": false,
+   "lock": false,
+   "canvases": 0,
+   "done": true,
+   "seen": "1",
+   "audioTap": {
+    "paused": true,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/audio/kabira-encore.mp3"
+   },
+   "audio600": {
+    "paused": false
+   },
+   "scrollH": 10040
+  },
+  "log": [
+   {
+    "ev": "real",
+    "t": -6,
+    "media": 0
+   },
+   {
+    "ev": "burst1",
+    "t": 274,
+    "media": 0.292
+   },
+   {
+    "ev": "burst2",
+    "t": 648,
+    "media": 0.667
+   }
+  ],
+  "probe": [
+   {
+    "ev": "vt-intro-tap",
+    "t": -8
+   },
+   {
+    "ev": "bank-nudge",
+    "t": 274
+   },
+   {
+    "ev": "bank-part",
+    "t": 648
+   },
+   {
+    "ev": "vt-intro-unlock",
+    "t": 1948
+   },
+   {
+    "ev": "vt-intro-done",
+    "t": 4348
+   }
+  ],
+  "scrollY_after_wheel": 900,
+  "canvases_later": 0,
+  "reqs": [
+   [
+    399,
+    "req",
+    "intro.css"
+   ],
+   [
+    400,
+    "req",
+    "intro.js"
+   ],
+   [
+    402,
+    "req",
+    "far-left-m.webp"
+   ],
+   [
+    402,
+    "req",
+    "far-right-m.webp"
+   ],
+   [
+    402,
+    "req",
+    "near-left-m.webp"
+   ],
+   [
+    402,
+    "req",
+    "near-right-m.webp"
+   ],
+   [
+    533,
+    "done",
+    "intro.js"
+   ],
+   [
+    535,
+    "done",
+    "intro.css"
+   ],
+   [
+    557,
+    "done",
+    "far-right-m.webp"
+   ],
+   [
+    567,
+    "done",
+    "near-left-m.webp"
+   ],
+   [
+    567,
+    "done",
+    "far-left-m.webp"
+   ],
+   [
+    571,
+    "done",
+    "near-right-m.webp"
+   ],
+   [
+    573,
+    "req",
+    "fireworks-m.webm"
+   ],
+   [
+    787,
+    "done",
+    "fireworks-m.webm"
+   ]
+  ],
+  "errors": []
+ },
+ "desktop": {
+  "pre": {
+   "rs": 4,
+   "src": "fireworks.webm",
+   "clouds": 4,
+   "inIntro": true,
+   "muted": true,
+   "pi": true,
+   "controls": false,
+   "poster": ""
+  },
+  "mid": {
+   "parent": "BODY",
+   "blend": "screen",
+   "z": "2147483000",
+   "pos": "fixed",
+   "paused": false,
+   "opacity": "1"
+  },
+  "end": {
+   "intro": false,
+   "vid": false,
+   "lock": false,
+   "canvases": 13,
+   "done": true,
+   "seen": "1",
+   "audioTap": null,
+   "audio600": null,
+   "scrollH": 18319
+  },
+  "log": [
+   {
+    "ev": "real",
+    "t": -5,
+    "media": 0
+   },
+   {
+    "ev": "burst1",
+    "t": 19,
+    "media": 0.0232
+   },
+   {
+    "ev": "burst2",
+    "t": 294,
+    "media": 0.292
+   }
+  ],
+  "probe": [
+   {
+    "ev": "vt-intro-tap",
+    "t": -5
+   },
+   {
+    "ev": "bank-nudge",
+    "t": 20
+   },
+   {
+    "ev": "bank-part",
+    "t": 294
+   },
+   {
+    "ev": "vt-intro-unlock",
+    "t": 1594
+   },
+   {
+    "ev": "vt-intro-done",
+    "t": 3994
+   }
+  ],
+  "scrollY_after_wheel": 443,
+  "canvases_later": 13,
+  "reqs": [
+   [
+    241,
+    "req",
+    "intro.css"
+   ],
+   [
+    243,
+    "req",
+    "far-left.webp"
+   ],
+   [
+    243,
+    "req",
+    "far-right.webp"
+   ],
+   [
+    243,
+    "req",
+    "near-left.webp"
+   ],
+   [
+    243,
+    "req",
+    "near-right.webp"
+   ],
+   [
+    262,
+    "req",
+    "intro.js"
+   ],
+   [
+    379,
+    "done",
+    "intro.css"
+   ],
+   [
+    388,
+    "done",
+    "intro.js"
+   ],
+   [
+    419,
+    "done",
+    "near-right.webp"
+   ],
+   [
+    421,
+    "done",
+    "far-right.webp"
+   ],
+   [
+    448,
+    "done",
+    "far-left.webp"
+   ],
+   [
+    506,
+    "done",
+    "near-left.webp"
+   ],
+   [
+    508,
+    "req",
+    "fireworks.webm"
+   ],
+   [
+    688,
+    "done",
+    "fireworks.webm"
+   ]
+  ],
+  "errors": []
+ },
+ "return-phone": {
+  "reqs": [
+   [
+    288,
+    "req",
+    "intro.css"
+   ],
+   [
+    312,
+    "req",
+    "intro.js"
+   ],
+   [
+    477,
+    "done",
+    "intro.js"
+   ],
+   [
+    493,
+    "done",
+    "intro.css"
+   ]
+  ],
+  "intro_el": false,
+  "done": true,
+  "errors": []
+ },
+ "return-desk": {
+  "reqs": [
+   [
+    200,
+    "req",
+    "intro.css"
+   ],
+   [
+    206,
+    "req",
+    "intro.js"
+   ],
+   [
+    293,
+    "done",
+    "intro.js"
+   ],
+   [
+    301,
+    "done",
+    "intro.css"
+   ]
+  ],
+  "intro_el": false,
+  "done": true,
+  "errors": []
+ },
+ "phone-blocked": {
+  "pre": {
+   "rs": 0,
+   "src": "fireworks-m.webm",
+   "clouds": 4,
+   "inIntro": true,
+   "muted": true,
+   "pi": true,
+   "controls": false,
+   "poster": ""
+  },
+  "mid": {
+   "parent": "DIV",
+   "blend": "screen",
+   "z": "4",
+   "pos": "absolute",
+   "paused": true,
+   "opacity": "0"
+  },
+  "end": {
+   "intro": false,
+   "vid": false,
+   "lock": false,
+   "canvases": 0,
+   "done": true,
+   "seen": "1",
+   "audioTap": {
+    "paused": true,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/audio/kabira-encore.mp3"
+   },
+   "audio600": {
+    "paused": false
+   },
+   "scrollH": 10040
+  },
+  "log": [
+   {
+    "ev": "canvas",
+    "t": -25,
+    "media": null
+   }
+  ],
+  "probe": [
+   {
+    "ev": "vt-intro-tap",
+    "t": -28
+   },
+   {
+    "ev": "bank-nudge",
+    "t": 930
+   },
+   {
+    "ev": "bank-part",
+    "t": 1231
+   },
+   {
+    "ev": "vt-intro-unlock",
+    "t": 2531
+   },
+   {
+    "ev": "vt-intro-done",
+    "t": 4931
+   }
+  ],
+  "scrollY_after_wheel": 900,
+  "canvases_later": 0,
+  "reqs": [
+   [
+    273,
+    "req",
+    "intro.css"
+   ],
+   [
+    275,
+    "req",
+    "far-left-m.webp"
+   ],
+   [
+    275,
+    "req",
+    "far-right-m.webp"
+   ],
+   [
+    275,
+    "req",
+    "near-left-m.webp"
+   ],
+   [
+    275,
+    "req",
+    "near-right-m.webp"
+   ],
+   [
+    285,
+    "req",
+    "intro.js"
+   ],
+   [
+    421,
+    "done",
+    "near-left-m.webp"
+   ],
+   [
+    445,
+    "done",
+    "intro.css"
+   ],
+   [
+    453,
+    "done",
+    "intro.js"
+   ],
+   [
+    482,
+    "done",
+    "far-left-m.webp"
+   ],
+   [
+    483,
+    "done",
+    "far-right-m.webp"
+   ],
+   [
+    523,
+    "done",
+    "near-right-m.webp"
+   ],
+   [
+    525,
+    "req",
+    "fireworks-m.webm"
+   ],
+   [
+    528,
+    "fail",
+    "fireworks-m.webm"
+   ]
+  ],
+  "errors": [
+   "Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ "phone-early": {
+  "pre": {
+   "rs": 4,
+   "src": "fireworks-m.webm",
+   "clouds": 4,
+   "inIntro": true,
+   "muted": true,
+   "pi": true,
+   "controls": false,
+   "poster": ""
+  },
+  "mid": {
+   "parent": "BODY",
+   "blend": "screen",
+   "z": "2147483000",
+   "pos": "fixed",
+   "paused": false,
+   "opacity": "1"
+  },
+  "end": {
+   "intro": false,
+   "vid": false,
+   "lock": false,
+   "canvases": 0,
+   "done": true,
+   "seen": "1",
+   "audioTap": null,
+   "audio600": {
+    "paused": true
+   },
+   "scrollH": 10040
+  },
+  "log": [
+   {
+    "ev": "real",
+    "t": -4,
+    "media": 0
+   },
+   {
+    "ev": "burst1",
+    "t": 278,
+    "media": 0.2811
+   },
+   {
+    "ev": "burst2",
+    "t": 653,
+    "media": 0.6562
+   }
+  ],
+  "probe": [
+   {
+    "ev": "vt-intro-tap",
+    "t": -4
+   },
+   {
+    "ev": "bank-nudge",
+    "t": 278
+   },
+   {
+    "ev": "bank-part",
+    "t": 654
+   },
+   {
+    "ev": "vt-intro-unlock",
+    "t": 1954
+   },
+   {
+    "ev": "vt-intro-done",
+    "t": 4354
+   }
+  ],
+  "scrollY_after_wheel": 900,
+  "canvases_later": 0,
+  "reqs": [
+   [
+    222,
+    "req",
+    "intro.css"
+   ],
+   [
+    222,
+    "req",
+    "intro.js"
+   ],
+   [
+    224,
+    "req",
+    "far-left-m.webp"
+   ],
+   [
+    224,
+    "req",
+    "far-right-m.webp"
+   ],
+   [
+    224,
+    "req",
+    "near-left-m.webp"
+   ],
+   [
+    224,
+    "req",
+    "near-right-m.webp"
+   ],
+   [
+    315,
+    "done",
+    "near-left-m.webp"
+   ],
+   [
+    328,
+    "done",
+    "far-right-m.webp"
+   ],
+   [
+    328,
+    "done",
+    "intro.css"
+   ],
+   [
+    328,
+    "done",
+    "intro.js"
+   ],
+   [
+    344,
+    "done",
+    "near-right-m.webp"
+   ],
+   [
+    345,
+    "done",
+    "far-left-m.webp"
+   ],
+   [
+    357,
+    "req",
+    "fireworks-m.webm"
+   ],
+   [
+    529,
+    "done",
+    "fireworks-m.webm"
+   ]
+  ],
+  "errors": []
+ },
+ "desk-blocked": {
+  "pre": {
+   "rs": 0,
+   "src": "fireworks.webm",
+   "clouds": 4,
+   "inIntro": true,
+   "muted": true,
+   "pi": true,
+   "controls": false,
+   "poster": ""
+  },
+  "mid": {
+   "parent": "DIV",
+   "blend": "screen",
+   "z": "4",
+   "pos": "absolute",
+   "paused": true,
+   "opacity": "0"
+  },
+  "end": {
+   "intro": false,
+   "vid": false,
+   "lock": false,
+   "canvases": 15,
+   "done": true,
+   "seen": "1",
+   "audioTap": {
+    "paused": true,
+    "src": "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/audio/kabira-encore.mp3"
+   },
+   "audio600": {
+    "paused": false
+   },
+   "scrollH": 18319
+  },
+  "log": [
+   {
+    "ev": "canvas",
+    "t": -17,
+    "media": null
+   }
+  ],
+  "probe": [
+   {
+    "ev": "vt-intro-tap",
+    "t": -19
+   },
+   {
+    "ev": "bank-nudge",
+    "t": 946
+   },
+   {
+    "ev": "bank-part",
+    "t": 1247
+   },
+   {
+    "ev": "vt-intro-unlock",
+    "t": 2684
+   },
+   {
+    "ev": "vt-intro-done",
+    "t": 4947
+   }
+  ],
+  "scrollY_after_wheel": 442,
+  "canvases_later": 15,
+  "reqs": [
+   [
+    200,
+    "req",
+    "intro.css"
+   ],
+   [
+    203,
+    "req",
+    "far-left.webp"
+   ],
+   [
+    203,
+    "req",
+    "far-right.webp"
+   ],
+   [
+    203,
+    "req",
+    "near-left.webp"
+   ],
+   [
+    203,
+    "req",
+    "near-right.webp"
+   ],
+   [
+    207,
+    "req",
+    "intro.js"
+   ],
+   [
+    293,
+    "done",
+    "intro.css"
+   ],
+   [
+    311,
+    "done",
+    "near-right.webp"
+   ],
+   [
+    318,
+    "done",
+    "intro.js"
+   ],
+   [
+    327,
+    "done",
+    "near-left.webp"
+   ],
+   [
+    327,
+    "done",
+    "far-left.webp"
+   ],
+   [
+    341,
+    "done",
+    "far-right.webp"
+   ],
+   [
+    343,
+    "req",
+    "fireworks.webm"
+   ],
+   [
+    345,
+    "fail",
+    "fireworks.webm"
+   ]
+  ],
+  "errors": [
+   "Failed to load resource: net::ERR_FAILED"
+  ]
+ }
+}
