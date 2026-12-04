@@ -1,0 +1,18 @@
+{"iteration":18,"passed":12,"failed":0,"retest_needed":false,"bugs":[],
+"action_items":[{"type":"human_verification","severity":"low","detail":"Real iPhone/Android music start on the intro tap is human-required (headless Chromium showed audio.paused=false, 'Pause Kabira')."},
+{"type":"note","severity":"low","detail":"Touch-drag scroll lock not asserted separately: per spec a drag starts the show. Wheel lock was verified (scrollY 0, vt-lock still set). Desktop 'fireworks only after vt-intro-done' was checked by event timing (done fires ~4958ms after the tap); per-frame canvas pixels before done were not sampled."},
+{"type":"note","severity":"low","detail":"Phone #vt-intro removal took 4321ms on the wall clock including Playwright polling, and desktop took 3876ms. Both are consistent with the coded ~3.85s."},
+{"type":"note","severity":"low","detail":"The 8 old checks were patched to set localStorage vt-intro-seen=1 (context init script plus reload if the intro is present) so they skip the intro."}],
+"checks":[
+{"criterion":"JRN-248 Intro first frame + lock","name":"p6-intro-first-frame-lock","lane":"browser","status":"passed","evidence":"390 & 1440: first rAF after DCL #vt-intro covers viewport and is topmost at centre, html bg #0B1230, vt-lock set; 'Dear Guest' + 'Tap to light up the sky'; wheel 800 -> scrollY 0; 4 /intro/*.webp content-type image/webp"},
+{"criterion":"JRN-249 Tap sequence","name":"p6-intro-tap-sequence","lane":"browser","status":"passed","evidence":"390: removed 4321ms, no vt-lock, audio playing, 'Pause Kabira', names+dates visible, done +4957ms, after done 0 canvases 0 rAF, scroll 600. 1440: removed 3876ms, done +4958ms, fireworks canvas sized, sky tap ok, scroll 554"},
+{"criterion":"JRN-251/253 Deep link + first-visit-only","name":"p6-intro-deeplink-first-visit","lane":"browser","status":"passed","evidence":"/#sangeet: intro, then tap lands on chapter-sangeet; flag '1'; reload DCL {intro:false,lock:false}; /?intro forced intro=1; replay pill 44px -> /?intro&guest=Priya with intro visible and flag cleared; localStorage throwing -> intro shown, 0 page errors"},
+{"criterion":"JRN-252 Stability","name":"p6-intro-stability-cls","lane":"browser","status":"passed","evidence":"CLS phone 0.0003, desktop 0.0028 (np-pill); 0 console errors (excluding dev WS); phone 4x CPU scroll 0 frames >50ms; scrollHeight constant (10040 / 18319)"},
+{"criterion":"JRN-252 regression","name":"p4-core-flows-regression","lane":"browser","status":"passed","evidence":"og ok, wish shake, player toggles, errs []"},
+{"criterion":"JRN-252 regression","name":"p3-phone-zero-canvas-raf","lane":"browser","status":"passed","evidence":"0 canvases, raf5s 0 in every chapter"},
+{"criterion":"JRN-252 regression","name":"p2y-load-cls-throttled","lane":"browser","status":"passed","evidence":"cls 0 x3"},
+{"criterion":"JRN-252 regression","name":"p5-one-typeface","lane":"browser","status":"passed","evidence":"bad [] forbidden []"},
+{"criterion":"JRN-252 regression","name":"p4-header-names-pill","lane":"browser","status":"passed","evidence":"centre 0 at all widths"},
+{"criterion":"JRN-252 regression (keepsake)","name":"p3-keepsake-card","lane":"browser","status":"passed","evidence":"card text + png download + XSS escaped"},
+{"criterion":"JRN-252 regression","name":"p2x-phone-player-compact","lane":"browser","status":"passed","evidence":"playing true, no overlap"},
+{"criterion":"JRN-252 regression","name":"p4-desktop-fireworks-clear-title","lane":"browser","status":"passed","evidence":"hits 0, tap found 1"}]}

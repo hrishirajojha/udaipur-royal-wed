@@ -9,7 +9,9 @@ html.vt-lock, html.vt-lock body{overflow:hidden!important;overscroll-behavior:no
   background:radial-gradient(38% 30% at 50% 47%,#fff3cf 0%,#ffd27e 22%,#f6a06a 48%,#d07a8a 72%,#9a6a9e 100%)}
 #vt-intro.vt-parted{background:transparent}
 #vt-intro .vt-bank{position:absolute;will-change:transform;width:100vmax;height:100vmax;left:0;top:0}
-#vt-intro .vt-bank img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+#vt-intro .vt-bank picture{display:block;width:100%;height:100%}
+#vt-intro .vt-bank img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none;opacity:0;transition:opacity .5s ease}
+#vt-intro .vt-bank img.vt-in{opacity:1}
 #vt-intro .vt-l img{animation:vt-dl 8s ease-in-out infinite alternate}
 #vt-intro .vt-r img{animation:vt-dr 8s ease-in-out infinite alternate}
 #vt-intro .vt-near img{animation-duration:6s}

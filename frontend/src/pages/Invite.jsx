@@ -17,7 +17,7 @@ import { Finale } from "@/components/invite/Finale";
 import { usePointerFx } from "@/hooks/usePointerFx";
 import { Invitation } from "@/components/invite/Invitation";
 import { CONFIG } from "@/lib/config";
-import { afterIntroUnlock } from "@/lib/intro";
+import { afterIntroUnlock, useIntroHold } from "@/lib/intro";
 export { CONFIG };
 
 // Chapters, finale and GSAP load after the first screen, as the guest nears them (REQ-470).
@@ -82,14 +82,15 @@ export default function Invite() {
   const setLateRef = useRef(setLate);
   const onBelowReady = useCallback((st) => setST(() => st), []);
   // Otherwise they mount (idle) once the guest is within ~3 screens of the end of the palace journey.
+  const introHeld = useIntroHold();
   useEffect(() => {
-    if (late) return undefined;
+    if (late || introHeld) return undefined;
     const near = () => window.scrollY + window.innerHeight * 3 > L.height;
     const check = () => near() && (window.removeEventListener("scroll", check), whenIdle(() => setLate(true)));
     window.addEventListener("scroll", check, { passive: true });
     check();
     return () => window.removeEventListener("scroll", check);
-  }, [late, L.height]);
+  }, [late, L.height, introHeld]);
   const { idle, requestGyro, fine } = usePointerFx({ refs, apiRef, LRef, art: cfg.art, reduced });
 
 

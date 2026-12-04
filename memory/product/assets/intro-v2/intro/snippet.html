@@ -1,0 +1,30 @@
+<!-- 1) In public/index.html <head>, add: -->
+<link rel="stylesheet" href="/intro/intro.css">
+<!-- phones get the light set (~250 KB), larger screens the full set (~490 KB); both fetched before anything else -->
+<link rel="preload" as="image" href="/intro/far-left-m.webp"   media="(max-width: 699px)" fetchpriority="high">
+<link rel="preload" as="image" href="/intro/far-right-m.webp"  media="(max-width: 699px)" fetchpriority="high">
+<link rel="preload" as="image" href="/intro/near-left-m.webp"  media="(max-width: 699px)" fetchpriority="high">
+<link rel="preload" as="image" href="/intro/near-right-m.webp" media="(max-width: 699px)" fetchpriority="high">
+<link rel="preload" as="image" href="/intro/far-left.webp"     media="(min-width: 700px)" fetchpriority="high">
+<link rel="preload" as="image" href="/intro/far-right.webp"    media="(min-width: 700px)" fetchpriority="high">
+<link rel="preload" as="image" href="/intro/near-left.webp"    media="(min-width: 700px)" fetchpriority="high">
+<link rel="preload" as="image" href="/intro/near-right.webp"   media="(min-width: 700px)" fetchpriority="high">
+
+<!-- 2) In public/index.html, as the very FIRST thing inside <body> (before #root and before #boot-sky): -->
+<div id="vt-intro" role="button" tabindex="0" aria-label="Light a firework to open the invitation">
+  <div class="vt-sun"></div>
+  <div class="vt-bank vt-l vt-far vt-flip" data-layer="far-l"><picture><source media="(min-width: 700px)" srcset="/intro/far-left.webp"><img src="/intro/far-left-m.webp" alt="" draggable="false" fetchpriority="high" decoding="async"></picture></div>
+  <div class="vt-bank vt-r vt-far" data-layer="far-r"><picture><source media="(min-width: 700px)" srcset="/intro/far-right.webp"><img src="/intro/far-right-m.webp" alt="" draggable="false" fetchpriority="high" decoding="async"></picture></div>
+  <div class="vt-bank vt-l vt-near" data-layer="near-l"><picture><source media="(min-width: 700px)" srcset="/intro/near-left.webp"><img src="/intro/near-left-m.webp" alt="" draggable="false" fetchpriority="high" decoding="async"></picture></div>
+  <div class="vt-bank vt-r vt-near" data-layer="near-r"><picture><source media="(min-width: 700px)" srcset="/intro/near-right.webp"><img src="/intro/near-right-m.webp" alt="" draggable="false" fetchpriority="high" decoding="async"></picture></div>
+  <div class="vt-flash"></div>
+  <div class="vt-halo"></div>
+  <div class="vt-words">
+    <div class="vt-tiny">You are invited</div>
+    <div class="vt-dear">Dear Guest</div>
+    <div class="vt-rule"></div>
+    <div class="vt-tiny">to the wedding of</div>
+  </div>
+  <div class="vt-hint"><span class="vt-tiny"><i></i>Tap to light up the sky<i></i></span></div>
+</div>
+<script src="/intro/intro.js"></script>

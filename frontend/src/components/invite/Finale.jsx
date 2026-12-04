@@ -185,16 +185,11 @@ const ShareCard = ({ copy, palace, wish, apiRef }) => {
   );
 };
 
-// Clears the first-visit flag and reloads with the cloud intro, keeping ?guest=.
+// The intro script owns the replay (clears the first-visit flag, opens /?intro and keeps ?guest=).
 const replayIntro = (e) => {
+  if (!window.vtReplayIntro) return;
   e.preventDefault();
-  try {
-    window.localStorage.removeItem("vt-intro-seen");
-  } catch (err) {
-    // storage blocked: ?intro still forces the intro
-  }
-  const guest = new URLSearchParams(window.location.search).get("guest");
-  window.location.href = `/?intro${guest ? `&guest=${encodeURIComponent(guest)}` : ""}`;
+  window.vtReplayIntro();
 };
 
 // The gold Pinyon "&" accent, as in the header names.

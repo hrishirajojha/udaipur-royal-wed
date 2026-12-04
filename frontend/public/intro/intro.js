@@ -6,6 +6,9 @@
      'vt-intro-done' : the intro has finished and removed itself; start the site's own fireworks now
    window.__vtIntroDone is set to true at the end, for components that mount later. */
 (function(){
+  window.vtReplayIntro=()=>{ try{ localStorage.removeItem('vt-intro-seen'); }catch(_){} let guest=''; try{ guest=new URLSearchParams(location.search).get('guest')||''; }catch(_){} location.href='/?intro'+(guest?'&guest='+encodeURIComponent(guest):''); };
+  if(window.__vtShowIntro===false){ const skip=document.getElementById('vt-intro'); if(skip) skip.remove(); document.documentElement.classList.remove('vt-lock'); return; }
+  { const root=document.getElementById('vt-intro'); if(root){ root.querySelectorAll('source[data-srcset]').forEach(e=>{ e.srcset=e.dataset.srcset; e.removeAttribute('data-srcset'); }); root.querySelectorAll('img[data-src]').forEach(e=>{ e.src=e.dataset.src; e.removeAttribute('data-src'); }); } }
   const cv=document.getElementById('vt-intro'); if(!cv) return;
   const html=document.documentElement; html.classList.add('vt-lock'); try{ history.scrollRestoration='manual'; }catch(_){}
   scrollTo(0,0);
@@ -23,6 +26,9 @@
       el.dataset.scale = layer==='near'?1.28:1.06;
     });
   }
+  // clouds fade in as each image arrives (instant if already cached), so nothing pops in on a slow connection
+  cv.querySelectorAll('.vt-bank img').forEach(img=>{ const show=()=>img.classList.add('vt-in');
+    if(img.complete&&img.naturalWidth) show(); else { img.addEventListener('load',show,{once:true}); img.addEventListener('error',show,{once:true}); } });
   place(); addEventListener('resize',()=>{ if(!cv.classList.contains('vt-parted')) place(); });
 
   function fxCanvas(q=1){ const c=document.createElement('canvas'); c.className='vt-fx'; document.body.appendChild(c);

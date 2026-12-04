@@ -4,9 +4,10 @@ import { Glints } from "@/components/invite/Ornaments";
 import { Rangoli } from "@/components/invite/Rangoli";
 import { fairyLights, lightsBand } from "@/lib/fairylights";
 import { BUTTER } from "@/lib/device";
+import { useIntroHold } from "@/lib/intro";
 
 // Phones (<700px) always take the 828px-wide tiles, whatever their pixel ratio (REQ-468).
-const Tile = ({ cfg, i, h, onLoad, near }) => (
+const Tile = ({ cfg, i, h, onLoad, near, held }) => (
   <picture className="strip-pic">
     <source media="(max-width: 699px)" srcSet={near ? tileSrc(cfg, i + 1).replace("/strip/", "/strip/m/") : undefined} />
     <img
@@ -18,7 +19,7 @@ const Tile = ({ cfg, i, h, onLoad, near }) => (
     style={{ aspectRatio: `${cfg.tileWidth} / ${h}` }}
     loading={i === 0 ? "eager" : "lazy"}
     decoding="async"
-    fetchPriority={i === 0 ? "high" : "low"}
+    fetchPriority={i === 0 && !held ? "high" : "low"}
     onLoad={onLoad}
     data-testid={`strip-tile-${i + 1}`}
   />
@@ -28,7 +29,9 @@ const Tile = ({ cfg, i, h, onLoad, near }) => (
 // Tiles past the eager count get their src only when they come within ~1.5 screens of the viewport.
 const useNearTiles = (ref, eager) => {
   const [near, setNear] = useState(() => new Set());
+  const held = useIntroHold();
   useEffect(() => {
+    if (held) return undefined;
     const imgs = [...ref.current.querySelectorAll(".strip-tile")].slice(eager);
     const io = new IntersectionObserver(
       (entries) => {
@@ -39,7 +42,7 @@ const useNearTiles = (ref, eager) => {
     );
     imgs.forEach((im) => io.observe(im));
     return () => io.disconnect();
-  }, [ref, eager]);
+  }, [ref, eager, held]);
   return near;
 };
 
@@ -60,6 +63,7 @@ const grainStyle = (cfg, L) => {
 export const Strip = ({ cfg, L, artRef, onFirstLoad, lights, children }) => {
   const ref = useRef(null);
   const near = useNearTiles(ref, cfg.eager);
+  const held = useIntroHold();
   const A = cfg.art;
   return (
     <div
@@ -70,7 +74,7 @@ export const Strip = ({ cfg, L, artRef, onFirstLoad, lights, children }) => {
       style={{ top: L.offset, width: L.stripW, marginLeft: -L.stripW / 2, height: L.stripH }}
     >
       {tileHeights(cfg).map((h, i) => (
-        <Tile key={i} cfg={cfg} i={i} h={h} near={i < cfg.eager || near.has(i)} onLoad={i === 0 ? onFirstLoad : undefined} />
+        <Tile key={i} cfg={cfg} i={i} h={h} near={i === 0 || (!held && (i < cfg.eager || near.has(i)))} held={held} onLoad={i === 0 ? onFirstLoad : undefined} />
       ))}
       {!BUTTER && <div className="strip-grain" data-testid="grain" aria-hidden="true" style={grainStyle(cfg, L)} />}
       <svg className="strip-art" ref={artRef} viewBox={`0 0 ${cfg.tileWidth} ${L.artH}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">

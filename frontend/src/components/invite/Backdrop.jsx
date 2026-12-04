@@ -1,3 +1,4 @@
+import { useIntroHold } from "@/lib/intro";
 // Layered paper-cut backgrounds behind each chapter hero (back 0.3x / mid 0.6x / front 1.2x).
 const Img = ({ src, className }) => <img data-src={src} alt="" className={`ch-img bd-img ${className}`} decoding="async" />;
 
@@ -129,13 +130,17 @@ const Band = () => (
 );
 
 // Desktop only: small painted white pigeons flapping from a 3-frame wing sprite (CSS steps()).
-const Pigeons = () => (
-  <div className="bd-birds bd-pigeons" aria-hidden="true" data-testid="wedding-pigeons" style={{ "--pigeon": "url(/chapters/wedding/pigeons.webp)" }}>
+const PIGEON_SPRITE = { "--pigeon": "url(/chapters/wedding/pigeons.webp)" };
+const Pigeons = () => {
+  const held = useIntroHold();
+  return (
+  <div className="bd-birds bd-pigeons" aria-hidden="true" data-testid="wedding-pigeons" style={held ? undefined : PIGEON_SPRITE}>
     {Array.from({ length: 6 }, (_, i) => (
       <i key={i} className={`bd-bird b${i}`} />
     ))}
   </div>
-);
+  );
+};
 
 const Layer = ({ depth, children }) => (
   <div className={`bd-layer bd-${depth}`} data-depth={depth}>

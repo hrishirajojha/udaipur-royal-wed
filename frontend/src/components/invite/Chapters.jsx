@@ -5,6 +5,7 @@ import { playDhol } from "@/lib/dhol";
 import { Backdrop, BackdropSprites, Boats } from "./Backdrop";
 import { SpriteLantern } from "./SpriteLantern";
 import { BUTTER } from "@/lib/device";
+import { useIntroHold } from "@/lib/intro";
 
 // Lazy art: the real src is set by useChapters about one screen ahead.
 const Art = ({ src, alt, className, testId }) => <img data-src={src} alt={alt} className={`ch-img ${className}`} decoding="async" data-testid={testId} />;
@@ -25,10 +26,11 @@ const splashUrls = () =>
 const stillSplashes = () => [0, 1, 2, 3, 4, 5, 6].map((i) => `/chapters/m/splash-${i}.webp`);
 const Splashes = () => {
   const [urls] = useState(BUTTER ? stillSplashes : splashUrls);
+  const held = useIntroHold();
   return (
     <div className="ch-splashes" aria-hidden="true">
       {urls.map((u, i) => (
-        <img key={i} className={`ch-splash s${i}`} src={u} alt="" />
+        <img key={i} className={`ch-splash s${i}`} src={held ? undefined : u} alt="" />
       ))}
     </div>
   );
