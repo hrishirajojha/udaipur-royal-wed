@@ -31,9 +31,10 @@
             } else {
                 d.classList.add("vt-skip");
                 window.__vtIntroDone = true;
-                pre("/strip/m/strip-01.webp", "(max-width: 699px)", "high");
-                pre("/strip/strip-01.webp", "(min-width: 700px)", "high");
             }
+            // Strip tile 1 (~7KB on phone) sits under the clouds like the opening sky: high priority either way.
+            pre("/strip/m/strip-01.webp", "(max-width: 699px)", "high");
+            pre("/strip/strip-01.webp", "(min-width: 700px)", "high");
         })();</script>
         <link rel="stylesheet" href="/intro/intro.css">
         <script>
@@ -129,7 +130,7 @@
                 st.innerHTML = S.hs.map(function (h, i) {
                     var n = ("0" + (i + 1)).slice(-2);
                     var a = i ? "data-" : "";
-                    return '<picture class="strip-pic"><source media="(max-width: 699px)" ' + a + 'srcset="/strip/m/strip-' + n + '.webp"><img class="strip-tile' + (i ? "" : " strip-tile-1") + '" ' + a + 'src="/strip/strip-' + n + '.webp" alt="" width="' + S.w + '" height="' + h + '" style="aspect-ratio:' + S.w + " / " + h + '" loading="' + (i < 1 ? "eager" : "lazy") + '" decoding="async"' + (i ? "" : ' fetchpriority="' + (window.__vtShowIntro ? "low" : "high") + '"') + "></picture>";
+                    return '<picture class="strip-pic"><source media="(max-width: 699px)" ' + a + 'srcset="/strip/m/strip-' + n + '.webp"><img class="strip-tile' + (i ? "" : " strip-tile-1") + '" ' + a + 'src="/strip/strip-' + n + '.webp" alt="" width="' + S.w + '" height="' + h + '" style="aspect-ratio:' + S.w + " / " + h + '" loading="' + (i < 1 ? "eager" : "lazy") + '" decoding="async"' + (i ? "" : ' fetchpriority="high"') + "></picture>";
                 }).join("");
                 // Tiles below the first screen get their files after the page has loaded (or on the first scroll).
                 var fill = function () {

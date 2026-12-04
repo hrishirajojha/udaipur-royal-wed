@@ -7,7 +7,7 @@ import { BUTTER } from "@/lib/device";
 import { useIntroHold } from "@/lib/intro";
 
 // Phones (<700px) always take the 828px-wide tiles, whatever their pixel ratio (REQ-468).
-const Tile = ({ cfg, i, h, onLoad, near, held }) => (
+const Tile = ({ cfg, i, h, onLoad, near }) => (
   <picture className="strip-pic">
     <source media="(max-width: 699px)" srcSet={near ? tileSrc(cfg, i + 1).replace("/strip/", "/strip/m/") : undefined} />
     <img
@@ -19,7 +19,7 @@ const Tile = ({ cfg, i, h, onLoad, near, held }) => (
     style={{ aspectRatio: `${cfg.tileWidth} / ${h}` }}
     loading={i === 0 ? "eager" : "lazy"}
     decoding="async"
-    fetchPriority={i === 0 && !held ? "high" : "low"}
+    fetchPriority={i === 0 ? "high" : "low"}
     onLoad={onLoad}
     data-testid={`strip-tile-${i + 1}`}
   />
@@ -74,7 +74,7 @@ export const Strip = ({ cfg, L, artRef, onFirstLoad, lights, children }) => {
       style={{ top: L.offset, width: L.stripW, marginLeft: -L.stripW / 2, height: L.stripH }}
     >
       {tileHeights(cfg).map((h, i) => (
-        <Tile key={i} cfg={cfg} i={i} h={h} near={i === 0 || (!held && (i < cfg.eager || near.has(i)))} held={held} onLoad={i === 0 ? onFirstLoad : undefined} />
+        <Tile key={i} cfg={cfg} i={i} h={h} near={i === 0 || (!held && (i < cfg.eager || near.has(i)))} onLoad={i === 0 ? onFirstLoad : undefined} />
       ))}
       {!BUTTER && <div className="strip-grain" data-testid="grain" aria-hidden="true" style={grainStyle(cfg, L)} />}
       <svg className="strip-art" ref={artRef} viewBox={`0 0 ${cfg.tileWidth} ${L.artH}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
