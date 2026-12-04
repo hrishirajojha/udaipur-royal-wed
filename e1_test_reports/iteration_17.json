@@ -1,0 +1,13 @@
+{"passed":8,"failed":0,"bugs":[],"retest_needed":false,
+"action_items":[{"type":"human_required","detail":"Real-device checks (iOS Safari/Android) remain human-verified per spec_deviations."},
+{"type":"note","detail":"Desktop 1470: an element with text 'V & T' computes font-size 5px (likely a decorative monogram/share-card thumbnail). Phone has no text <14px; criterion's <14px rule is phone-only, so not a failure. Confirm it is decorative/aria-hidden."}],
+"checks":[
+{"criterion":"JRN-247 One typeface","name":"p5-one-typeface","lane":"browser","status":"passed","evidence":"Phone+1470 full scroll: only families 'Cormorant Garamond, Cormorant Fallback, serif' and 'Pinyon Amp' (on '&'). Font requests all /fonts/*.woff2 (Cormorant 300,300i,500,500i,600i + pinyon-script-amp). No googleapis/gstatic/Italiana/Tenor requests. Phone: 0 text <14px, 0 weight-300 <20px. DAYS/HOURS/MINS/SECS uppercase, inside parent, no overflow at 320/360/390."},
+{"criterion":"Header unchanged + stability","name":"p4-header-names-pill","lane":"browser","status":"passed","evidence":"Names 'Vihaan&Tara' one line, centred (offset 0) at 360/390/430/1470; phone canvas 0."},
+{"criterion":"Header unchanged + stability","name":"p2y-load-cls-throttled","lane":"browser","status":"passed","evidence":"CLS 0 on 3 cold loads, no layout-shift entries."},
+{"criterion":"Header unchanged + stability","name":"p3-phone-zero-canvas-raf","lane":"browser","status":"passed","evidence":"raf5s 0, canvas 0 in all chapters, after wish 0."},
+{"criterion":"Keepsake + player + core regression","name":"p3-keepsake-card","lane":"browser","status":"passed","evidence":"Card: 'Dear Priya & family. “May your days be full of laughter”'; download vihaan-tara-invite.png; long + XSS inputs safe."},
+{"criterion":"Keepsake + player + core regression","name":"p2x-phone-player-compact","lane":"browser","status":"passed","evidence":"Player 374x64 on phone, plays, no autoplay, no overlap."},
+{"criterion":"Keepsake + player + core regression","name":"p4-core-flows-regression","lane":"browser","status":"passed","evidence":"errs [], autoplay false, links land."},
+{"criterion":"Keepsake + player + core regression","name":"p4-desktop-fireworks-clear-title","lane":"browser","status":"passed","evidence":"1470/1920: 0 fireworks hits on names/pill."}
+]}
