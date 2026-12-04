@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import Lenis from "lenis";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { clamp01 } from "@/lib/strip";
 import { ArtFx } from "@/lib/artfx";
 import { addTask } from "@/lib/scheduler";
@@ -48,7 +49,17 @@ export function useJourney({ cfg, L, reduced, refs, apiRef, openedRef, coverRef 
     if (reduced || window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0) return undefined;
     const lenis = new Lenis({ lerp: 0.08, smoothWheel: true, syncTouch: false, autoRaf: false });
     lenisRef.current = lenis;
+    // The cloud intro locks the page (html.vt-lock) until it parts.
+    const unlock = () => {
+      lenis.start();
+      ScrollTrigger.refresh();
+    };
+    if (document.documentElement.classList.contains("vt-lock")) {
+      lenis.stop();
+      window.addEventListener("vt-intro-unlock", unlock, { once: true });
+    }
     return () => {
+      window.removeEventListener("vt-intro-unlock", unlock);
       lenis.destroy();
       lenisRef.current = null;
     };

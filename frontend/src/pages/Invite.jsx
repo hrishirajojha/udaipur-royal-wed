@@ -17,6 +17,7 @@ import { Finale } from "@/components/invite/Finale";
 import { usePointerFx } from "@/hooks/usePointerFx";
 import { Invitation } from "@/components/invite/Invitation";
 import { CONFIG } from "@/lib/config";
+import { afterIntroUnlock } from "@/lib/intro";
 export { CONFIG };
 
 // Chapters, finale and GSAP load after the first screen, as the guest nears them (REQ-470).
@@ -208,9 +209,13 @@ export default function Invite() {
       });
     };
     const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
-    const t = setTimeout(() => fonts.then(land), known ? 120 : 0);
+    let t = 0;
+    const off = afterIntroUnlock(() => {
+      t = setTimeout(() => fonts.then(land), known ? 120 : 0);
+    });
     return () => {
       cancelled = true;
+      off();
       clearTimeout(t);
       cancelAnimationFrame(raf);
       if (ST) ST.removeEventListener("refresh", reland);

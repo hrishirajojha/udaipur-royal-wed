@@ -115,12 +115,22 @@
     // Two instances of the same engine: automatic bursts on a canvas that starts below the date pill
     // (sparks can never reach the names), guest taps on a full-height canvas (taps still launch anywhere).
     var RF = window.RoyalFireworks, lite = B.lite ? B.liteFw : {};
-    var auto = RF.mount(cv[1], Object.assign({ interactive: false, minY: B.fwMinY, maxY: B.fwMaxY, titleBottom: 0 }, lite));
+    // The automatic bursts wait for the cloud intro: mounted paused (its opening salvo moves to the intro's end).
+    var auto = RF.mount(cv[1], Object.assign({ interactive: false, minY: B.fwMinY, maxY: B.fwMaxY, titleBottom: 0 }, lite, { openingSalvo: 0 }));
+    auto.pause();
     var tap = RF.mount(cv[2], Object.assign({ smoke: false }, lite, { autoplay: false, tapTarget: hero, onTap: onTap }));
     tap.play();
+    B.introDone = !!window.__vtIntroDone || !document.getElementById("vt-intro");
     B.engine = { auto: auto, tap: tap, launch: tap.launch, salvo: auto.salvo,
-      play: function () { auto.play(); tap.play(); }, pause: function () { auto.pause(); tap.pause(); },
+      play: function () { if (B.introDone) auto.play(); tap.play(); }, pause: function () { auto.pause(); tap.pause(); },
       destroy: function () { auto.destroy(); tap.destroy(); } };
+    var start = function () {
+      B.introDone = true;
+      if (!B.visible) return;
+      auto.play();
+      setTimeout(function () { auto.salvo(3); }, 150);
+    };
+    if (B.introDone) start(); else window.addEventListener("vt-intro-done", start, { once: true });
     B.fwMounted = Math.round(performance.now());
     if (!B.visible) B.engine.pause();
     // First rocket = first frame the fireworks canvas has anything drawn on it.

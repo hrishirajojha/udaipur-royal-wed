@@ -166,6 +166,15 @@ export const NowPlaying = ({ apiRef }) => {
       });
   }, []);
 
+  // The guest's tap on the cloud intro starts the song: play() runs synchronously inside that tap.
+  useEffect(() => {
+    const onIntroTap = () => {
+      if (!songRef.current.playing()) toggle();
+    };
+    window.addEventListener("vt-intro-tap", onIntroTap);
+    return () => window.removeEventListener("vt-intro-tap", onIntroTap);
+  }, [toggle]);
+
   const pillStyle = corner || cueBottom === null ? undefined : { bottom: cueBottom };
   return (
     <div className={`np${failed ? " is-failed" : ""}${open ? " is-open" : ""}${corner ? " is-cornered" : ""}`} data-testid="now-playing" data-playing={playing ? "1" : "0"} data-open={open ? "1" : "0"}>

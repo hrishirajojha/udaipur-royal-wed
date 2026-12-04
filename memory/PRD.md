@@ -56,3 +56,4 @@ A cinematic royal wedding invitation (12–14 Feb 2027, Udaipur). It opens on a 
 - Round 10d: phone LCP fix — opening sky plate served as 828w (q70, 38KB) / 1080w (q62, 52KB) srcset with matching preload; local Lighthouse mobile LCP 2252→1952ms.
 - Round 10e: audio is mp3 only (single <source type=audio/mpeg>); m4a removed.
 - Round 11 (REQ-630..641): one typeface — Cormorant Garamond (300, 300i, 500, 500i, 600i static Latin WOFF2) + a 2.8KB Pinyon '&' subset; Italiana/Tenor/full Pinyon removed; size-adjusted Times fallback; labels 500 uppercase .18em ≥14px; countdown units shortened to mins/secs.
+- Round 12 (REQ-642..657): user-supplied cloud + fireworks intro installed byte-for-byte in public/intro/ (first in <body>); first-visit-only via localStorage vt-intro-seen (inline gate before intro.js), ?intro forces it, footer 'Replay the intro' pill; desktop auto fireworks wait for vt-intro-done; Lenis stop/start + hash landing after vt-intro-unlock; tap starts the song.

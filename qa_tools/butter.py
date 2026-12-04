@@ -9,7 +9,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/local/bin/browser-use-chromium")
         ctx = await b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
-        await ctx.add_init_script(RAF); pg = await ctx.new_page()
+        await ctx.add_init_script("try { localStorage.setItem('vt-intro-seen', '1') } catch (e) {}"); await ctx.add_init_script(RAF); pg = await ctx.new_page()
         errs = []; reqs = []
         pg.on("console", lambda m: errs.append(m.text[:200]) if m.type == "error" else None)
         pg.on("pageerror", lambda e: errs.append("PAGEERR " + str(e)[:300]))

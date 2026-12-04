@@ -185,6 +185,18 @@ const ShareCard = ({ copy, palace, wish, apiRef }) => {
   );
 };
 
+// Clears the first-visit flag and reloads with the cloud intro, keeping ?guest=.
+const replayIntro = (e) => {
+  e.preventDefault();
+  try {
+    window.localStorage.removeItem("vt-intro-seen");
+  } catch (err) {
+    // storage blocked: ?intro still forces the intro
+  }
+  const guest = new URLSearchParams(window.location.search).get("guest");
+  window.location.href = `/?intro${guest ? `&guest=${encodeURIComponent(guest)}` : ""}`;
+};
+
 // The gold Pinyon "&" accent, as in the header names.
 const Names = ({ text }) => {
   const [first, second] = text.split(" & ");
@@ -393,7 +405,13 @@ export const Finale = ({ copy, guest, invited, palace, reduced, phone, apiRef, s
 
       <footer className="closing" data-testid="site-footer">
         <p data-testid="closing-line">{closing.line}</p>
-        <ChapterLinks className="fv-quick" testId="footer-chapters" label="Chapters" onJump={onJump} />
+        <ChapterLinks className="fv-quick" testId="footer-chapters" label="Chapters" onJump={onJump}>
+          <li>
+            <a href="/?intro" onClick={replayIntro} data-testid="footer-replay-intro">
+              Replay the intro
+            </a>
+          </li>
+        </ChapterLinks>
         <a className="made-with" href={closing.footer.href} target="_blank" rel="noopener" data-testid="footer-emergent-link">
           <span className="mw-brand">{closing.footer.brand}</span>
           <span className="mw-cta">{closing.footer.cta}</span>

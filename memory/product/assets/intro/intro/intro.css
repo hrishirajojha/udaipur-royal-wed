@@ -1,0 +1,43 @@
+/* Vihaan & Tara intro: real sunset clouds cover the screen; one tap launches three firework shells
+   that blow the clouds apart. Everything is scoped to #vt-intro so it cannot clash with the site. */
+html.vt-lock, html.vt-lock body{overflow:hidden!important;overscroll-behavior:none;touch-action:none}
+#vt-intro{position:fixed;inset:0;z-index:2147483000;overflow:hidden;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(38% 30% at 50% 47%,#fff3cf 0%,#ffd27e 22%,#f6a06a 48%,#d07a8a 72%,#9a6a9e 100%);
+  font-family:"Cormorant Garamond",Georgia,serif;color:#FFF7EE}
+#vt-intro.vt-done{pointer-events:none}
+#vt-intro .vt-sun{position:absolute;inset:0;transition:opacity .6s ease;
+  background:radial-gradient(38% 30% at 50% 47%,#fff3cf 0%,#ffd27e 22%,#f6a06a 48%,#d07a8a 72%,#9a6a9e 100%)}
+#vt-intro.vt-parted{background:transparent}
+#vt-intro .vt-bank{position:absolute;will-change:transform;width:100vmax;height:100vmax;left:0;top:0}
+#vt-intro .vt-bank img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+#vt-intro .vt-l img{animation:vt-dl 8s ease-in-out infinite alternate}
+#vt-intro .vt-r img{animation:vt-dr 8s ease-in-out infinite alternate}
+#vt-intro .vt-near img{animation-duration:6s}
+#vt-intro .vt-flip img{scale:1 -1}
+@keyframes vt-dl{to{transform:translateX(-1.2%) translateY(.4%)}}
+@keyframes vt-dr{to{transform:translateX(1.2%) translateY(-.4%)}}
+#vt-intro .vt-flip.vt-l img{animation-name:vt-dlf}
+@keyframes vt-dlf{to{transform:translateX(-1.2%) translateY(-.4%)}}
+#vt-intro .vt-flash{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:5;will-change:opacity}
+#vt-intro.vt-parted .vt-flash{transition:opacity .5s}
+#vt-intro .vt-halo{position:absolute;left:50%;top:41%;width:min(560px,120vw);height:300px;transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(closest-side,rgba(58,30,90,.42),rgba(58,30,90,0));transition:opacity .6s}
+#vt-intro .vt-words{position:absolute;left:0;right:0;top:41%;transform:translateY(-50%);text-align:center;pointer-events:none;
+  transition:opacity .7s,transform 1.1s cubic-bezier(.3,0,.2,1)}
+#vt-intro .vt-tiny{font:400 11px/1.4 "Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:#fff4e6;
+  text-shadow:0 1px 10px rgba(60,30,90,.85)}
+#vt-intro .vt-dear{font:italic 300 clamp(54px,15vw,100px)/1 "Cormorant Garamond",Georgia,serif;margin:14px 0 18px;color:#FFF7EE;
+  text-shadow:0 2px 28px rgba(70,30,100,.6),0 1px 3px rgba(70,30,100,.5)}
+#vt-intro .vt-rule{width:64px;height:1px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,#fff4e6,transparent)}
+#vt-intro .vt-hint{position:absolute;left:0;right:0;bottom:calc(8svh + env(safe-area-inset-bottom));text-align:center;pointer-events:none;transition:opacity .4s}
+#vt-intro .vt-hint .vt-tiny{display:inline-flex;align-items:center;gap:12px}
+#vt-intro .vt-hint i{display:inline-block;width:26px;height:1px;background:#fff4e6;animation:vt-arm 1.8s ease-in-out infinite}
+#vt-intro .vt-hint i:first-child{transform-origin:right}
+#vt-intro .vt-hint i:last-child{transform-origin:left}
+@keyframes vt-arm{0%,100%{transform:scaleX(.4);opacity:.5}50%{transform:scaleX(1);opacity:1}}
+#vt-intro.vt-lit .vt-words{opacity:0;transform:translateY(-58%) scale(.96)}
+#vt-intro.vt-lit .vt-hint,#vt-intro.vt-lit .vt-halo{opacity:0}
+#vt-intro.vt-parted .vt-sun{opacity:0}
+#vt-intro:focus-visible{outline:2px solid #fff;outline-offset:-6px}
+canvas.vt-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483001}
+@media (prefers-reduced-motion:reduce){#vt-intro .vt-bank img,#vt-intro .vt-hint i{animation:none}}

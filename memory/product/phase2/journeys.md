@@ -134,3 +134,11 @@ superseded: [JRN-104, JRN-105, JRN-106, JRN-107, JRN-108, JRN-109, JRN-110, JRN-
 - **JRN-245** · steps: record 60s of the desktop first screen at 1470x800 and 1920x1080 · expected: no automatic-burst sparks cross "Vihaan & Tara" or the date pill.
 - **JRN-246** · steps: footer at 360, 390 and 1470 · expected: no dark band or shadow anywhere; ivory quick-link pills with plum text (≥4.5:1); wine-plum closing line and plum link, each ≥4.5:1 against the actual sunset pixels; at 360 the arch card, closing line and link fit without awkward wrapping or touching the edges.
 - **JRN-247** · steps: computed font-family of every visible text element at 390 and 1470 · expected: only Cormorant Garamond (plus Pinyon for the two gold "&"); no Italiana or Tenor Sans requested; header unchanged; all text ≥14px on phone, none at weight 300 below 20px; cold-load CLS <0.1.
+
+## Intro (round 12)
+- **JRN-248** · steps: cold load at 390x844 and 1440x900 · expected: the first visible frame is the clouds with "Dear Guest" and "Tap to light up the sky"; no flash of the site or white frame; the page can't scroll.
+- **JRN-249** · steps: tap the clouds · expected: a rocket rises, the first shell pops and the clouds drift; ~0.3s later the left and right shells pop and the clouds fly off; "Vihaan & Tara", the date pill and the sky show underneath; music starts (Pause Kabira); ~2.6s later #vt-intro is gone and vt-lock removed and scrolling works; ~3.7s the desktop site fireworks start and tap-the-sky still works; phone returns to 0 canvases / 0 rAF.
+- **JRN-250** · steps: desktop mouse-wheel on the clouds · expected: the show starts and the page doesn't jump.
+- **JRN-251** · steps: open /#sangeet · expected: the intro shows; after it unlocks the page lands on Sangeet.
+- **JRN-252** · steps: console + CLS · expected: 0 errors; CLS ≤0.01; phone scroll after the intro as smooth as before.
+- **JRN-253** · steps: first load → tap; reload; open /?intro; tap "Replay the intro"; open a private window · expected: the intro shows on the first load; the reload opens straight on the names with no cloud flash (no #vt-intro, no vt-lock, site fireworks on desktop); /?intro shows it again; the footer link replays it; the private window shows it.

@@ -3,6 +3,7 @@ import { buildGreeting, guestName } from "@/lib/greeting";
 import { usePrefersReducedMotion } from "@/lib/media";
 import { computeLayout } from "@/lib/strip";
 import { CONFIG } from "@/lib/config";
+import { afterIntroUnlock } from "@/lib/intro";
 import { Strip } from "@/components/invite/Strip";
 import { Cue, GateTop } from "@/components/invite/Gate";
 import { PEACOCK_ASPECT, PEACOCK_FEET, Peacock } from "@/components/invite/Peacock";
@@ -117,9 +118,12 @@ export default function PhoneInvite() {
       const el = chapterEl(window.location.hash.slice(1));
       if (el && CONFIG.chapters.list.some((c) => `chapter-${c.slug}` === el.id)) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY);
     };
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(land);
+    const off = afterIntroUnlock(() => (document.fonts ? document.fonts.ready : Promise.resolve()).then(land));
     window.addEventListener("hashchange", land);
-    return () => window.removeEventListener("hashchange", land);
+    return () => {
+      off();
+      window.removeEventListener("hashchange", land);
+    };
   }, []);
 
   useEffect(() => {

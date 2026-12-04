@@ -7,7 +7,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/local/bin/browser-use-chromium")
         ctx = await b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=3)
-        await ctx.add_init_script(LOAF); pg = await ctx.new_page(); cdp = await ctx.new_cdp_session(pg)
+        await ctx.add_init_script("try { localStorage.setItem('vt-intro-seen', '1') } catch (e) {}"); await ctx.add_init_script(LOAF); pg = await ctx.new_page(); cdp = await ctx.new_cdp_session(pg)
         await pg.goto(ROOT + "/?guest=Priya", wait_until="load"); await pg.wait_for_timeout(4000)
         await cdp.send("Emulation.setCPUThrottlingRate", {"rate": RATE})
         H = await pg.evaluate("document.documentElement.scrollHeight - innerHeight")

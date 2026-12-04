@@ -1,0 +1,25 @@
+<!-- 1) In public/index.html <head>, add: -->
+<link rel="stylesheet" href="/intro/intro.css">
+<link rel="preload" as="image" href="/intro/far-left.webp">
+<link rel="preload" as="image" href="/intro/far-right.webp">
+<link rel="preload" as="image" href="/intro/near-left.webp">
+<link rel="preload" as="image" href="/intro/near-right.webp">
+
+<!-- 2) In public/index.html, as the very FIRST thing inside <body> (before #root and before #boot-sky): -->
+<div id="vt-intro" role="button" tabindex="0" aria-label="Light a firework to open the invitation">
+  <div class="vt-sun"></div>
+  <div class="vt-bank vt-l vt-far vt-flip" data-layer="far-l"><img src="/intro/far-left.webp" alt="" draggable="false"></div>
+  <div class="vt-bank vt-r vt-far" data-layer="far-r"><img src="/intro/far-right.webp" alt="" draggable="false"></div>
+  <div class="vt-bank vt-l vt-near" data-layer="near-l"><img src="/intro/near-left.webp" alt="" draggable="false"></div>
+  <div class="vt-bank vt-r vt-near" data-layer="near-r"><img src="/intro/near-right.webp" alt="" draggable="false"></div>
+  <div class="vt-flash"></div>
+  <div class="vt-halo"></div>
+  <div class="vt-words">
+    <div class="vt-tiny">You are invited</div>
+    <div class="vt-dear">Dear Guest</div>
+    <div class="vt-rule"></div>
+    <div class="vt-tiny">to the wedding of</div>
+  </div>
+  <div class="vt-hint"><span class="vt-tiny"><i></i>Tap to light up the sky<i></i></span></div>
+</div>
+<script src="/intro/intro.js"></script>

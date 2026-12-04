@@ -3,7 +3,7 @@ import { CONFIG } from "@/lib/config";
 const name = (slug) => slug[0].toUpperCase() + slug.slice(1);
 
 // The five chapters as small links; each lands exactly like its hash (phone: top 0, desktop: pin start).
-export const ChapterLinks = ({ onJump, className, testId, label, lead }) => (
+export const ChapterLinks = ({ onJump, className, testId, label, lead, children }) => (
   <nav className={`chapter-links ${className}`} aria-label={label} data-testid={testId}>
     {lead && <span className="cl-lead">{lead}</span>}
     <ul>
@@ -23,6 +23,7 @@ export const ChapterLinks = ({ onJump, className, testId, label, lead }) => (
           </a>
         </li>,
       ])}
+      {children}
     </ul>
   </nav>
 );

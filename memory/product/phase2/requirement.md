@@ -454,3 +454,22 @@ Q-51 Tag: Performance.RealAndroid — screen recording on a real Android phone t
 - REQ-639 [always] The system shall self-host only the weights used (300, 300i, 400, 500, 600i; Latin WOFF2), preloading 300i and 500, with font-display: swap and a size-adjusted serif fallback (no CLS).
 - REQ-640 [always] The system shall never use weight 300 below 20px (500 instead).
 - REQ-641 [always] The system shall render the keepsake share card in the same font mapping.
+
+# Cloud + fireworks intro (user, round 12) — supplied files installed verbatim
+Stable copy: /app/memory/product/assets/intro/intro/ (intro.js sha256 5081d1ea…, intro.css aa21224e…, 4 cloud WebPs, snippet.html).
+- REQ-642 [always] The system shall serve /intro/intro.css, /intro/intro.js and the four cloud WebPs byte-for-byte as supplied (image/webp, JavaScript types).
+- REQ-643 [always] The system shall place the snippet's <link>s in <head> and the #vt-intro markup + intro.js script as the first thing in <body>, before #boot-sky and #root.
+- REQ-644 [event] When vt-intro-done fires (or __vtIntroDone is already true), the system shall start the desktop opening fireworks with fw.play() then fw.salvo(3) after 150ms, and not autoplay before (phone has no site fireworks).
+- REQ-645 [state] While html has vt-lock, the system shall keep the page at scrollY 0 with Lenis stopped; on vt-intro-unlock it shall start Lenis and refresh ScrollTrigger.
+- REQ-646 [event] When vt-intro-tap fires, the system shall call the Now Playing player's audio.play() synchronously and show the playing state, failing silently to paused if play() rejects (supersedes the "only the play button starts music" rule for this tap).
+- REQ-647 [event] When the intro unlocks and the URL has a chapter hash, the system shall land on that chapter (interpreted).
+- REQ-648 [always] The system shall add no skip button, loader, overlay, lazy-loading, analytics or third-party script to the intro, and change nothing below it.
+- REQ-649 [always] The system shall allow the intro's temporary canvases and rAF on phone only until it removes itself (~2.6s after the tap) (interpreted exception to REQ-594).
+- REQ-650 [always] The system shall keep CLS ≤0.01.
+- REQ-651 [always] The system shall keep "Dear Guest" on the intro (no personalisation).
+- REQ-652 [event] When vt-intro-tap fires, the system shall store "vt-intro-seen" in localStorage (try/catch).
+- REQ-653 [state] While "vt-intro-seen" is set and the URL has no ?intro, an inline script directly after #vt-intro and before intro.js shall remove #vt-intro before first paint, set window.__vtIntroDone = true and ensure html has no vt-lock (site fireworks and Lenis start normally).
+- REQ-654 [unwanted] If localStorage is unavailable, then the system shall show the intro.
+- REQ-655 [state] While the URL has ?intro, the system shall always show the intro.
+- REQ-656 [always] The system shall add a "Replay the intro" footer link styled like the quick-link pills, which clears the flag and loads /?intro.
+- REQ-657 [state] While prefers-reduced-motion is on, the system shall let the intro skip its rockets as supplied (no override).
