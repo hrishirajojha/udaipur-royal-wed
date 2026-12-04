@@ -1,0 +1,18 @@
+{
+ "iteration": 19, "mode": "retest", "passed": 7, "failed": 0, "retest_needed": false,
+ "bugs": [],
+ "action_items": [
+  {"type":"note","severity":"low","detail":"Phone tap: #vt-intro was removed at 4336ms on phone and 3851ms on desktop. The criterion says ~4s, so the phone time is a little over and the check limit (<4500ms) passes it."},
+  {"type":"stale_check","severity":"low","detail":"The old check p3-hash-change-loaded (not in this matrix) still loads a fresh context, so the intro covers the page and the check fails with wedding top=7272. It needs the vt-intro-seen=1 skip. p3-desktop-henna-memory, p3-desktop-regression and p3-phone-finale-sharecard also call localStorage.clear() without setting the flag, so they will fail the same way until updated. /#sangeet after unlock is covered by the new p7-hash-sangeet-after-tap check instead."},
+  {"type":"human_required","severity":"low","detail":"Checks on a real device and the Lighthouse first-visit LCP (~3.1s, a pending user decision) were not verified here."}
+ ],
+ "checks": [
+  {"criterion":"Intro v2 first visit","name":"p7-intro-v2-first-visit","lane":"browser","status":"passed","evidence":"390: intro reqs exactly [far-left-m,far-right-m,near-left-m,near-right-m].webp; 1440: exactly the 4 full-size files; vt-lock set at DCL; centre point hits #vt-intro; 'Dear Guest' + 'Tap to light up the sky' visible; 0 app console errors (only the dev HMR ws:443 noise, filtered)."},
+  {"criterion":"Return visit + ?intro + replay","name":"p7-intro-return-replay","lane":"browser","status":"passed","evidence":"After a tap and reload: 0 /intro webp reqs, vt-lock never seen, 0 visible #vt-intro, desktop fireworks canvas width 1440. Replay pill height 44 -> /?intro with 4 cloud reqs; /?intro&guest=Priya gives 4 reqs and shows the intro; pill from ?guest=Priya -> /?intro&guest=Priya. Blocked localStorage: intro shown, tap works, 0 pageerrors. No-tap reload shows the intro again."},
+  {"criterion":"Return visit + ?intro + replay","name":"p6-intro-deeplink-first-visit","lane":"browser","status":"passed","evidence":"flag=1 after tap; reload DCL intro=false lock=false; replay clears the flag; blocked storage gives 0 errors."},
+  {"criterion":"Tap flow regression","name":"p6-intro-tap-sequence","lane":"browser","status":"passed","evidence":"removedMs 390:4336 / 1440:3851; lock false; audio playing (Pause Kabira); scroll works; desktop fwW=1440 at vt-intro-done; phone canvas 0, rAF 0."},
+  {"criterion":"Tap flow regression","name":"p6-intro-stability-cls","lane":"browser","status":"passed","evidence":"CLS 390:0.0003, 1440:0.0028 (<=0.01); stable height; 0 long frames on phone."},
+  {"criterion":"Tap flow regression","name":"p3-phone-butter-cpu4x","lane":"browser","status":"passed","evidence":"Updated to set vt-intro-seen=1. 4x CPU: cls 0, rAF 0, canvas 0, frames over 50ms 0, height constant 10040."},
+  {"criterion":"Tap flow regression","name":"p7-hash-sangeet-after-tap","lane":"browser","status":"passed","evidence":"/#sangeet: intro shown; after tap #chapter-sangeet top <80px (scrollY 6428); vt-lock removed."}
+ ]
+}

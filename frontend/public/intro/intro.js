@@ -4,12 +4,18 @@
      'vt-intro-tap'  : synchronously inside the guest's tap (safe place to start music on iOS)
      'vt-intro-unlock': page scrolling is allowed again (restart smooth scroll, refresh scroll triggers)
      'vt-intro-done' : the intro has finished and removed itself; start the site's own fireworks now
-   window.__vtIntroDone is set to true at the end, for components that mount later. */
+   window.__vtIntroDone is set to true at the end (or at once on a return visit), for components that mount later.
+   First visit only: the inline <head> script in snippet.html sets window.__vtShowIntro; ?intro always shows it.
+   window.vtReplayIntro() clears the flag and reloads with ?intro (for a footer "Replay the intro" link). */
 (function(){
-  window.vtReplayIntro=()=>{ try{ localStorage.removeItem('vt-intro-seen'); }catch(_){} let guest=''; try{ guest=new URLSearchParams(location.search).get('guest')||''; }catch(_){} location.href='/?intro'+(guest?'&guest='+encodeURIComponent(guest):''); };
-  if(window.__vtShowIntro===false){ const skip=document.getElementById('vt-intro'); if(skip) skip.remove(); document.documentElement.classList.remove('vt-lock'); return; }
-  { const root=document.getElementById('vt-intro'); if(root){ root.querySelectorAll('source[data-srcset]').forEach(e=>{ e.srcset=e.dataset.srcset; e.removeAttribute('data-srcset'); }); root.querySelectorAll('img[data-src]').forEach(e=>{ e.src=e.dataset.src; e.removeAttribute('data-src'); }); } }
+  // footer "Replay the intro" link can call this on any visit
+  window.vtReplayIntro=()=>{ try{ localStorage.removeItem('vt-intro-seen'); }catch(_){} location.href='/?intro'; };
   const cv=document.getElementById('vt-intro'); if(!cv) return;
+  // return visit (decided by the inline <head> script): remove the intro before anything else happens
+  if(window.__vtShowIntro===false){ cv.remove(); document.documentElement.classList.remove('vt-lock'); window.__vtIntroDone=true; return; }
+  // first visit or ?intro: give the clouds their real addresses (the head script has already started downloading them)
+  cv.querySelectorAll('source[data-srcset]').forEach(s=>{ s.srcset=s.dataset.srcset; s.removeAttribute('data-srcset'); });
+  cv.querySelectorAll('img[data-src]').forEach(i=>{ i.src=i.dataset.src; i.removeAttribute('data-src'); });
   const html=document.documentElement; html.classList.add('vt-lock'); try{ history.scrollRestoration='manual'; }catch(_){}
   scrollTo(0,0);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, phone=innerWidth<700;
@@ -116,6 +122,7 @@
     timers.push(setTimeout(()=>cv.remove(),2600));
     timers.push(setTimeout(()=>{ window.__vtIntroDone=true; dispatchEvent(new Event('vt-intro-done')); },3700)); };
   function open(tx){ if(cv.classList.contains('vt-lit')) return; cv.classList.add('vt-lit');
+    try{ localStorage.setItem('vt-intro-seen','1'); }catch(_){}     // only once they have actually tapped
     dispatchEvent(new Event('vt-intro-tap'));                       // synchronous: a music player can call audio.play() here
     const W=innerWidth, H=innerHeight, x=Math.min(W*.6,Math.max(W*.4,tx??W/2)), y=H*.38;
     if(reduce){ part(); return; }

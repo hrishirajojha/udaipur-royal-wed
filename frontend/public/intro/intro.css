@@ -1,5 +1,6 @@
 /* Vihaan & Tara intro: real sunset clouds cover the screen; one tap launches three firework shells
    that blow the clouds apart. Everything is scoped to #vt-intro so it cannot clash with the site. */
+html.vt-skip #vt-intro{display:none!important}
 html.vt-lock, html.vt-lock body{overflow:hidden!important;overscroll-behavior:none;touch-action:none}
 #vt-intro{position:fixed;inset:0;z-index:2147483000;overflow:hidden;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;
   background:radial-gradient(38% 30% at 50% 47%,#fff3cf 0%,#ffd27e 22%,#f6a06a 48%,#d07a8a 72%,#9a6a9e 100%);

@@ -19,24 +19,19 @@
         <meta name="twitter:title" content="Vihaan &amp; Tara · 12-14 Feb 2027 · Udaipur" />
         <meta name="twitter:description" content="You're invited to three days of colour, music and celebration by the lake." />
         <meta name="twitter:image" content="%REACT_APP_BACKEND_URL%/og/og-image.jpg" />
-        <script>(function () {
-            var force = /[?&]intro(=|&|$)/.test(location.search), show = true, d = document.documentElement;
-            try { show = force || localStorage.getItem("vt-intro-seen") !== "1"; } catch (e) { show = true; }
-            window.__vtShowIntro = show;
-            var pre = function (href, media, prio) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = href; l.media = media; l.setAttribute("fetchpriority", prio); document.head.appendChild(l); };
-            if (show) {
-                ["far-left", "far-right", "near-left", "near-right"].forEach(function (n) { pre("/intro/" + n + "-m.webp", "(max-width: 699px)", "high"); });
-                ["far-left", "far-right", "near-left", "near-right"].forEach(function (n) { pre("/intro/" + n + ".webp", "(min-width: 700px)", "high"); });
-                addEventListener("vt-intro-tap", function () { window.__vtIntroTapped = true; try { localStorage.setItem("vt-intro-seen", "1"); } catch (e) {} });
-            } else {
-                d.classList.add("vt-skip");
-                window.__vtIntroDone = true;
-            }
-            // Strip tile 1 (~7KB on phone) sits under the clouds like the opening sky: high priority either way.
-            pre("/strip/m/strip-01.webp", "(max-width: 699px)", "high");
-            pre("/strip/strip-01.webp", "(min-width: 700px)", "high");
-        })();</script>
-        <link rel="stylesheet" href="/intro/intro.css">
+<script>
+/* decides before anything loads whether this visit shows the intro; only then are the cloud images fetched */
+(function(){var show=true;try{show=new URLSearchParams(location.search).has('intro')||!localStorage.getItem('vt-intro-seen');}catch(e){show=true;}
+window.__vtShowIntro=show;
+if(!show){document.documentElement.className+=' vt-skip';window.__vtIntroDone=true;return;}
+var M='(max-width: 699px)',D='(min-width: 700px)';
+['far-left','far-right','near-left','near-right'].forEach(function(n){[[n+'-m',M],[n,D]].forEach(function(a){
+var l=document.createElement('link');l.rel='preload';l.as='image';l.href='/intro/'+a[0]+'.webp';l.media=a[1];l.setAttribute('fetchpriority','high');document.head.appendChild(l);});});})();
+</script>
+<link rel="stylesheet" href="/intro/intro.css">
+        <script>if (window.__vtShowIntro) addEventListener("vt-intro-tap", function () { window.__vtIntroTapped = true; try { localStorage.setItem("vt-intro-seen", "1"); } catch (e) {} });</script>
+        <link rel="preload" as="image" href="/strip/m/strip-01.webp" type="image/webp" media="(max-width: 699px)" fetchpriority="high" />
+        <link rel="preload" as="image" href="/strip/strip-01.webp" type="image/webp" media="(min-width: 700px)" fetchpriority="high" />
         <script>
             (function () {
                 try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
@@ -49,7 +44,7 @@
                 window.__butter = b;
                 if (b) document.documentElement.classList.add("is-butter");
                 // The live sky (lanterns + the fireworks engine) is only fetched for the full page.
-                else document.write('<script defer src="/boot-sky.js?v=r12b"><\/script><script defer id="fw-script" src="/vendor/fireworks.js?v=06757828bb"><\/script>');
+                else document.write('<script defer src="/boot-sky.js?v=r12c"><\/script><script defer id="fw-script" src="/vendor/fireworks.js?v=06757828bb"><\/script>');
             })();
         </script>
         <link rel="preload" href="/fonts/cormorant-garamond-italic-300.woff2" as="font" type="font/woff2" crossorigin />
@@ -67,7 +62,15 @@
 @font-face { font-family: 'Pinyon Amp'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/pinyon-script-amp.woff2') format('woff2'); unicode-range: U+0026; }
 @font-face { font-family: 'Cormorant Fallback'; font-style: normal; src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('Times'); size-adjust: 96.2%; ascent-override: 96.1%; descent-override: 29.8%; line-gap-override: 0%; }
 @font-face { font-family: 'Cormorant Fallback'; font-style: italic; src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'), local('Liberation Serif Italic'), local('Times Italic'); size-adjust: 87.4%; ascent-override: 105.7%; descent-override: 32.8%; line-gap-override: 0%; }
-            html.vt-skip #vt-intro { display: none; }
+            /* Cloud intro: the same geometry intro.js place() sets, so a paint before the script runs never shifts. */
+            #vt-intro { --vt-b: max(104vh, 78vw); --vt-h: 100vh; }
+            @supports (height: 100svh) { #vt-intro { --vt-b: max(104svh, 78vw); --vt-h: 100svh; } }
+            #vt-intro .vt-bank[data-layer] { width: var(--vt-b); height: var(--vt-b); top: calc((var(--vt-h) - var(--vt-b)) / 2); }
+            #vt-intro .vt-bank[data-layer="far-l"] { left: calc(50vw - var(--vt-b) * 0.62); }
+            #vt-intro .vt-bank[data-layer="far-r"] { left: calc(50vw - var(--vt-b) * 0.31); }
+            #vt-intro .vt-bank[data-layer^="near"] { width: calc(var(--vt-b) * 1.12); height: calc(var(--vt-b) * 1.12); }
+            #vt-intro .vt-bank[data-layer="near-l"] { left: calc(50vw - var(--vt-b) * 0.6944); top: calc((var(--vt-h) - var(--vt-b) * 1.12) / 2 + var(--vt-h) * 0.07); }
+            #vt-intro .vt-bank[data-layer="near-r"] { left: calc(50vw - var(--vt-b) * 0.4704); top: calc((var(--vt-h) - var(--vt-b) * 1.12) / 2 - var(--vt-h) * 0.05); }
         </style>
         <style>
             html, body { background: #0B1230; margin: 0; }
@@ -86,22 +89,22 @@
     </head>
     <body>
         <div id="vt-intro" role="button" tabindex="0" aria-label="Light a firework to open the invitation">
-          <div class="vt-sun"></div>
-          <div class="vt-bank vt-l vt-far vt-flip" data-layer="far-l"><picture><source media="(min-width: 700px)" data-srcset="/intro/far-left.webp"><img data-src="/intro/far-left-m.webp" alt="" draggable="false" fetchpriority="high" decoding="async"></picture></div>
-          <div class="vt-bank vt-r vt-far" data-layer="far-r"><picture><source media="(min-width: 700px)" data-srcset="/intro/far-right.webp"><img data-src="/intro/far-right-m.webp" alt="" draggable="false" fetchpriority="high" decoding="async"></picture></div>
-          <div class="vt-bank vt-l vt-near" data-layer="near-l"><picture><source media="(min-width: 700px)" data-srcset="/intro/near-left.webp"><img data-src="/intro/near-left-m.webp" alt="" draggable="false" fetchpriority="high" decoding="async"></picture></div>
-          <div class="vt-bank vt-r vt-near" data-layer="near-r"><picture><source media="(min-width: 700px)" data-srcset="/intro/near-right.webp"><img data-src="/intro/near-right-m.webp" alt="" draggable="false" fetchpriority="high" decoding="async"></picture></div>
-          <div class="vt-flash"></div>
-          <div class="vt-halo"></div>
-          <div class="vt-words">
-            <div class="vt-tiny">You are invited</div>
-            <div class="vt-dear">Dear Guest</div>
-            <div class="vt-rule"></div>
-            <div class="vt-tiny">to the wedding of</div>
-          </div>
-          <div class="vt-hint"><span class="vt-tiny"><i></i>Tap to light up the sky<i></i></span></div>
-        </div>
-        <script src="/intro/intro.js"></script>
+  <div class="vt-sun"></div>
+  <div class="vt-bank vt-l vt-far vt-flip" data-layer="far-l"><picture><source media="(min-width: 700px)" data-srcset="/intro/far-left.webp"><img data-src="/intro/far-left-m.webp" alt="" draggable="false" fetchpriority="high" decoding="async"></picture></div>
+  <div class="vt-bank vt-r vt-far" data-layer="far-r"><picture><source media="(min-width: 700px)" data-srcset="/intro/far-right.webp"><img data-src="/intro/far-right-m.webp" alt="" draggable="false" fetchpriority="high" decoding="async"></picture></div>
+  <div class="vt-bank vt-l vt-near" data-layer="near-l"><picture><source media="(min-width: 700px)" data-srcset="/intro/near-left.webp"><img data-src="/intro/near-left-m.webp" alt="" draggable="false" fetchpriority="high" decoding="async"></picture></div>
+  <div class="vt-bank vt-r vt-near" data-layer="near-r"><picture><source media="(min-width: 700px)" data-srcset="/intro/near-right.webp"><img data-src="/intro/near-right-m.webp" alt="" draggable="false" fetchpriority="high" decoding="async"></picture></div>
+  <div class="vt-flash"></div>
+  <div class="vt-halo"></div>
+  <div class="vt-words">
+    <div class="vt-tiny">You are invited</div>
+    <div class="vt-dear">Dear Guest</div>
+    <div class="vt-rule"></div>
+    <div class="vt-tiny">to the wedding of</div>
+  </div>
+  <div class="vt-hint"><span class="vt-tiny"><i></i>Tap to light up the sky<i></i></span></div>
+</div>
+<script src="/intro/intro.js"></script>
         <noscript>You need to enable JavaScript to open this invitation.</noscript>
         <div id="boot-track"><div class="sky-stack"><section id="boot-sky" class="opening-sky" aria-label="Opening sky" data-testid="opening-sky"><div class="sky-drift"><picture><source media="(max-width: 699px)" srcset="/sky/sky-still-v6-828.webp 828w, /sky/sky-still-v6-1080.webp 1080w" sizes="100vw" /><source media="(orientation: portrait)" srcset="/sky/sky-phone.webp" /><img class="sky-layer sky-plate" src="/sky/sky-desktop-v5.webp" alt="" fetchpriority="high" data-testid="sky-plate" /></picture></div><canvas class="sky-layer" data-testid="lanterns-far"></canvas><canvas class="sky-layer sky-fw" aria-label="Fireworks. Tap the sky to launch one." data-testid="fireworks-canvas"></canvas><canvas class="sky-layer sky-fw-tap" aria-hidden="true" data-testid="fireworks-tap-canvas"></canvas><div class="sky-tip" data-testid="tap-sky-tip">Tap the sky</div></section></div></div>
         <div id="boot-strip-clip" aria-hidden="true"><div id="boot-strip" class="strip"></div></div>

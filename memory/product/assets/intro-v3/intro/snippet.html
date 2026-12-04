@@ -1,0 +1,32 @@
+<!-- 1) In public/index.html <head>, add these two as early as possible (before the other stylesheets and scripts): -->
+<script>
+/* decides before anything loads whether this visit shows the intro; only then are the cloud images fetched */
+(function(){var show=true;try{show=new URLSearchParams(location.search).has('intro')||!localStorage.getItem('vt-intro-seen');}catch(e){show=true;}
+window.__vtShowIntro=show;
+if(!show){document.documentElement.className+=' vt-skip';window.__vtIntroDone=true;return;}
+var M='(max-width: 699px)',D='(min-width: 700px)';
+['far-left','far-right','near-left','near-right'].forEach(function(n){[[n+'-m',M],[n,D]].forEach(function(a){
+var l=document.createElement('link');l.rel='preload';l.as='image';l.href='/intro/'+a[0]+'.webp';l.media=a[1];l.setAttribute('fetchpriority','high');document.head.appendChild(l);});});})();
+</script>
+<link rel="stylesheet" href="/intro/intro.css">
+
+
+<!-- 2) In public/index.html, as the very FIRST thing inside <body> (before #root and before #boot-sky).
+     The cloud images use data-src / data-srcset on purpose: the browser must not fetch them on return visits. -->
+<div id="vt-intro" role="button" tabindex="0" aria-label="Light a firework to open the invitation">
+  <div class="vt-sun"></div>
+  <div class="vt-bank vt-l vt-far vt-flip" data-layer="far-l"><picture><source media="(min-width: 700px)" data-srcset="/intro/far-left.webp"><img data-src="/intro/far-left-m.webp" alt="" draggable="false" fetchpriority="high" decoding="async"></picture></div>
+  <div class="vt-bank vt-r vt-far" data-layer="far-r"><picture><source media="(min-width: 700px)" data-srcset="/intro/far-right.webp"><img data-src="/intro/far-right-m.webp" alt="" draggable="false" fetchpriority="high" decoding="async"></picture></div>
+  <div class="vt-bank vt-l vt-near" data-layer="near-l"><picture><source media="(min-width: 700px)" data-srcset="/intro/near-left.webp"><img data-src="/intro/near-left-m.webp" alt="" draggable="false" fetchpriority="high" decoding="async"></picture></div>
+  <div class="vt-bank vt-r vt-near" data-layer="near-r"><picture><source media="(min-width: 700px)" data-srcset="/intro/near-right.webp"><img data-src="/intro/near-right-m.webp" alt="" draggable="false" fetchpriority="high" decoding="async"></picture></div>
+  <div class="vt-flash"></div>
+  <div class="vt-halo"></div>
+  <div class="vt-words">
+    <div class="vt-tiny">You are invited</div>
+    <div class="vt-dear">Dear Guest</div>
+    <div class="vt-rule"></div>
+    <div class="vt-tiny">to the wedding of</div>
+  </div>
+  <div class="vt-hint"><span class="vt-tiny"><i></i>Tap to light up the sky<i></i></span></div>
+</div>
+<script src="/intro/intro.js"></script>
