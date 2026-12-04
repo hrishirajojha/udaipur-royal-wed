@@ -1,0 +1,61 @@
+{
+ "tag": "1470x835@2-noshot",
+ "requests": [
+  "intro.css",
+  "intro.js",
+  "envelope@2x.webp",
+  "seal@2x.webp"
+ ],
+ "errors": [],
+ "intro": false,
+ "lock": false,
+ "done": true,
+ "canvases": 13,
+ "music": "Pause Kabira",
+ "playing": true,
+ "scrollY": 0,
+ "log": [
+  [
+   "glow",
+   -7
+  ],
+  [
+   "flaps",
+   643
+  ],
+  [
+   "away",
+   1349
+  ]
+ ],
+ "probe": [
+  [
+   "vt-intro-tap",
+   -9
+  ],
+  [
+   "class:vt-ready vt-lit",
+   -7
+  ],
+  [
+   "class:vt-ready vt-lit vt-open",
+   643
+  ],
+  [
+   "class:vt-ready vt-lit vt-open vt-away",
+   1349
+  ],
+  [
+   "vt-intro-unlock",
+   2650
+  ],
+  [
+   "class:vt-ready vt-lit vt-open vt-away vt-done",
+   2669
+  ],
+  [
+   "vt-intro-done",
+   5050
+  ]
+ ]
+}

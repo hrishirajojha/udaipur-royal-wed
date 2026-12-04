@@ -1,0 +1,68 @@
+{
+ "tag": "390x844@3-noimg",
+ "requests": [
+  "intro.css",
+  "intro.js",
+  "envelope-m.webp",
+  "seal-m.webp",
+  "envelope-m.webp",
+  "seal-m.webp"
+ ],
+ "errors": [
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "intro": false,
+ "lock": false,
+ "done": true,
+ "canvases": 0,
+ "music": "Pause Kabira",
+ "playing": true,
+ "scrollY": 0,
+ "log": [
+  [
+   "glow",
+   -9
+  ],
+  [
+   "flaps",
+   642
+  ],
+  [
+   "away",
+   1342
+  ]
+ ],
+ "probe": [
+  [
+   "vt-intro-tap",
+   -10
+  ],
+  [
+   "class:vt-ready vt-lit",
+   -9
+  ],
+  [
+   "class:vt-ready vt-lit vt-open",
+   642
+  ],
+  [
+   "class:vt-ready vt-lit vt-open vt-away",
+   1342
+  ],
+  [
+   "vt-intro-unlock",
+   2642
+  ],
+  [
+   "class:vt-ready vt-lit vt-open vt-away vt-done",
+   2653
+  ],
+  [
+   "vt-intro-done",
+   5042
+  ]
+ ]
+}

@@ -1,0 +1,5 @@
+Lighthouse mobile (simulated Slow 4G, 4x CPU), local production build served gzip, first visit, 3 runs:
+run 1: score 98, LCP 2252 ms, FCP 977 ms, TBT 65 ms, CLS 0, transfer 606 KB, LCP element div.vt-env > div.vt-flap > picture (envelope art)
+run 2: score 99, LCP 2253 ms, FCP 977 ms, TBT 64 ms, CLS 0, transfer 606 KB
+run 3: score 99, LCP 2254 ms, FCP 978 ms, TBT 63 ms, CLS 0, transfer 606 KB
+Previous intro (phase 4): LCP 2553-2703 ms, TBT ~63 ms, CLS 0, 1214 KB.

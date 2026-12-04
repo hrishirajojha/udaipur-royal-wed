@@ -20,15 +20,18 @@
         <meta name="twitter:description" content="You're invited to three days of colour, music and celebration by the lake." />
         <meta name="twitter:image" content="%REACT_APP_BACKEND_URL%/og/og-image.jpg" />
 <script>
-/* decides before anything loads whether this visit shows the intro; only then are the cloud images fetched */
+/* decides before anything loads whether this visit shows the intro; only then is the envelope art fetched */
 (function(){var show=true;try{show=new URLSearchParams(location.search).has('intro')||!localStorage.getItem('vt-intro-seen');}catch(e){show=true;}
 window.__vtShowIntro=show;
+window.vtReplayIntro=function(){try{localStorage.removeItem('vt-intro-seen');}catch(e){}location.href='/?intro';};
 if(!show){document.documentElement.className+=' vt-skip';window.__vtIntroDone=true;return;}
+document.documentElement.className+=' vt-lock';var h=document.head,c=document.createElement('link');c.rel='stylesheet';c.href='/intro/intro.css';c.setAttribute('blocking','render');h.appendChild(c);
+var j=document.createElement('link');j.rel='preload';j.as='script';j.href='/intro/intro.js';h.appendChild(j);
 var M='(max-width: 699px)',D='(min-width: 700px)';
-['far-left','far-right','near-left','near-right'].forEach(function(n){[[n+'-m',M],[n,D]].forEach(function(a){
-var l=document.createElement('link');l.rel='preload';l.as='image';l.href='/intro/'+a[0]+'.webp';l.media=a[1];l.setAttribute('fetchpriority','high');document.head.appendChild(l);});});})();
+[['envelope-m.webp',M],['seal-m.webp',M],['envelope.webp',D,'envelope@2x.webp'],['seal.webp',D,'seal@2x.webp']].forEach(function(a){
+var l=document.createElement('link');l.rel='preload';l.as='image';l.href='/intro/'+a[0];l.media=a[1];if(a[2])l.setAttribute('imagesrcset','/intro/'+a[0]+' 1x, /intro/'+a[2]+' 2x');l.setAttribute('fetchpriority','high');document.head.appendChild(l);});})();
 </script>
-<link rel="stylesheet" href="/intro/intro.css">
+<style>html.vt-skip #vt-intro{display:none!important}#vt-intro{position:fixed;inset:0;z-index:2147483000;background:#efe7d8 url(data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAADQBgCdASowABsAPtFYoEyoJaMiNVgMAQAaCWMAwvmLr7ySIJwMxZnm+SR5fKZq9aLUfSQCXmMSR1zeCumPnAAA/u4mL8Ivr/5M/8dSrxp757jeEqsdkVIdbv1ruHAEQ/Gc0HHpXVAtYSU4OKDakv3TJVbjzn9Q5zklm2cyGoCAWHovakYHEjQ9BL5mBH5snGtcggcf1/Ne2ougFx7LFZgryBX41tk8OazsOuWX0YICm3dpAwGL+LfzIQIAAA==) 50% 50%/cover no-repeat}@media (max-width:699px){#vt-intro{background-image:url(data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAABQBgCdASobADAAPtFYoEyoJSMiNVgMAQAaCWUAyRGMla+dNQ63uptIzhEbLvQn+v/91mgFs1GjzBWSQAD+8oM75WsJKtFP7X6dxWQzX4RjRH+m5mvaJUg/kk3IBmWmSwSqyaqymOJ2BO4LVSPABoD62oNa2cvxuz8+mteB/+UxHRrQhZynupE+GgWnWWj+nSgTjjgeRvINRcYx1bbe45YMMvWrcy5DRSZ2f1vTDFHAx9TBUbleFKhdlIAAAA==)}}#vt-intro>*{visibility:hidden}</style>
         <script>if (window.__vtShowIntro) addEventListener("vt-intro-tap", function () { window.__vtIntroTapped = true; try { localStorage.setItem("vt-intro-seen", "1"); } catch (e) {} });</script>
         <link rel="preload" as="image" href="/strip/m/strip-01.webp" type="image/webp" media="(max-width: 699px)" fetchpriority="high" />
         <link rel="preload" as="image" href="/strip/strip-01.webp" type="image/webp" media="(min-width: 700px)" fetchpriority="high" />
@@ -62,15 +65,6 @@ var l=document.createElement('link');l.rel='preload';l.as='image';l.href='/intro
 @font-face { font-family: 'Pinyon Amp'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/pinyon-script-amp.woff2') format('woff2'); unicode-range: U+0026; }
 @font-face { font-family: 'Cormorant Fallback'; font-style: normal; src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('Times'); size-adjust: 96.2%; ascent-override: 96.1%; descent-override: 29.8%; line-gap-override: 0%; }
 @font-face { font-family: 'Cormorant Fallback'; font-style: italic; src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'), local('Liberation Serif Italic'), local('Times Italic'); size-adjust: 87.4%; ascent-override: 105.7%; descent-override: 32.8%; line-gap-override: 0%; }
-            /* Cloud intro: the same geometry intro.js place() sets, so a paint before the script runs never shifts. */
-            #vt-intro { --vt-b: max(104vh, 78vw); --vt-h: 100vh; }
-            @supports (height: 100svh) { #vt-intro { --vt-b: max(104svh, 78vw); --vt-h: 100svh; } }
-            #vt-intro .vt-bank[data-layer] { width: var(--vt-b); height: var(--vt-b); top: calc((var(--vt-h) - var(--vt-b)) / 2); }
-            #vt-intro .vt-bank[data-layer="far-l"] { left: calc(50vw - var(--vt-b) * 0.62); }
-            #vt-intro .vt-bank[data-layer="far-r"] { left: calc(50vw - var(--vt-b) * 0.31); }
-            #vt-intro .vt-bank[data-layer^="near"] { width: calc(var(--vt-b) * 1.12); height: calc(var(--vt-b) * 1.12); }
-            #vt-intro .vt-bank[data-layer="near-l"] { left: calc(50vw - var(--vt-b) * 0.6944); top: calc((var(--vt-h) - var(--vt-b) * 1.12) / 2 + var(--vt-h) * 0.07); }
-            #vt-intro .vt-bank[data-layer="near-r"] { left: calc(50vw - var(--vt-b) * 0.4704); top: calc((var(--vt-h) - var(--vt-b) * 1.12) / 2 - var(--vt-h) * 0.05); }
         </style>
         <style>
             html, body { background: #0B1230; margin: 0; }
@@ -88,24 +82,25 @@ var l=document.createElement('link');l.rel='preload';l.as='image';l.href='/intro
         <script defer src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
     </head>
     <body>
-        <div id="vt-intro" role="button" tabindex="0" aria-label="Light a firework to open the invitation">
-  <div class="vt-sun"></div>
-  <div class="vt-bank vt-l vt-far vt-flip" data-layer="far-l"><picture><source media="(min-width: 700px)" data-srcset="/intro/far-left.webp"><img data-src="/intro/far-left-m.webp" alt="" draggable="false" fetchpriority="high" decoding="async"></picture></div>
-  <div class="vt-bank vt-r vt-far" data-layer="far-r"><picture><source media="(min-width: 700px)" data-srcset="/intro/far-right.webp"><img data-src="/intro/far-right-m.webp" alt="" draggable="false" fetchpriority="high" decoding="async"></picture></div>
-  <div class="vt-bank vt-l vt-near" data-layer="near-l"><picture><source media="(min-width: 700px)" data-srcset="/intro/near-left.webp"><img data-src="/intro/near-left-m.webp" alt="" draggable="false" fetchpriority="high" decoding="async"></picture></div>
-  <div class="vt-bank vt-r vt-near" data-layer="near-r"><picture><source media="(min-width: 700px)" data-srcset="/intro/near-right.webp"><img data-src="/intro/near-right-m.webp" alt="" draggable="false" fetchpriority="high" decoding="async"></picture></div>
-  <video class="vt-real" muted playsinline preload="none" disablepictureinpicture style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;pointer-events:none;opacity:0;z-index:4"></video>
-  <div class="vt-flash"></div>
-  <div class="vt-halo"></div>
+        <div id="vt-intro" role="button" tabindex="0" aria-label="Tap the seal to open the invitation">
+  <div class="vt-env">
+    <div class="vt-pocket"></div>
+    <div class="vt-flap vt-left"><picture><source media="(min-width: 700px)" data-srcset="/intro/envelope.webp 1x, /intro/envelope@2x.webp 2x"><img data-src="/intro/envelope-m.webp" alt="" draggable="false"></picture></div>
+    <div class="vt-flap vt-right"><picture><source media="(min-width: 700px)" data-srcset="/intro/envelope.webp 1x, /intro/envelope@2x.webp 2x"><img data-src="/intro/envelope-m.webp" alt="" draggable="false"></picture></div>
+    <div class="vt-flap vt-bottom"><picture><source media="(min-width: 700px)" data-srcset="/intro/envelope.webp 1x, /intro/envelope@2x.webp 2x"><img data-src="/intro/envelope-m.webp" alt="" draggable="false"></picture></div>
+    <div class="vt-flap vt-top"><picture><source media="(min-width: 700px)" data-srcset="/intro/envelope.webp 1x, /intro/envelope@2x.webp 2x"><img data-src="/intro/envelope-m.webp" alt="" draggable="false"></picture></div>
+    <svg class="vt-seams vt-d" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="vt-sg-vt-d" gradientUnits="userSpaceOnUse" cx="50" cy="52" r="58"><stop offset="0" stop-color="#fff4cf"/><stop offset=".35" stop-color="#ffd987" stop-opacity=".85"/><stop offset="1" stop-color="#f0c060" stop-opacity="0"/></radialGradient></defs><g fill="none" stroke="url(#vt-sg-vt-d)" vector-effect="non-scaling-stroke" stroke-linecap="round"><g stroke-width="14" opacity=".16"><line vector-effect="non-scaling-stroke" x1="0" y1="0" x2="40.5" y2="49.5"/><line vector-effect="non-scaling-stroke" x1="100" y1="0" x2="59.5" y2="49.5"/><line vector-effect="non-scaling-stroke" x1="0" y1="100" x2="41" y2="54"/><line vector-effect="non-scaling-stroke" x1="100" y1="100" x2="59" y2="54"/></g><g stroke-width="5" opacity=".4"><line vector-effect="non-scaling-stroke" x1="0" y1="0" x2="40.5" y2="49.5"/><line vector-effect="non-scaling-stroke" x1="100" y1="0" x2="59.5" y2="49.5"/><line vector-effect="non-scaling-stroke" x1="0" y1="100" x2="41" y2="54"/><line vector-effect="non-scaling-stroke" x1="100" y1="100" x2="59" y2="54"/></g><g stroke-width="1.6"><line vector-effect="non-scaling-stroke" x1="0" y1="0" x2="40.5" y2="49.5"/><line vector-effect="non-scaling-stroke" x1="100" y1="0" x2="59.5" y2="49.5"/><line vector-effect="non-scaling-stroke" x1="0" y1="100" x2="41" y2="54"/><line vector-effect="non-scaling-stroke" x1="100" y1="100" x2="59" y2="54"/></g></g></svg>
+    <svg class="vt-seams vt-m" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="vt-sg-vt-m" gradientUnits="userSpaceOnUse" cx="50" cy="50" r="58"><stop offset="0" stop-color="#fff4cf"/><stop offset=".35" stop-color="#ffd987" stop-opacity=".85"/><stop offset="1" stop-color="#f0c060" stop-opacity="0"/></radialGradient></defs><g fill="none" stroke="url(#vt-sg-vt-m)" vector-effect="non-scaling-stroke" stroke-linecap="round"><g stroke-width="14" opacity=".16"><line vector-effect="non-scaling-stroke" x1="9" y1="0" x2="47" y2="40"/><line vector-effect="non-scaling-stroke" x1="91" y1="0" x2="53" y2="40"/><line vector-effect="non-scaling-stroke" x1="9" y1="100" x2="47" y2="60"/><line vector-effect="non-scaling-stroke" x1="91" y1="100" x2="53" y2="60"/></g><g stroke-width="5" opacity=".4"><line vector-effect="non-scaling-stroke" x1="9" y1="0" x2="47" y2="40"/><line vector-effect="non-scaling-stroke" x1="91" y1="0" x2="53" y2="40"/><line vector-effect="non-scaling-stroke" x1="9" y1="100" x2="47" y2="60"/><line vector-effect="non-scaling-stroke" x1="91" y1="100" x2="53" y2="60"/></g><g stroke-width="1.6"><line vector-effect="non-scaling-stroke" x1="9" y1="0" x2="47" y2="40"/><line vector-effect="non-scaling-stroke" x1="91" y1="0" x2="53" y2="40"/><line vector-effect="non-scaling-stroke" x1="9" y1="100" x2="47" y2="60"/><line vector-effect="non-scaling-stroke" x1="91" y1="100" x2="53" y2="60"/></g></g></svg>
+    <div class="vt-glow"></div>
+    <div class="vt-seal"><div class="vt-wax"></div><picture><source media="(min-width: 700px)" data-srcset="/intro/seal.webp 1x, /intro/seal@2x.webp 2x"><img data-src="/intro/seal-m.webp" alt="" draggable="false"></picture><div class="vt-mono" aria-hidden="true">V<span class="vt-amp">&amp;</span>T</div></div>
+  </div>
   <div class="vt-words">
     <div class="vt-tiny">You are invited</div>
     <div class="vt-dear">Dear Guest</div>
-    <div class="vt-rule"></div>
-    <div class="vt-tiny">to the wedding of</div>
   </div>
-  <div class="vt-hint"><span class="vt-tiny"><i></i>Tap to light up the sky<i></i></span></div>
+  <div class="vt-hint"><span class="vt-tiny"><i></i>Tap the seal to open<i></i></span></div>
 </div>
-<script src="/intro/intro.js"></script>
+<script>(function(){var e=document.getElementById('vt-intro');if(!window.__vtShowIntro){if(e)e.remove();return;}var s=document.createElement('script');s.src='/intro/intro.js';document.body.appendChild(s);})();</script>
         <noscript>You need to enable JavaScript to open this invitation.</noscript>
         <div id="boot-track"><div class="sky-stack"><section id="boot-sky" class="opening-sky" aria-label="Opening sky" data-testid="opening-sky"><div class="sky-drift"><picture><source media="(max-width: 699px)" srcset="/sky/sky-still-v6-828.webp 828w, /sky/sky-still-v6-1080.webp 1080w" sizes="100vw" /><source media="(orientation: portrait)" srcset="/sky/sky-phone.webp" /><img class="sky-layer sky-plate" src="/sky/sky-desktop-v5.webp" srcset="/sky/sky-desktop-v5.webp 1920w, /sky/sky-desktop-v5@2x.webp 3840w" sizes="100vw" alt="" fetchpriority="high" data-testid="sky-plate" /></picture></div><canvas class="sky-layer" data-testid="lanterns-far"></canvas><canvas class="sky-layer sky-fw" aria-label="Fireworks. Tap the sky to launch one." data-testid="fireworks-canvas"></canvas><canvas class="sky-layer sky-fw-tap" aria-hidden="true" data-testid="fireworks-tap-canvas"></canvas><div class="sky-tip" data-testid="tap-sky-tip">Tap the sky</div></section></div></div>
         <div id="boot-strip-clip" aria-hidden="true"><div id="boot-strip" class="strip"></div></div>

@@ -1,0 +1,18 @@
+{
+ "desktop": {
+  "section_top": null,
+  "scrollY": 10143,
+  "lock": false,
+  "scroll_before_tap": 0,
+  "errors": [],
+  "return_visit_scrollY_same_hash": 10143
+ },
+ "phone": {
+  "section_top": null,
+  "scrollY": 6428,
+  "lock": false,
+  "scroll_before_tap": 0,
+  "errors": [],
+  "return_visit_scrollY_same_hash": 6428
+ }
+}

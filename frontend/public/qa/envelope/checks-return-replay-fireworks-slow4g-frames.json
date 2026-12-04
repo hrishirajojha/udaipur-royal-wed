@@ -1,0 +1,67 @@
+{
+ "return_visit": {
+  "phone": {
+   "intro": false,
+   "lock": false,
+   "skip": true,
+   "done": true,
+   "scrollY": 0,
+   "intro_requests": [],
+   "envelope_art_requests": []
+  },
+  "desktop": {
+   "intro": false,
+   "lock": false,
+   "skip": true,
+   "done": true,
+   "scrollY": 0,
+   "intro_requests": [],
+   "envelope_art_requests": []
+  }
+ },
+ "replay_pill": {
+  "url": "/?intro",
+  "intro": true,
+  "lock": true,
+  "errors": []
+ },
+ "site_fireworks": {
+  "done_ms_after_tap": 5038,
+  "first_spark_ms_after_tap": 5199,
+  "sparks_before_done": 0
+ },
+ "slow4g_envelope_visible_ms": [
+  {
+   "first_paint": 1724,
+   "styled": 1311,
+   "full_art": 2265
+  },
+  {
+   "first_paint": 1716,
+   "styled": 1302,
+   "full_art": 2259
+  },
+  {
+   "first_paint": 1712,
+   "styled": 1300,
+   "full_art": 2259
+  }
+ ],
+ "phone_frames_4x": {
+  "cpu": 4,
+  "frames": 173,
+  "fps": 57.7,
+  "pct_frames_over_25ms": 2.9,
+  "pct_frames_over_16.7ms": 2.9,
+  "worst_ms": 50,
+  "long_tasks_ms": [
+   51
+  ],
+  "after_intro": {
+   "canvases": 0,
+   "raf_calls_1s": 0,
+   "intro": false
+  },
+  "errors": []
+ }
+}

@@ -70,3 +70,10 @@ A cinematic royal wedding invitation (12–14 Feb 2027, Udaipur). It opens on a 
 - /intro/fireworks{,-m}.{mp4,webm}: 1.69 MB / 572 KB mp4. The clip loads after all four clouds and never on return visits. If not ready at tap, the canvas fireworks run unchanged.
 - The clip is synced with requestVideoFrameCallback, plus timeupdate and a rAF poll as fallbacks. A stall guard parts the clouds at BURST2+0.9 s. The video is lifted to <body> at tap so the screen blend reaches the page.
 - QA gallery: /qa/intro-real/. Real-iPhone inline check is still human-only.
+
+## Dec 2026 — Phase 5: envelope + wax seal intro (replaces clouds/fireworks)
+- Ivory embossed envelope art (fal Nano Banana Pro, 9:16 and 16:9 4K) cut into 4 flaps with clip-path; gold wax seal (Nano Banana Pro + Bria cutout); "V & T" set in Cormorant/Pinyon.
+- Tap: vt-intro-tap, then golden glow and light along the seams, flaps lift (650 ms), envelope fades and grows away (1350 ms). Unlock +1300 ms and done +3700 ms after the envelope starts leaving.
+- intro.css/js and the art load only on intro visits (head script). Return visits: 0 intro requests. Inline 280-byte preview envelope for first paint.
+- Fallback: CSS ivory envelope and CSS seal. Reduced motion: 0.45 s crossfade.
+- Open: early desktop tap (<~2 s after load) can miss the music (player not mounted yet). Full-resolution art takes 2.26 s on phone Slow 4G (preview at 1.71 s).
