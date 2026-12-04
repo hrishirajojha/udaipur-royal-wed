@@ -301,25 +301,6 @@
     }
 }
 
-/* Automatic fireworks draw on a canvas that starts just below the date pill (names top + names box + 20px gap + pill + 16px).
-   Its smoke twin shares the class; !important beats the engine's inline inset. The top edge fades so sparks never look cut. */
-.opening-sky {
-    --fw-top: calc(env(safe-area-inset-top, 0px) + 9svh + 1.12 * clamp(56px, 15vw, 120px) + 20px + 38px + 16px);
-}
-
-.opening-sky .sky-layer.sky-fw {
-    top: var(--fw-top) !important;
-    height: calc(100% - var(--fw-top)) !important;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 72px);
-    mask-image: linear-gradient(180deg, transparent 0, #000 72px);
-}
-
-@media (min-width: 700px) {
-    .opening-sky {
-        --fw-top: calc(env(safe-area-inset-top, 0px) + 12svh + 1.12 * clamp(56px, 15vw, 120px) + 20px + 38px + 16px);
-    }
-}
-
 /* The boot shell already played the names' entrance; the app's copy must not fade them in a second time. */
 .invite .gate-names {
     animation: none;

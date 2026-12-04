@@ -51,7 +51,7 @@
   }
 
   var hero = document.getElementById("boot-sky");
-  var B = (window.__bootSky = { fwMinY: 0.36, fwMaxY: 0.5, liteFw: { maxParticles: 600, trailScale: 0.7, maxDpr: 1, smoke: false, glow: false, interval: [1300, 2600], openingSalvo: 2 }, hero: hero, lanternSprite: lanternSprite, engine: null, swarms: [], firstMove: 0, firstRocket: 0, onTap: null, firstTapDone: false, gyro: null, visible: true, opacity: 1, react: false });
+  var B = (window.__bootSky = { fwMinY: 0.14, fwMaxY: 0.48, liteFw: { maxParticles: 600, trailScale: 0.7, maxDpr: 1, smoke: false, glow: false, interval: [1300, 2600], openingSalvo: 2 }, hero: hero, lanternSprite: lanternSprite, engine: null, swarms: [], firstMove: 0, firstRocket: 0, onTap: null, firstTapDone: false, gyro: null, visible: true, opacity: 1, react: false });
   if (!hero) return;
   var stack = hero.parentNode;
 
@@ -103,7 +103,7 @@
   B.farN = far.n;
   if (B.lite) {
     B.swarms = [swarm(cv[0], [far], 0, 1)];
-  } else B.swarms = [swarm(cv[0], [far], 0.6, 1.5)];
+  } else B.swarms = [swarm(cv[0], [far], 0, 2)];
   if (!B.visible) B.swarms.forEach(function (sw) { sw.pause(); });
 
   function mountFireworks() {
@@ -112,13 +112,12 @@
       hero.dataset.taps = String(Number(hero.dataset.taps || 0) + 1);
       (B.onTap || bootFirstTap)(e);
     };
-    // Two instances of the same engine: automatic bursts on a canvas that starts below the date pill
-    // (sparks can never reach the names), guest taps on a full-height canvas (taps still launch anywhere).
+    // Two instances of the same engine on full-cover canvases: automatic bursts (kept below the title by the engine), guest taps.
     var RF = window.RoyalFireworks, lite = B.lite ? B.liteFw : {};
     // The automatic bursts wait for the cloud intro: mounted paused (its opening salvo moves to the intro's end).
-    var auto = RF.mount(cv[1], Object.assign({ interactive: false, minY: B.fwMinY, maxY: B.fwMaxY, titleBottom: 0 }, lite, { openingSalvo: 0 }));
+    var auto = RF.mount(cv[1], Object.assign({ interactive: false, minY: B.fwMinY, maxY: B.fwMaxY, titleBottom: 0.34, maxDpr: 2 }, lite, { openingSalvo: 0 }));
     auto.pause();
-    var tap = RF.mount(cv[2], Object.assign({ smoke: false }, lite, { autoplay: false, tapTarget: hero, onTap: onTap }));
+    var tap = RF.mount(cv[2], Object.assign({ smoke: false, maxDpr: 2 }, lite, { autoplay: false, tapTarget: hero, onTap: onTap }));
     tap.play();
     B.introDone = !!window.__vtIntroDone || !document.getElementById("vt-intro");
     B.engine = { auto: auto, tap: tap, launch: tap.launch, salvo: auto.salvo,
