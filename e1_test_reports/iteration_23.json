@@ -1,0 +1,6 @@
+{"passed":3,"failed":0,"bugs":[],"action_items":[{"type":"note","detail":"WebKit/iOS real playback remains human-verified (spec deviation)."}],"retest_needed":false,
+"checks":[
+{"criterion":"JRN-281 cloud sync","name":"p9-real-bursts-blended-sync","lane":"browser","status":"passed","evidence":"3 runs each. BURST phone 0.29/0.58, desktop 0/0.29. Phone nudge ct 0.2976/0.2987/0.2917 (+8/+9/+2ms), part 0.5658/0.5803/0.5780 (-14/0/-2ms). Desktop DPR2 nudge ct 0/0/0 (0ms), part 0.2777/0.2813/0.2861 (-12/-9/-4ms). All within 60ms (iteration 22 had +108/+113ms). Video in BODY, blend screen, playing."},
+{"criterion":"JRN-284 slow-4G fallback regression","name":"p9-slow4g-canvas-fallback","lane":"browser","status":"passed","evidence":"readyState 0 at tap -> log 'canvas', 12220 fx draws, lock removed, 0 videos left, 0 app errors."},
+{"criterion":"JRN-285 hand-off + health regression","name":"p9-handoff-health","lane":"browser","status":"passed","evidence":"Preview URL. Desktop scrollY 300, unlocked, 0 sky draws before done. Phone scrollY 600, 0 canvases, 0 rAF in 2s. 0 console errors (only localhost HMR ws noise elsewhere)."}
+]}
