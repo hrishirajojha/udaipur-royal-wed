@@ -1,0 +1,110 @@
+{
+ "player_visible_controls": [
+  "[data-testid=player-play-button]"
+ ],
+ "player_tap_box": {
+  "x": 327,
+  "y": 782,
+  "width": 44,
+  "height": 44
+ },
+ "audio_after_tap": {
+  "paused": false,
+  "t": 1.41,
+  "src": "kabira-encore.mp3"
+ },
+ "media_session": {
+  "state": "playing",
+  "title": "Kabira (Encore)",
+  "artwork": 1
+ },
+ "save_dates_box": {
+  "x": 81,
+  "y": 398,
+  "width": 228,
+  "height": 48
+ },
+ "save_dates": {
+  "file": "vihaan-tara-celebrations.ics"
+ },
+ "whatsapp-share-button_box": {
+  "x": 57,
+  "y": 458,
+  "width": 276,
+  "height": 48
+ },
+ "whatsapp-share-button": [
+  "https://wa.me/?text=Vihaan%20%26%20Tara%20%C2%B7%20Fri%2012%20%E2%80%93%20Sun%2014%20February%202027%20%C2%B7%20Udaipur%2C%20Rajasthan%0Ahttp%3A%2F%2Flocalhost%"
+ ],
+ "share_native_visible": 0,
+ "navigator_share": "undefined",
+ "jumps": {
+  "jump-to-haldi": {
+   "hash": "#haldi",
+   "top": -0.0
+  },
+  "jump-to-mehendi": {
+   "hash": "#mehendi",
+   "top": -0.0
+  },
+  "jump-to-sangeet": {
+   "hash": "#sangeet",
+   "top": -0.0
+  },
+  "jump-to-wedding": {
+   "hash": "#wedding",
+   "top": -0.0
+  },
+  "jump-to-reception": {
+   "hash": "#reception",
+   "top": -0.0
+  }
+ },
+ "wish": {
+  "len": 80,
+  "max": 80,
+  "counter": "80/80",
+  "focused": true,
+  "fontSize": "18px",
+  "viewportScale": 1
+ },
+ "share_card": {
+  "share-card": true,
+  "share-card-image": true,
+  "share-whatsapp-button": true,
+  "share-download-button": true,
+  "share-native-button": false
+ },
+ "finale_whatsapp_popup": [
+  "https://wa.me/?text=You%27re%20invited%20to%20Vihaan%20%26%20Tara%27s%20wedding%20celebrations%3A%20http%3A%2F%2Flocalhost%3A3010%2F%3Fguest%3DPriya"
+ ],
+ "replay": {
+  "url": "/?intro",
+  "intro": true
+ },
+ "focus_order": [
+  "peacock",
+  "save-dates-button",
+  "whatsapp-share-button",
+  "jump-to-haldi",
+  "jump-to-mehendi",
+  "jump-to-sangeet",
+  "jump-to-wedding",
+  "jump-to-reception",
+  "event-card-haldi",
+  "event-card-mehendi",
+  "event-card-sangeet",
+  "event-card-wedding",
+  "event-card-reception",
+  "sangeet-dhol-button",
+  "share-download-button",
+  "share-whatsapp-button",
+  "footer-chapters-haldi",
+  "footer-chapters-mehendi",
+  "footer-chapters-sangeet",
+  "footer-chapters-wedding",
+  "footer-chapters-reception",
+  "footer-replay-intro"
+ ],
+ "errors": []
+}

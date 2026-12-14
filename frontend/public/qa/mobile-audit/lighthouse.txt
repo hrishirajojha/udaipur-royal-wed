@@ -1,0 +1,12 @@
+Lighthouse mobile (simulated Slow 4G + 4x CPU), local production build, Chromium.
+First visit (envelope intro shows), 3 runs:
+  1: score 98, LCP 2254 ms, FCP 923 ms, TBT 77 ms, CLS 0, 611 KB. LCP element: div.vt-env > div.vt-flap > picture > img (envelope-m.webp)
+  2: score 99, LCP 2252 ms, FCP 976 ms, TBT 44 ms, CLS 0, 611 KB
+  3: score 98, LCP 2253 ms, FCP 977 ms, TBT 44 ms, CLS 0, 611 KB
+  LCP subparts (run 2): TTFB 3 ms, load delay 14 ms, load 9 ms, render delay 55 ms (on the simulated timeline, the render-blocking main.css (24 KB, ~300 ms) and intro.css are on the path).
+Return visit (same profile, intro flag set, HTTP cache warm), 3 runs:
+  1: LCP 1058 ms, TBT 100 ms, CLS 0
+  2: LCP 1059 ms, TBT 71 ms, CLS 0
+  3: LCP 1058 ms, TBT 64 ms, CLS 0. LCP element: #boot-strip > picture.strip-pic > img.strip-tile (strip-01)
+Biggest first-visit transfers: ap.emergent.sh/static/array.js 134 KB, envelope-m.webp 70 KB, main.js 60 KB, ap.emergent.sh surveys.js 52 KB, sky-still-v6-828.webp 38 KB, seal-m.webp 25 KB.
+Unused JS ~143 KB (array.js 79 KB, surveys.js 41 KB, main.js 23 KB). Unused CSS ~12 KB of 24 KB main.css. Legacy JS 9 KB (web-vitals-with-attribution.js).

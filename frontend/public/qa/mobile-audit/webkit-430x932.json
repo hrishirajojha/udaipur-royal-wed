@@ -1,0 +1,70 @@
+{
+ "cls": 0,
+ "shifts": [],
+ "bytes": 464,
+ "mode": "butter",
+ "canvases": 0,
+ "tag": "webkit-430x932",
+ "errors": [],
+ "overflow": {},
+ "dom": {
+  "doc": {
+   "scrollW": 430,
+   "innerW": 430,
+   "height": 10735
+  },
+  "taps": {
+   "total": 24,
+   "under44": [
+    "LABEL 344x17"
+   ],
+   "closePairs": [
+    "jump-to-haldi / jump-to-wedding gap 0px",
+    "jump-to-mehendi / jump-to-wedding gap 0px",
+    "jump-to-mehendi / jump-to-reception gap 0px",
+    "jump-to-sangeet / jump-to-reception gap 0px",
+    "footer-chapters-mehendi / footer-chapters-sangeet gap 8px",
+    "footer-chapters-wedding / footer-chapters-reception gap 8px",
+    "footer-chapters-wedding / footer-replay-intro gap 4px",
+    "footer-chapters-reception / footer-replay-intro gap 4px"
+   ],
+   "unlabeled": []
+  },
+  "fonts": {
+   "min": 14,
+   "lt12": [],
+   "lt12n": 0,
+   "lt14": [],
+   "lt14n": 0,
+   "lt16body": [
+    "14px \"Fri 12 \u2013 Sun 14 February 2027Aravali P\""
+   ]
+  },
+  "contrast": [],
+  "contrastN": 0,
+  "lineChars": {
+   "n": 0,
+   "max": 0,
+   "over75": 0
+  },
+  "inputs": [
+   {
+    "n": "wish-input",
+    "type": "text",
+    "fs": 18,
+    "maxlength": 80,
+    "inputmode": "",
+    "autocomplete": "",
+    "enterkeyhint": null
+   }
+  ]
+ },
+ "addressBar": {
+  "doc_height_delta": -309,
+  "content_top_delta": [
+   -7,
+   -7,
+   -7
+  ]
+ }
+}

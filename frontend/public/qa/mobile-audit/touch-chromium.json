@@ -1,0 +1,101 @@
+{
+ "player_visible_controls": [
+  "[data-testid=player-play-button]"
+ ],
+ "player_tap_box": {
+  "x": 327,
+  "y": 782,
+  "width": 44,
+  "height": 44
+ },
+ "audio_after_tap": {
+  "paused": false,
+  "t": 1.31,
+  "src": "kabira-encore.mp3"
+ },
+ "media_session": {
+  "state": "playing",
+  "title": "Kabira (Encore)",
+  "artwork": 1
+ },
+ "save_dates_box": {
+  "x": 81,
+  "y": 398,
+  "width": 229,
+  "height": 48
+ },
+ "save_dates": {
+  "file": "vihaan-tara-celebrations.ics"
+ },
+ "whatsapp-share-button_box": {
+  "x": 57,
+  "y": 458,
+  "width": 276,
+  "height": 48
+ },
+ "whatsapp-share-button": [
+  ""
+ ],
+ "share-whatsapp-button": "Locator.scroll_into_view_if_needed: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-testid=share-what",
+ "share_native_visible": 0,
+ "navigator_share": "undefined",
+ "jumps": {
+  "jump-to-haldi": {
+   "hash": "#haldi",
+   "top": 0
+  },
+  "jump-to-mehendi": {
+   "hash": "#mehendi",
+   "top": 0
+  },
+  "jump-to-sangeet": {
+   "hash": "#sangeet",
+   "top": 0
+  },
+  "jump-to-wedding": {
+   "hash": "#wedding",
+   "top": 0
+  },
+  "jump-to-reception": {
+   "hash": "#reception",
+   "top": 0
+  }
+ },
+ "wish": {
+  "len": 80,
+  "max": 80,
+  "counter": "80/80",
+  "focused": true,
+  "fontSize": "18px",
+  "viewportScale": 1
+ },
+ "replay": {
+  "url": "/?intro",
+  "intro": true
+ },
+ "focus_order": [
+  "peacock",
+  "save-dates-button",
+  "whatsapp-share-button",
+  "jump-to-haldi",
+  "jump-to-mehendi",
+  "jump-to-sangeet",
+  "jump-to-wedding",
+  "jump-to-reception",
+  "event-card-haldi",
+  "event-card-mehendi",
+  "event-card-sangeet",
+  "event-card-wedding",
+  "event-card-reception",
+  "sangeet-dhol-button",
+  "wish-input [no visible focus?]",
+  "release-lantern-button",
+  "footer-chapters-haldi",
+  "footer-chapters-mehendi",
+  "footer-chapters-sangeet",
+  "footer-chapters-wedding",
+  "footer-chapters-reception",
+  "footer-replay-intro"
+ ],
+ "errors": []
+}

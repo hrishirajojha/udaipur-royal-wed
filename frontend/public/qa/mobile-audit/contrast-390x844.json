@@ -1,0 +1,36 @@
+{
+ "viewport": "390x844",
+ "texts_checked": 59,
+ "below_threshold": [
+  {
+   "text": "Vihaan & Tara",
+   "scrollY": 2277,
+   "fs": 58.5,
+   "median_ratio": 2.77,
+   "p10_ratio": 2.77,
+   "need": 3,
+   "alpha": 0,
+   "shadow": false
+  },
+  {
+   "text": "Your wish",
+   "scrollY": 9108,
+   "fs": 14,
+   "median_ratio": 4.47,
+   "p10_ratio": 4.39,
+   "need": 4.5,
+   "alpha": 1,
+   "shadow": false
+  },
+  {
+   "text": "0/80",
+   "scrollY": 9108,
+   "fs": 14,
+   "median_ratio": 3.22,
+   "p10_ratio": 3.22,
+   "need": 4.5,
+   "alpha": 1,
+   "shadow": false
+  }
+ ]
+}
