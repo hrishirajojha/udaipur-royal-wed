@@ -434,6 +434,12 @@ html.lenis body {
     }
 }
 
+@media (max-width: 360px) {
+    .cd-label {
+        letter-spacing: 0.1em;
+    }
+}
+
 @media (min-width: 700px) and (min-height: 500px), (min-width: 700px) and (pointer: fine), (min-width: 700px) and (pointer: none) {
     .cd-unit {
         width: 80px;

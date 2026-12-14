@@ -1,0 +1,46 @@
+{
+ "320x640": {
+  "dates_pill": {
+   "fontSize": "15px",
+   "letterSpacing": "2.25px",
+   "pillW": 292,
+   "textW": 238,
+   "lines": 1,
+   "fits": true,
+   "pillRight": 307
+  },
+  "hours": {
+   "leftRoom": 5,
+   "rightRoom": 5,
+   "letterSpacing": "1.4px"
+  },
+  "disc_walk_samples": 17,
+  "disc_over_button_count": 0,
+  "disc_hidden_count": 12,
+  "page_end_disc_visible": "visible",
+  "overflow": false,
+  "errors": []
+ },
+ "390x844": {
+  "dates_pill": {
+   "fontSize": "15px",
+   "letterSpacing": "2.25px",
+   "pillW": 296,
+   "textW": 238,
+   "lines": 1,
+   "fits": true,
+   "pillRight": 344
+  },
+  "hours": {
+   "leftRoom": 2,
+   "rightRoom": 2,
+   "letterSpacing": "2.52px"
+  },
+  "disc_walk_samples": 17,
+  "disc_over_button_count": 0,
+  "disc_hidden_count": 12,
+  "page_end_disc_visible": "visible",
+  "overflow": false,
+  "errors": []
+ }
+}

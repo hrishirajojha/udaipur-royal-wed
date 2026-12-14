@@ -128,6 +128,23 @@ export const NowPlaying = ({ apiRef }) => {
     return () => window.removeEventListener("scroll", on);
   }, [corner, minimise]);
 
+  // Phones: the corner disc steps aside while a button or link passes beneath it.
+  const [dodge, setDodge] = useState(false);
+  useEffect(() => {
+    if (!window.matchMedia(PHONE_MQ).matches || !corner || !miniRef.current) return undefined;
+    const under = new Set();
+    const io = new IntersectionObserver(
+      (entries) => {
+        const left = miniRef.current.getBoundingClientRect().left - 6;
+        entries.forEach((e) => (e.isIntersecting && e.boundingClientRect.right > left ? under.add(e.target) : under.delete(e.target)));
+        setDodge(under.size > 0);
+      },
+      { rootMargin: `-${Math.max(0, window.innerHeight - 96)}px 0px 0px 0px` },
+    );
+    document.querySelectorAll("button, a[href], input, textarea").forEach((el) => !el.closest(".np") && io.observe(el));
+    return () => io.disconnect();
+  }, [corner]);
+
   // A tap outside the corner pill closes it again.
   useEffect(() => {
     if (!open || !corner) return undefined;
@@ -189,7 +206,7 @@ export const NowPlaying = ({ apiRef }) => {
           <button
             type="button"
             ref={miniRef}
-            className={`np-mini${first ? "" : " is-pulse"}`}
+            className={`np-mini${first ? "" : " is-pulse"}${dodge && !open ? " is-dodge" : ""}`}
             onClick={() => setOpen(true)}
             aria-label="Open player"
             aria-expanded={open}

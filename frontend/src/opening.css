@@ -278,8 +278,8 @@
     justify-content: center;
     width: 298px;
     height: 36px;
-    font: 500 14px / 1 var(--f-label);
-    letter-spacing: 0.2em;
+    font: 500 15px / 1 var(--f-label);
+    letter-spacing: 0.15em;
     text-align: center;
     overflow: hidden;
 }

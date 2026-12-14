@@ -280,6 +280,13 @@
     transition: transform 0.2s ease, opacity 0.15s ease, visibility 0s linear 0.2s;
 }
 
+.np-mini.is-dodge {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(24px) scale(0.6);
+    transition: transform 0.2s ease, opacity 0.15s ease, visibility 0s linear 0.2s;
+}
+
 .np-mini.is-pulse {
     animation: np-pulse 1.6s ease-in-out 0.8s 1;
 }
