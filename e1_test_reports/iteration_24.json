@@ -1,0 +1,31 @@
+{
+  "iteration": 24,
+  "phase": "6",
+  "passed": 8,
+  "failed": 1,
+  "retest_needed": true,
+  "bugs": [
+    {
+      "severity": "medium",
+      "criterion": "JRN-327 320px dates line >=15px",
+      "title": "Dates line is 14px on all phones below 700px wide, including 320px",
+      "evidence": "In the 320x640 browser check, the computed font-size of [data-testid=dates-line] was 14px. It failed the same way on rerun. scrollWidth was 320, so there is no overflow. The cause is in opening.css: `.dates-line{font:500 14px/1 var(--f-label)}`. 15px is only set inside the @media (min-width:700px) block. This is a frontend-only problem: the static site renders fine and the calendar API returns 200."
+    }
+  ],
+  "action_items": [
+    {"type": "human_verification", "detail": "Real iPhone checks are still needed: the calendar opening, the notch, and the address bar (listed in spec_deviations)."},
+    {"type": "note", "detail": "The phone image total is 1,950,458 bytes against the 2.0MB budget, which leaves little headroom. The largest file is palace.webp at 145KB."},
+    {"type": "note", "detail": "Only one share link was found: the wa.me link. It was clean: the root origin, with no guest= and no #. The native share button was not present or did not fire in headless mode."}
+  ],
+  "checks": [
+    {"criterion": "JRN-326 calendar.ics", "name": "test_tscheck_calendar.py", "lane": "backend", "status": "passed", "evidence": "GET /api/calendar.ics returned 200 text/calendar; charset=utf-8 with TZID:Asia/Kolkata and VEVENTs. The ingress preview URL also returned 200 text/calendar."},
+    {"criterion": "Envelope intro first visit 390 + desktop", "name": "p6-envelope-first-visit-tap", "lane": "browser", "status": "passed", "evidence": "Dear Guest and the tap prompt were present. 'YOU ARE INVITED' was absent. There were no cloud or clip requests. After the tap: #vt-intro removed, __vtIntroDone true, vt-lock removed, scroll worked, the player showed Pause. On phone 0 fireworks canvases; on desktop 1."},
+    {"criterion": "Envelope return/forced/blocked/replay/reduced-motion/images blocked", "name": "p6-envelope-return-forced-replay", "lane": "browser", "status": "passed", "evidence": "Reload after the tap: 0 #vt-intro, 0 /intro/ requests, no lock, scrollY 0. The footer replay went to /?intro and showed the envelope. Blocked localStorage + ?intro completed with no page errors. Reduced motion and blocked images both completed."},
+    {"criterion": "JRN-320 sideways phone", "name": "p6-sideways-phone-static", "lane": "browser", "status": "passed", "evidence": "844x390 touch: 0 canvases, 0 rAF calls, scrollWidth 844 equals innerWidth 844."},
+    {"criterion": "JRN-321 share link", "name": "p6-share-link-clean", "lane": "browser", "status": "passed", "evidence": "From /?guest=Priya#sangeet the share link was wa.me/?text=...http://localhost:3000/ with no guest= and no #."},
+    {"criterion": "JRN-322 phone images", "name": "p6-phone-image-budget", "lane": "browser", "status": "passed", "evidence": "39 images, total 1,950,458 bytes, none over 200KB. The largest was palace.webp at 144,872 bytes."},
+    {"criterion": "JRN-323/324 wish + keyboard", "name": "p6-wish-limit-keyboard-focus", "lane": "browser", "status": "passed", "evidence": "Input stopped at 80 characters and showed '80 characters max · 80/80'. Counter contrast was 7.48:1 (rgb(99,74,90) on the ivory arch). Focus showed a solid 2px outline. In tab order the player is at index 14, before the footer at 18."},
+    {"criterion": "JRN-325/327 tablet compact player + 320px", "name": "p6-tablet-and-320", "lane": "browser", "status": "failed", "evidence": "768x1024: the compact pill was 92x24 with the mini button visible, so the tablet part passes. 320px: dates-line font-size was 14px against the required >=15px; there was no overflow (scrollWidth 320)."},
+    {"criterion": "JRN-329 desktop unchanged", "name": "p6-desktop-1470-unchanged", "lane": "browser", "status": "passed", "evidence": "1470x835: __vtIntroDone was false before the tap. The fireworks canvas drew pixels after the intro. The page scrolled to the finale. 0 console errors, ignoring the dev websocket."}
+  ]
+}

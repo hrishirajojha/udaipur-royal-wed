@@ -1,0 +1,27 @@
+{
+  "summary": "Phase 6 mobile fixes tested on the preview URL with Chromium (browser-use-chromium) and Playwright emulation. All 9 requested checks pass. (1) Butter mode: on phone 390x844, 320x640 and touch landscape 844x390 and 932x430, window.__butter is true, html.is-butter is set, there are 0 canvases and no Lenis, and scrollWidth equals clientWidth at both the top and the bottom of the page. Landscape pages scroll to the end (scrollY 8077 and 7754). Tablet 768x1024 with touch uses full mode (__butter false, 13 canvases), and the player is the 56px corner disc; the large card is hidden. Desktop 1470x835 uses full mode and Lenis, shows the large 460x120 now-playing card on the first screen, the fireworks canvas had lit pixels in 40 of 40 samples, and there were no console errors. (2) On /?guest=Priya#sangeet, both whatsapp-share-button and share-whatsapp-button (after releasing a wish) open wa.me with '<origin>/' only: no ?guest and no #hash. (3) A full phone scroll loaded 39 images, 1918 KB in total, none over 200 KB (largest: palace.webp 141 KB). (5) The label reads 'Your wish'. The counter shows '79/80' at 79 characters and '80 characters max · 80/80' at 80, and the input stops at 80. Pixel-sampled contrast on the parchment card: label 6.0:1 and counter 5.6:1. (6) The invitation venue line is 15px uppercase at 320, 360 and 390, wraps as 'Aravali Palace ·' / 'Udaipur, Rajasthan', and does not overflow. At 430 and in landscape it fits on one line. (7) Keyboard Tab: wish-input has a 2px gold outline (184,145,58), release-lantern-button 3px gold, and save-dates and the player disc 2px amber-gold, all :focus-visible. player-mini-button comes before wish-input and before all footer links. (9) The backend serves GET and HEAD /api/calendar.ics as 200 text/calendar; charset=utf-8, with 5 VEVENTs, and the path is listed in openapi.json with both get and head. With an iPhone UA, tapping Save the dates sends a GET navigation to /api/calendar.ics (200 text/calendar). Without iOS it downloads blob 'vihaan-tara-celebrations.ics'. (11) On a first visit the intro text is 'V & T / Dear Guest / Tap the seal to open', and 'You are invited' appears nowhere in the HTML. Tapping the seal removes the intro and unlocks the page; vt-intro-seen is set to 1, the page has 0 canvases and it scrolls.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Phone 320x640, invitation actions", "issues": ["The fixed corner player disc (56px, bottom-right) covers the end of the 'SHARE ON WHATSAPP' button text ('WHATSA…') when that button scrolls under it. This is expected for a fixed disc, but a little bottom padding or margin on .inv-actions in butter mode would help."]},
+      {"screen": "Phone 320, countdown arches", "issues": ["'HOURS' nearly touches the edges of its arch at 320px (cosmetic)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_calendar_ics.py", "/app/backend/tests/test_invite_static_meta.py", "/app/test_reports/pytest/pytest_results_iter7.xml", "/app/tests/mobile_phase6_test.py", "/app/tests/mobile_phase6_results.json"],
+  "action_items": [
+    "Optional: add a little bottom padding near the corner disc on narrow phones so it does not cover the end of the Share on WhatsApp button at 320px."
+  ],
+  "critical_code_review_comments": [
+    "index.html butter detection also turns on for hardwareConcurrency<=4 or deviceMemory<=4. This is intended (low-end), but it means some 4-core tablets and laptops get the still page too, not only phones. Worth knowing for 'tablets unchanged'.",
+    "ics.js saveDates on iOS does a HEAD first and then sets location.href, so it costs one extra round trip. The fallback to the blob download on error is correct.",
+    "Desktop Tab order: the large first-screen card's play button is not the first stop. The player comes after the page content (peacock, save-dates, …), and while tabbing it is the corner mini button. This meets 'before the footer' but is late for keyboard users who want the music."
+  ],
+  "updated_files": ["/app/backend/tests/test_calendar_ics.py", "/app/tests/mobile_phase6_test.py"],
+  "success_rate": {"backend": "100% (5/5 pytest)", "frontend": "100% of the requested checks; 2 cosmetic notes"},
+  "seed_data_creation": "none (wishes are stored only in the browser)",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run `python /app/tests/mobile_phase6_test.py [phone land844 land932 phone320 meta tablet desktop share sharedesk focus ics intro]` (uses /usr/local/bin/browser-use-chromium). Check wish label and counter contrast by sampling screenshot pixels: the card has a background image, so the computed backgroundColor walk lands on the body indigo and gives a false 2.3:1. The venue line is [data-testid=invitation-venue] (the gate dates-line pill is a separate element, 14px on phones). Chromium treats the iOS calendar navigation as a download, so page.url stays on '/'; check the GET response instead."
+}

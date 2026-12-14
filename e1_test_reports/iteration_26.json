@@ -1,0 +1,9 @@
+{"passed":5,"failed":0,"retest_needed":false,"bugs":[],
+"action_items":[{"type":"note","severity":"low","detail":"Legacy check p3-phone-butter-cpu4x asserts 0 rAF calls DURING scroll (got 37, from the new scroll-driven disc hit-test). Phase-6 criterion only forbids a continuous rAF loop at idle; the new check p6c-phone-smooth-after-dodge measures that and shows idle rAF=0. The legacy assertion is now stricter than the spec."},{"type":"note","severity":"low","detail":"p6b-disc-dodges-buttons covers widths 320 and 390. 360 is not sampled in the persisted check. p6b-countdown-hours-arch-320 covers 320 and 390 (the label positions are identical at both)."}],
+"checks":[
+{"criterion":"Regression (backend calendar)","name":"test_tscheck_calendar.py","lane":"backend","status":"passed","evidence":"1 passed"},
+{"criterion":"Player disc never covers tappable elements","name":"p6b-disc-dodges-buttons","lane":"browser","status":"passed","evidence":"320: 7/7 dodges, bad=[]; 390: 4/4 dodges, bad=[]; end op=1 pe=auto; play works (paused=false)"},
+{"criterion":"HOURS arch fit","name":"p6b-countdown-hours-arch-320","lane":"browser","status":"passed","evidence":"hours left 4.5 / right 3.5 (>=3); days/mins/secs 10.5-13"},
+{"criterion":"Phone smoothness after dodge change","name":"p6c-phone-smooth-after-dodge","lane":"browser","status":"passed","evidence":"390x844 4x CPU: 287 frames, 1 over budget (0.35%), longtasks 0, idle rAF 0, canvases 0"},
+{"criterion":"Regression: envelope intro, disc play/pause, console","name":"p6-envelope-first-visit-tap","lane":"browser","status":"passed","evidence":"390: tap ok, done=true lock=false, pause=1, errs=[]; only console noise is the dev-server ws://localhost:443/ws HMR error"}
+]}

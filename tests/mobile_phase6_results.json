@@ -1,0 +1,57 @@
+{
+ "focus": {
+  "order": [
+   "peacock",
+   "save-dates-button",
+   "whatsapp-share-button",
+   "jump-to-haldi",
+   "jump-to-mehendi",
+   "jump-to-sangeet",
+   "jump-to-wedding",
+   "jump-to-reception",
+   "event-card-haldi",
+   "event-card-mehendi",
+   "event-card-sangeet",
+   "event-card-wedding",
+   "event-card-reception",
+   "sangeet-dhol-button",
+   "player-mini-button",
+   "wish-input",
+   "release-lantern-button",
+   "footer-chapters-haldi",
+   "footer-chapters-mehendi",
+   "footer-chapters-sangeet",
+   "footer-chapters-wedding",
+   "footer-chapters-reception",
+   "footer-replay-intro",
+   "footer-emergent-link"
+  ],
+  "wish": [
+   {
+    "id": "save-dates-button",
+    "outline": "solid 2px rgb(242, 169, 59)",
+    "shadow": "none",
+    "fv": true
+   },
+   {
+    "id": "player-mini-button",
+    "outline": "solid 2px rgb(242, 169, 59)",
+    "shadow": "rgb(194, 64, 111) 3px 3px 0px 0px",
+    "fv": true
+   },
+   {
+    "id": "wish-input",
+    "outline": "solid 2px rgb(184, 145, 58)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "fv": true
+   },
+   {
+    "id": "release-lantern-button",
+    "outline": "solid 3px rgb(184, 145, 58)",
+    "shadow": "rgba(232, 137, 43, 0.45) 0px 8px 24px 0px, rgba(160, 100, 20",
+    "fv": true
+   }
+  ],
+  "errs": []
+ }
+}
