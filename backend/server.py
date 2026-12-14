@@ -1,6 +1,6 @@
 import asyncio
 from contextlib import suppress
-from fastapi import FastAPI, APIRouter, Query
+from fastapi import FastAPI, APIRouter, Query, Response
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -98,6 +98,36 @@ async def get_status_checks(limit: int = Query(20, ge=1, le=100)):
     return status_checks
 
 # Include the router in the main app
+# Same calendar as the invitation's ics.js (Asia/Kolkata), served from a URL so iPhones open it straight in Calendar.
+CAL_EVENTS = [
+    ("haldi", "Haldi", "20270212T110000", "20270212T130000"),
+    ("mehendi", "Mehendi", "20270212T160000", "20270212T190000"),
+    ("sangeet", "Sangeet", "20270213T193000", "20270213T233000"),
+    ("wedding", "Baraat & Wedding Ceremony", "20270214T173000", "20270214T203000"),
+    ("reception", "Reception", "20270214T210000", "20270215T010000"),
+]
+
+
+def _ics_escape(s: str) -> str:
+    return s.replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;")
+
+
+@api_router.api_route("/calendar.ics", methods=["GET", "HEAD"], response_class=Response, responses={200: {"content": {"text/calendar": {}}}})
+async def calendar_ics():
+    tz = "Asia/Kolkata"
+    now = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    loc = _ics_escape("Aravali Palace (fictional), Udaipur, Rajasthan")
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Vihaan & Tara//Invitation//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+             "BEGIN:VTIMEZONE", f"TZID:{tz}", "BEGIN:STANDARD", "DTSTART:19700101T000000", "TZOFFSETFROM:+0530", "TZOFFSETTO:+0530",
+             "TZNAME:IST", "END:STANDARD", "END:VTIMEZONE"]
+    for uid, name, start, end in CAL_EVENTS:
+        lines += ["BEGIN:VEVENT", f"UID:{uid}-2027@vihaan-weds-tara", f"DTSTAMP:{now}", f"DTSTART;TZID={tz}:{start}", f"DTEND;TZID={tz}:{end}",
+                  f"SUMMARY:{_ics_escape(name + ' · Vihaan & Tara')}", f"LOCATION:{loc}", "END:VEVENT"]
+    lines += ["END:VCALENDAR", ""]
+    return Response("\r\n".join(lines), media_type="text/calendar; charset=utf-8",
+                    headers={"Content-Disposition": 'inline; filename="vihaan-tara-celebrations.ics"'})
+
+
 app.include_router(api_router)
 
 app.add_middleware(

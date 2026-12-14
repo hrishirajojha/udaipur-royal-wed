@@ -1,5 +1,5 @@
 // Strip geometry. Positions in the config are in tile units (1 = one tile height from the strip top).
-export const LAYOUT_QUERY = "(min-width: 900px) and (orientation: landscape)";
+export const LAYOUT_QUERY = "(min-width: 900px) and (orientation: landscape) and (min-height: 500px), (min-width: 900px) and (orientation: landscape) and (pointer: fine)";
 
 export const tileSrc = (cfg, n) => `${cfg.base}${cfg.file.replace("{n}", String(n).padStart(2, "0"))}`;
 

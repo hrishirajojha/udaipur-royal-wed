@@ -284,7 +284,7 @@
     overflow: hidden;
 }
 
-@media (min-width: 700px) {
+@media (min-width: 700px) and (min-height: 500px), (min-width: 700px) and (pointer: fine), (min-width: 700px) and (pointer: none) {
     .gate-top,
     .names-layer .gate-top {
         padding-top: calc(env(safe-area-inset-top, 0px) + 12vh);

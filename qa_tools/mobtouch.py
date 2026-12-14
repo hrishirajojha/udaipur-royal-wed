@@ -1,7 +1,7 @@
 import asyncio, json, os, sys
 from playwright.async_api import async_playwright
 URL = os.environ.get("U", "http://localhost:3010/")
-OUT = "/app/frontend/public/qa/mobile-audit"
+OUT = os.environ.get("OUT", "/app/frontend/public/qa/mobile-audit")
 ENGINE = sys.argv[1]
 
 async def tap(pg, sel):
@@ -28,7 +28,7 @@ async def main():
         ctx.on("page", lambda np: asyncio.ensure_future(onpage(np)))
         await ctx.route("https://wa.me/**", lambda rt: rt.fulfill(status=200, body="wa"))
         await ctx.route("https://api.whatsapp.com/**", lambda rt: rt.fulfill(status=200, body="wa"))
-        await pg.goto(URL + "?guest=Priya", wait_until="load"); await pg.wait_for_timeout(2500)
+        await pg.goto(URL + "?guest=Priya#sangeet", wait_until="load"); await pg.wait_for_timeout(2500)
         audio = "() => { const a = document.querySelector('audio'); return a ? { paused: a.paused, t: +a.currentTime.toFixed(2), src: (a.currentSrc || '').split('/').pop() } : null }"
         # player
         sel = "[data-testid=player-play-button], [data-testid=player-play-chip], [data-testid=player-mini-button]"

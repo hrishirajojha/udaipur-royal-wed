@@ -2,7 +2,7 @@ import asyncio, json, os, sys
 from playwright.async_api import async_playwright
 
 URL = os.environ.get("U", "http://localhost:3010/")
-OUT = "/app/frontend/public/qa/mobile-audit"; os.makedirs(OUT, exist_ok=True)
+OUT = os.environ.get("OUT", "/app/frontend/public/qa/mobile-audit"); os.makedirs(OUT, exist_ok=True)
 ENGINE, W, H, DPR = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4])
 TAG = f"{ENGINE}-{W}x{H}"
 

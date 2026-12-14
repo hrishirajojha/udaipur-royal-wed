@@ -1,7 +1,7 @@
 import asyncio, json, os, sys
 from playwright.async_api import async_playwright
 URL = os.environ.get("U", "http://localhost:3010/")
-OUT = "/app/frontend/public/qa/mobile-audit"
+OUT = os.environ.get("OUT", "/app/frontend/public/qa/mobile-audit")
 W, H = int(sys.argv[1]), int(sys.argv[2])
 
 async def main():

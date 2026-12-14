@@ -90,7 +90,7 @@ export const Invitation = ({ config, reduced, sectionRef, monoRef, damaskRef, ex
       <p className="inv-meta" data-testid="invitation-venue">
         {config.datesLine}
         <br />
-        {config.venue.short}
+        {config.venue.short.replace(", ", ",\u00a0")}
       </p>
       {extras}
       <p className="inv-hashtag" data-testid="hashtag">{config.hashtag}</p>

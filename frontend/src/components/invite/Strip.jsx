@@ -3,13 +3,13 @@ import { tileHeights, tileSrc } from "@/lib/strip";
 import { Glints } from "@/components/invite/Ornaments";
 import { Rangoli } from "@/components/invite/Rangoli";
 import { fairyLights, lightsBand } from "@/lib/fairylights";
-import { BUTTER } from "@/lib/device";
+import { BUTTER, PHONE_MQ } from "@/lib/device";
 import { useIntroHold } from "@/lib/intro";
 
 // Phones (<700px) always take the 828px-wide tiles, whatever their pixel ratio (REQ-468).
 const Tile = ({ cfg, i, h, onLoad, near }) => (
   <picture className="strip-pic">
-    <source media="(max-width: 699px)" srcSet={near ? tileSrc(cfg, i + 1).replace("/strip/", "/strip/m/") : undefined} />
+    <source media={PHONE_MQ} srcSet={near ? tileSrc(cfg, i + 1).replace("/strip/", "/strip/m/") : undefined} />
     <img
     className={i === 0 ? "strip-tile strip-tile-1" : "strip-tile"}
     src={near ? tileSrc(cfg, i + 1) : undefined}

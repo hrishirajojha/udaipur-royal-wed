@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { resumeDhol, suspendDhol } from "@/lib/dhol";
 import { ChapterFx } from "@/lib/chapterfx";
 import { addTask } from "@/lib/scheduler";
+import { PHONE_MQ } from "@/lib/device";
 
 gsap.registerPlugin(ScrollTrigger);
 // Phone URL-bar show/hide must not trigger a refresh (heights are svh-based and fixed).
@@ -20,7 +21,7 @@ const DEPTH = { back: 0.3, mid: 0.6, front: 1.2 };
 const PARALLAX = 0.08; // layer travel per unit of depth speed, as a share of the viewport height
 const FX = ["haldi", "mehendi", "wedding", "reception"];
 // Phones get the phone-sized art (heroes max 900px tall, backdrops 1080px wide), never the desktop files (REQ-468).
-const PHONE_ART = window.matchMedia("(max-width: 699px)").matches;
+const PHONE_ART = window.matchMedia(PHONE_MQ).matches;
 export const phoneSrc = (src) => (PHONE_ART && src.startsWith("/chapters/") ? src.replace(/^\/chapters\/(bg\/)?/, (m) => `${m}m/`) : src);
 
 // Falling confetti (rectangles and round dots only) while Sangeet is on screen.

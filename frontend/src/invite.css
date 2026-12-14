@@ -316,6 +316,15 @@
     color: var(--ivory);
 }
 
+/* phones: the dates/venue line one step larger, a little less tracking so it still fits at 320px */
+@media (max-width: 699px), (pointer: coarse) and (max-height: 499px) {
+    .inv-meta {
+        font-size: 15px;
+        letter-spacing: 0.12em;
+        text-wrap: balance;
+    }
+}
+
 .inv-hashtag {
     margin: 22px 0 0;
     font-family: var(--f-names);

@@ -27,21 +27,21 @@ window.vtReplayIntro=function(){try{localStorage.removeItem('vt-intro-seen');}ca
 if(!show){document.documentElement.className+=' vt-skip';window.__vtIntroDone=true;return;}
 document.documentElement.className+=' vt-lock';var h=document.head,c=document.createElement('link');c.rel='stylesheet';c.href='/intro/intro.css';c.setAttribute('blocking','render');h.appendChild(c);
 var j=document.createElement('link');j.rel='preload';j.as='script';j.href='/intro/intro.js';h.appendChild(j);
-var M='(max-width: 699px)',D='(min-width: 700px)';
-[['envelope-m.webp',M],['seal-m.webp',M],['envelope.webp',D,'envelope@2x.webp'],['seal.webp',D,'seal@2x.webp']].forEach(function(a){
+var M='(max-width: 699px)',L='(min-width: 700px) and (pointer: coarse) and (max-height: 499px)',D='(min-width: 700px) and (min-height: 500px), (min-width: 700px) and (pointer: fine), (min-width: 700px) and (pointer: none)';
+[['envelope-m.webp',M],['seal-m.webp',M],['envelope.webp',L],['seal.webp',L],['envelope.webp',D,'envelope@2x.webp'],['seal.webp',D,'seal@2x.webp']].forEach(function(a){
 var l=document.createElement('link');l.rel='preload';l.as='image';l.href='/intro/'+a[0];l.media=a[1];if(a[2])l.setAttribute('imagesrcset','/intro/'+a[0]+' 1x, /intro/'+a[2]+' 2x');l.setAttribute('fetchpriority','high');document.head.appendChild(l);});})();
 </script>
 <style>html.vt-skip #vt-intro{display:none!important}#vt-intro{position:fixed;inset:0;z-index:2147483000;background:#efe7d8 url(data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAADQBgCdASowABsAPtFYoEyoJaMiNVgMAQAaCWMAwvmLr7ySIJwMxZnm+SR5fKZq9aLUfSQCXmMSR1zeCumPnAAA/u4mL8Ivr/5M/8dSrxp757jeEqsdkVIdbv1ruHAEQ/Gc0HHpXVAtYSU4OKDakv3TJVbjzn9Q5zklm2cyGoCAWHovakYHEjQ9BL5mBH5snGtcggcf1/Ne2ougFx7LFZgryBX41tk8OazsOuWX0YICm3dpAwGL+LfzIQIAAA==) 50% 50%/cover no-repeat}@media (max-width:699px){#vt-intro{background-image:url(data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAABQBgCdASobADAAPtFYoEyoJSMiNVgMAQAaCWUAyRGMla+dNQ63uptIzhEbLvQn+v/91mgFs1GjzBWSQAD+8oM75WsJKtFP7X6dxWQzX4RjRH+m5mvaJUg/kk3IBmWmSwSqyaqymOJ2BO4LVSPABoD62oNa2cvxuz8+mteB/+UxHRrQhZynupE+GgWnWWj+nSgTjjgeRvINRcYx1bbe45YMMvWrcy5DRSZ2f1vTDFHAx9TBUbleFKhdlIAAAA==)}}#vt-intro>*{visibility:hidden}</style>
         <script>if (window.__vtShowIntro) addEventListener("vt-intro-tap", function () { window.__vtIntroTapped = true; try { localStorage.setItem("vt-intro-seen", "1"); } catch (e) {} });</script>
-        <link rel="preload" as="image" href="/strip/m/strip-01.webp" type="image/webp" media="(max-width: 699px)" fetchpriority="high" />
-        <link rel="preload" as="image" href="/strip/strip-01.webp" type="image/webp" media="(min-width: 700px)" fetchpriority="high" />
+        <link rel="preload" as="image" href="/strip/m/strip-01.webp" type="image/webp" media="(max-width: 699px), (pointer: coarse) and (max-height: 499px)" fetchpriority="high" />
+        <link rel="preload" as="image" href="/strip/strip-01.webp" type="image/webp" media="(min-width: 700px) and (min-height: 500px), (min-width: 700px) and (pointer: fine), (min-width: 700px) and (pointer: none)" fetchpriority="high" />
         <script>
             (function () {
                 try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
-                // "Butter": phones (<700px) and low-end devices get the still page (no canvases, no loops, native scroll).
+                // "Butter": phones (<700px, or touch phones held sideways) and low-end devices get the still page (no canvases, no loops, native scroll).
                 var n = navigator, c = n.connection || {}, q = location.search;
                 var low = (n.deviceMemory && n.deviceMemory <= 4) || (n.hardwareConcurrency && n.hardwareConcurrency <= 4) || c.saveData === true;
-                var b = matchMedia("(max-width: 699px)").matches || Boolean(low);
+                var b = matchMedia("(max-width: 699px), (pointer: coarse) and (max-height: 499px)").matches || Boolean(low);
                 if (/[?&]butter=1/.test(q)) b = true;
                 if (/[?&]butter=0/.test(q)) b = false;
                 window.__butter = b;
@@ -53,9 +53,9 @@ var l=document.createElement('link');l.rel='preload';l.as='image';l.href='/intro
         <link rel="preload" href="/fonts/cormorant-garamond-italic-300.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="preload" href="/fonts/cormorant-garamond-normal-500.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="preload" href="/fonts/pinyon-script-amp.woff2" as="font" type="font/woff2" crossorigin />
-        <link rel="preload" as="image" imagesrcset="/sky/sky-still-v6-828.webp 828w, /sky/sky-still-v6-1080.webp 1080w" imagesizes="100vw" type="image/webp" media="(max-width: 699px)" fetchpriority="high" />
+        <link rel="preload" as="image" imagesrcset="/sky/sky-still-v6-828.webp 828w, /sky/sky-still-v6-1080.webp 1080w" imagesizes="100vw" type="image/webp" media="(max-width: 699px), (pointer: coarse) and (max-height: 499px)" fetchpriority="high" />
         <link rel="preload" as="image" href="/sky/sky-phone.webp" type="image/webp" media="(min-width: 700px) and (orientation: portrait)" fetchpriority="high" />
-        <link rel="preload" as="image" href="/sky/sky-desktop-v5.webp" imagesrcset="/sky/sky-desktop-v5.webp 1920w, /sky/sky-desktop-v5@2x.webp 3840w" imagesizes="100vw" type="image/webp" media="(min-width: 700px) and (orientation: landscape)" fetchpriority="high" />
+        <link rel="preload" as="image" href="/sky/sky-desktop-v5.webp" imagesrcset="/sky/sky-desktop-v5.webp 1920w, /sky/sky-desktop-v5@2x.webp 3840w" imagesizes="100vw" type="image/webp" media="(min-width: 700px) and (orientation: landscape) and (min-height: 500px), (min-width: 700px) and (orientation: landscape) and (pointer: fine)" fetchpriority="high" />
         <style>
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url('/fonts/cormorant-garamond-italic-300.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/cormorant-garamond-normal-500.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -85,24 +85,23 @@ var l=document.createElement('link');l.rel='preload';l.as='image';l.href='/intro
         <div id="vt-intro" role="button" tabindex="0" aria-label="Tap the seal to open the invitation">
   <div class="vt-env">
     <div class="vt-pocket"></div>
-    <div class="vt-flap vt-left"><picture><source media="(min-width: 700px)" data-srcset="/intro/envelope.webp 1x, /intro/envelope@2x.webp 2x"><img data-src="/intro/envelope-m.webp" alt="" draggable="false"></picture></div>
-    <div class="vt-flap vt-right"><picture><source media="(min-width: 700px)" data-srcset="/intro/envelope.webp 1x, /intro/envelope@2x.webp 2x"><img data-src="/intro/envelope-m.webp" alt="" draggable="false"></picture></div>
-    <div class="vt-flap vt-bottom"><picture><source media="(min-width: 700px)" data-srcset="/intro/envelope.webp 1x, /intro/envelope@2x.webp 2x"><img data-src="/intro/envelope-m.webp" alt="" draggable="false"></picture></div>
-    <div class="vt-flap vt-top"><picture><source media="(min-width: 700px)" data-srcset="/intro/envelope.webp 1x, /intro/envelope@2x.webp 2x"><img data-src="/intro/envelope-m.webp" alt="" draggable="false"></picture></div>
+    <div class="vt-flap vt-left"><picture><source media="(min-width: 700px) and (pointer: coarse) and (max-height: 499px)" data-srcset="/intro/envelope.webp"><source media="(min-width: 700px)" data-srcset="/intro/envelope.webp 1x, /intro/envelope@2x.webp 2x"><img data-src="/intro/envelope-m.webp" alt="" draggable="false"></picture></div>
+    <div class="vt-flap vt-right"><picture><source media="(min-width: 700px) and (pointer: coarse) and (max-height: 499px)" data-srcset="/intro/envelope.webp"><source media="(min-width: 700px)" data-srcset="/intro/envelope.webp 1x, /intro/envelope@2x.webp 2x"><img data-src="/intro/envelope-m.webp" alt="" draggable="false"></picture></div>
+    <div class="vt-flap vt-bottom"><picture><source media="(min-width: 700px) and (pointer: coarse) and (max-height: 499px)" data-srcset="/intro/envelope.webp"><source media="(min-width: 700px)" data-srcset="/intro/envelope.webp 1x, /intro/envelope@2x.webp 2x"><img data-src="/intro/envelope-m.webp" alt="" draggable="false"></picture></div>
+    <div class="vt-flap vt-top"><picture><source media="(min-width: 700px) and (pointer: coarse) and (max-height: 499px)" data-srcset="/intro/envelope.webp"><source media="(min-width: 700px)" data-srcset="/intro/envelope.webp 1x, /intro/envelope@2x.webp 2x"><img data-src="/intro/envelope-m.webp" alt="" draggable="false"></picture></div>
     <svg class="vt-seams vt-d" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="vt-sg-vt-d" gradientUnits="userSpaceOnUse" cx="50" cy="52" r="58"><stop offset="0" stop-color="#fff4cf"/><stop offset=".35" stop-color="#ffd987" stop-opacity=".85"/><stop offset="1" stop-color="#f0c060" stop-opacity="0"/></radialGradient></defs><g fill="none" stroke="url(#vt-sg-vt-d)" vector-effect="non-scaling-stroke" stroke-linecap="round"><g stroke-width="14" opacity=".16"><line vector-effect="non-scaling-stroke" x1="0" y1="0" x2="40.5" y2="49.5"/><line vector-effect="non-scaling-stroke" x1="100" y1="0" x2="59.5" y2="49.5"/><line vector-effect="non-scaling-stroke" x1="0" y1="100" x2="41" y2="54"/><line vector-effect="non-scaling-stroke" x1="100" y1="100" x2="59" y2="54"/></g><g stroke-width="5" opacity=".4"><line vector-effect="non-scaling-stroke" x1="0" y1="0" x2="40.5" y2="49.5"/><line vector-effect="non-scaling-stroke" x1="100" y1="0" x2="59.5" y2="49.5"/><line vector-effect="non-scaling-stroke" x1="0" y1="100" x2="41" y2="54"/><line vector-effect="non-scaling-stroke" x1="100" y1="100" x2="59" y2="54"/></g><g stroke-width="1.6"><line vector-effect="non-scaling-stroke" x1="0" y1="0" x2="40.5" y2="49.5"/><line vector-effect="non-scaling-stroke" x1="100" y1="0" x2="59.5" y2="49.5"/><line vector-effect="non-scaling-stroke" x1="0" y1="100" x2="41" y2="54"/><line vector-effect="non-scaling-stroke" x1="100" y1="100" x2="59" y2="54"/></g></g></svg>
     <svg class="vt-seams vt-m" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="vt-sg-vt-m" gradientUnits="userSpaceOnUse" cx="50" cy="50" r="58"><stop offset="0" stop-color="#fff4cf"/><stop offset=".35" stop-color="#ffd987" stop-opacity=".85"/><stop offset="1" stop-color="#f0c060" stop-opacity="0"/></radialGradient></defs><g fill="none" stroke="url(#vt-sg-vt-m)" vector-effect="non-scaling-stroke" stroke-linecap="round"><g stroke-width="14" opacity=".16"><line vector-effect="non-scaling-stroke" x1="9" y1="0" x2="47" y2="40"/><line vector-effect="non-scaling-stroke" x1="91" y1="0" x2="53" y2="40"/><line vector-effect="non-scaling-stroke" x1="9" y1="100" x2="47" y2="60"/><line vector-effect="non-scaling-stroke" x1="91" y1="100" x2="53" y2="60"/></g><g stroke-width="5" opacity=".4"><line vector-effect="non-scaling-stroke" x1="9" y1="0" x2="47" y2="40"/><line vector-effect="non-scaling-stroke" x1="91" y1="0" x2="53" y2="40"/><line vector-effect="non-scaling-stroke" x1="9" y1="100" x2="47" y2="60"/><line vector-effect="non-scaling-stroke" x1="91" y1="100" x2="53" y2="60"/></g><g stroke-width="1.6"><line vector-effect="non-scaling-stroke" x1="9" y1="0" x2="47" y2="40"/><line vector-effect="non-scaling-stroke" x1="91" y1="0" x2="53" y2="40"/><line vector-effect="non-scaling-stroke" x1="9" y1="100" x2="47" y2="60"/><line vector-effect="non-scaling-stroke" x1="91" y1="100" x2="53" y2="60"/></g></g></svg>
     <div class="vt-glow"></div>
-    <div class="vt-seal"><div class="vt-wax"></div><picture><source media="(min-width: 700px)" data-srcset="/intro/seal.webp 1x, /intro/seal@2x.webp 2x"><img data-src="/intro/seal-m.webp" alt="" draggable="false"></picture><div class="vt-mono" aria-hidden="true">V<span class="vt-amp">&amp;</span>T</div></div>
+    <div class="vt-seal"><div class="vt-wax"></div><picture><source media="(min-width: 700px) and (pointer: coarse) and (max-height: 499px)" data-srcset="/intro/seal.webp"><source media="(min-width: 700px)" data-srcset="/intro/seal.webp 1x, /intro/seal@2x.webp 2x"><img data-src="/intro/seal-m.webp" alt="" draggable="false"></picture><div class="vt-mono" aria-hidden="true">V<span class="vt-amp">&amp;</span>T</div></div>
   </div>
   <div class="vt-words">
-    <div class="vt-tiny">You are invited</div>
     <div class="vt-dear">Dear Guest</div>
   </div>
   <div class="vt-hint"><span class="vt-tiny"><i></i>Tap the seal to open<i></i></span></div>
 </div>
 <script>(function(){var e=document.getElementById('vt-intro');if(!window.__vtShowIntro){if(e)e.remove();return;}var s=document.createElement('script');s.src='/intro/intro.js';document.body.appendChild(s);})();</script>
         <noscript>You need to enable JavaScript to open this invitation.</noscript>
-        <div id="boot-track"><div class="sky-stack"><section id="boot-sky" class="opening-sky" aria-label="Opening sky" data-testid="opening-sky"><div class="sky-drift"><picture><source media="(max-width: 699px)" srcset="/sky/sky-still-v6-828.webp 828w, /sky/sky-still-v6-1080.webp 1080w" sizes="100vw" /><source media="(orientation: portrait)" srcset="/sky/sky-phone.webp" /><img class="sky-layer sky-plate" src="/sky/sky-desktop-v5.webp" srcset="/sky/sky-desktop-v5.webp 1920w, /sky/sky-desktop-v5@2x.webp 3840w" sizes="100vw" alt="" fetchpriority="high" data-testid="sky-plate" /></picture></div><canvas class="sky-layer" data-testid="lanterns-far"></canvas><canvas class="sky-layer sky-fw" aria-label="Fireworks. Tap the sky to launch one." data-testid="fireworks-canvas"></canvas><canvas class="sky-layer sky-fw-tap" aria-hidden="true" data-testid="fireworks-tap-canvas"></canvas><div class="sky-tip" data-testid="tap-sky-tip">Tap the sky</div></section></div></div>
+        <div id="boot-track"><div class="sky-stack"><section id="boot-sky" class="opening-sky" aria-label="Opening sky" data-testid="opening-sky"><div class="sky-drift"><picture><source media="(max-width: 699px), (pointer: coarse) and (max-height: 499px)" srcset="/sky/sky-still-v6-828.webp 828w, /sky/sky-still-v6-1080.webp 1080w" sizes="100vw" /><source media="(orientation: portrait)" srcset="/sky/sky-phone.webp" /><img class="sky-layer sky-plate" src="/sky/sky-desktop-v5.webp" srcset="/sky/sky-desktop-v5.webp 1920w, /sky/sky-desktop-v5@2x.webp 3840w" sizes="100vw" alt="" fetchpriority="high" data-testid="sky-plate" /></picture></div><canvas class="sky-layer" data-testid="lanterns-far"></canvas><canvas class="sky-layer sky-fw" aria-label="Fireworks. Tap the sky to launch one." data-testid="fireworks-canvas"></canvas><canvas class="sky-layer sky-fw-tap" aria-hidden="true" data-testid="fireworks-tap-canvas"></canvas><div class="sky-tip" data-testid="tap-sky-tip">Tap the sky</div></section></div></div>
         <div id="boot-strip-clip" aria-hidden="true"><div id="boot-strip" class="strip"></div></div>
         <div id="root"><div class="boot-shell" aria-hidden="true"><section class="journey boot-journey"><div class="gate"><div class="gate-bottom cue" id="boot-cue"><span class="dear" id="boot-dear">Dear Guest</span>SCROLL TO ENTER<i aria-hidden="true"></i></div></div></section><div class="names-layer" id="boot-names"><div class="gate-top"><div class="gate-title"><h1 class="gate-names">Vihaan<b class="amp">&amp;</b>Tara</h1><p class="dates-line">Fri 12 – Sun 14 February 2027</p></div></div></div></div></div>
         <script>
@@ -116,7 +115,7 @@ var l=document.createElement('link');l.rel='preload';l.as='image';l.href='/intro
                 var body = document.body;
                 body.style.minHeight = "300vh";
                 var vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight;
-                var desk = matchMedia("(min-width: 900px) and (orientation: landscape)").matches;
+                var desk = matchMedia("(min-width: 900px) and (orientation: landscape) and (min-height: 500px), (min-width: 900px) and (orientation: landscape) and (pointer: fine)").matches;
                 var stripW = desk ? vw : vw * S.phoneWidth, k = stripW / S.w, tileH = S.h * k;
                 var artH = S.hs.reduce(function (a, b) { return a + b; }, 0), stripH = artH * k;
                 var auto = vh * (1 - S.domePeek) - S.domeTip * tileH, offset = desk ? Math.min(0, auto) : auto;
@@ -129,7 +128,7 @@ var l=document.createElement('link');l.rel='preload';l.as='image';l.href='/intro
                 st.innerHTML = S.hs.map(function (h, i) {
                     var n = ("0" + (i + 1)).slice(-2);
                     var a = i ? "data-" : "";
-                    return '<picture class="strip-pic"><source media="(max-width: 699px)" ' + a + 'srcset="/strip/m/strip-' + n + '.webp"><img class="strip-tile' + (i ? "" : " strip-tile-1") + '" ' + a + 'src="/strip/strip-' + n + '.webp" alt="" width="' + S.w + '" height="' + h + '" style="aspect-ratio:' + S.w + " / " + h + '" loading="' + (i < 1 ? "eager" : "lazy") + '" decoding="async"' + (i ? "" : ' fetchpriority="high"') + "></picture>";
+                    return '<picture class="strip-pic"><source media="(max-width: 699px), (pointer: coarse) and (max-height: 499px)" ' + a + 'srcset="/strip/m/strip-' + n + '.webp"><img class="strip-tile' + (i ? "" : " strip-tile-1") + '" ' + a + 'src="/strip/strip-' + n + '.webp" alt="" width="' + S.w + '" height="' + h + '" style="aspect-ratio:' + S.w + " / " + h + '" loading="' + (i < 1 ? "eager" : "lazy") + '" decoding="async"' + (i ? "" : ' fetchpriority="high"') + "></picture>";
                 }).join("");
                 // Tiles below the first screen get their files after the page has loaded (or on the first scroll).
                 var fill = function () {
@@ -219,6 +218,7 @@ var l=document.createElement('link');l.rel='preload';l.as='image';l.href='/intro
                 api_host: "https://ap.emergent.sh",
                 person_profiles: "identified_only",
                 disable_session_recording: true,
+                disable_surveys: true,
             });
             }
             addEventListener("load", function () {

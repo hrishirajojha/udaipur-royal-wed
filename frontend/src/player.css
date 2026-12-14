@@ -3,6 +3,8 @@
     --np-plum: #2a1433;
     --np-gold: #e8b95a;
     --np-safe: env(safe-area-inset-bottom, 0px);
+    --np-safe-l: env(safe-area-inset-left, 0px);
+    --np-safe-r: env(safe-area-inset-right, 0px);
     position: fixed;
     inset: auto 0 0 0;
     height: 0;
@@ -38,7 +40,7 @@
 
 .np-pill.is-corner {
     left: auto;
-    right: 16px;
+    right: calc(16px + var(--np-safe-r));
     bottom: calc(16px + var(--np-safe));
     transform: none;
 }
@@ -257,7 +259,7 @@
 
 .np-mini {
     position: fixed;
-    right: 16px;
+    right: calc(16px + var(--np-safe-r));
     bottom: calc(16px + var(--np-safe));
     width: 56px;
     height: 56px;
@@ -289,7 +291,7 @@
 
 .np-chip {
     position: fixed;
-    right: 84px;
+    right: calc(84px + var(--np-safe-r));
     bottom: calc(26px + var(--np-safe));
     min-height: 44px;
     padding: 0 18px;
@@ -320,11 +322,11 @@
 }
 
 /* Phone: one compact row (64px) pinned to the bottom above the safe area, the same place before and after the first scroll. */
-@media (max-width: 699px) {
+@media (max-width: 699px), (pointer: coarse) and (max-height: 499px) {
     .np-pill,
     .np-pill.is-corner {
-        left: 8px;
-        right: 8px;
+        left: calc(8px + var(--np-safe-l));
+        right: calc(8px + var(--np-safe-r));
         bottom: calc(8px + var(--np-safe));
         width: auto;
         height: 64px;

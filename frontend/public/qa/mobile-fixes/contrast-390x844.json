@@ -1,0 +1,16 @@
+{
+ "viewport": "390x844",
+ "texts_checked": 57,
+ "below_threshold": [
+  {
+   "text": "Vihaan & Tara",
+   "scrollY": 2277,
+   "fs": 58.5,
+   "median_ratio": 2.77,
+   "p10_ratio": 2.77,
+   "need": 3,
+   "alpha": 0,
+   "shadow": false
+  }
+ ]
+}

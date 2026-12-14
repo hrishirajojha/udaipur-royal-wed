@@ -1,0 +1,29 @@
+{
+ "320x568": {
+  "fontSize": "15px",
+  "letterSpacing": "1.8px",
+  "lines": 3,
+  "width": 280,
+  "scrollW": 280,
+  "clientW": 280,
+  "docOverflow": false
+ },
+ "390x844": {
+  "fontSize": "15px",
+  "letterSpacing": "1.8px",
+  "lines": 3,
+  "width": 350,
+  "scrollW": 350,
+  "clientW": 350,
+  "docOverflow": false
+ },
+ "1470x835": {
+  "fontSize": "14px",
+  "letterSpacing": "2.52px",
+  "lines": 2,
+  "width": 680,
+  "scrollW": 680,
+  "clientW": 680,
+  "docOverflow": false
+ }
+}

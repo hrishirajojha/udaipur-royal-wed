@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Pause, Play, X } from "lucide-react";
 import { SONG, createSong } from "@/lib/song";
+import { PHONE_MQ } from "@/lib/device";
 
 // Vinyl: the inner disc spins (CSS animation, paused with the music); the outer ring coasts a little on pause so it eases to a stop.
 const Vinyl = ({ playing, coast, size }) => (
@@ -54,8 +55,9 @@ const aboveCue = () => {
 };
 
 const useFirstScreen = () => {
-  const [first] = useState(() => window.innerHeight >= 700 && window.scrollY < 4);
-  const phone = window.innerWidth < 700;
+  // the large first-screen card only on wide screens (900px+); tablets and phones start with the compact pill
+  const [first] = useState(() => window.innerHeight >= 700 && window.innerWidth >= 900 && window.scrollY < 4);
+  const phone = window.matchMedia(PHONE_MQ).matches;
   const [bottom, setBottom] = useState(first && !phone ? aboveCue : 0);
   useEffect(() => {
     if (!first || phone) return undefined;

@@ -1,0 +1,115 @@
+<!doctype html><meta charset=utf-8><title>Phase 6 mobile fixes QA</title>
+<style>body{font:15px/1.5 Georgia,serif;background:#faf5ea;color:#2a1a33;margin:32px}img{max-width:100%;border:1px solid #ccb;margin:6px 0}td,th{border:1px solid #ccb;padding:4px 8px}table{border-collapse:collapse}pre{background:#fff;padding:10px;overflow:auto}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}</style>
+<h1>Phase 6 mobile fixes: evidence</h1>
+<h2>1. Scroll traces (4x CPU, touch)</h2><table><tr><th>file</th><th>mode</th><th>canvases</th><th>fps</th><th>% frames &gt;16.7ms</th><th>image KB</th></tr><tr><td>scroll-trace-390x844.json</td><td>None</td><td></td><td>60.0</td><td>0.0</td><td>1925</td></tr><tr><td>scroll-trace-844x390.json</td><td>None</td><td></td><td>60.0</td><td>0.0</td><td>1925</td></tr></table>
+<h2>2. Share text from /?guest=Priya#sangeet</h2><pre>{
+ "page": "/?guest=Priya#sangeet",
+ "shares": [
+  "Vihaan & Tara · Fri 12 – Sun 14 February 2027 · Udaipur, Rajasthan\nhttp://localhost:3010/",
+  "You're invited to Vihaan & Tara's wedding celebrations: http://localhost:3010/"
+ ],
+ "greeting_shown": false
+}</pre>
+<h2>3. Image recompression (before | after crops, 1:1)</h2><img src="images-before-after.jpg"><pre>{"chapters/m/palace.webp": {"before_kb": 269, "after_kb": 141, "before_px": [1400, 810], "after_px": [1170, 677]}, "chapters/m/car.webp": {"before_kb": 142, "after_kb": 92, "before_px": [828, 685], "after_px": [828, 685]}, "chapters/m/wedding/aisle.webp": {"before_kb": 141, "after_kb": 85, "before_px": [900, 672], "after_px": [900, 672]}, "chapters/m/palm-done.webp": {"before_kb": 122, "after_kb": 98, "before_px": [937, 2247], "after_px": [937, 2247]}, "finale/plate-phone-v5.webp": {"before_kb": 117, "after_kb": 89, "before_px": [1080, 1920], "after_px": [1080, 1920]}, "chapters/bg/m/side-mehendi.webp": {"before_kb": 119, "after_kb": 113, "before_px": [886, 900], "after_px": [886, 900]}, "chapters/m/urn.webp": {"before_kb": 107, "after_kb": 102, "before_px": [900, 800], "after_px": [900, 800]}}</pre>
+<h2>4-7. Wish contrast, limit message, focus rings, tab order</h2><img src="wish-limit-focus.jpg" style="max-width:390px"><pre>{
+ "input_focus_outline": "rgb(184, 145, 58) solid 2px",
+ "next_focus": [
+  "release-lantern-button",
+  "rgb(255, 255, 255) solid 3px"
+ ],
+ "console_errors": [],
+ "measured_on_card": {
+  "label 'Your wish'": {
+   "fg": [
+    116,
+    71,
+    15
+   ],
+   "bg_samples": [
+    [
+     242,
+     221,
+     184
+    ],
+    [
+     242,
+     222,
+     185
+    ]
+   ],
+   "min_ratio": 5.96
+  },
+  "counter '80 characters max \u00b7 80/80'": {
+   "fg": [
+    99,
+    74,
+    90
+   ],
+   "bg_samples": [
+    [
+     239,
+     214,
+     170
+    ],
+    [
+     239,
+     214,
+     170
+    ],
+    [
+     239,
+     214,
+     170
+    ],
+    [
+     240,
+     215,
+     172
+    ]
+   ],
+   "min_ratio": 5.59
+  }
+ }
+}</pre>
+<h3>Tab order (390x844)</h3><pre>peacock -> save-dates-button -> whatsapp-share-button -> jump-to-haldi -> jump-to-mehendi -> jump-to-sangeet -> jump-to-wedding -> jump-to-reception -> event-card-haldi -> event-card-mehendi -> event-card-sangeet -> event-card-wedding -> event-card-reception -> sangeet-dhol-button -> player-mini-button -> share-download-button -> share-whatsapp-button -> footer-chapters-haldi -> footer-chapters-mehendi -> footer-chapters-sangeet -> footer-chapters-wedding -> footer-chapters-reception</pre><h2>6. Dates / venue line</h2><img src="dates-line-320.png"><img src="dates-line-390.png"><pre>{"320x568": {"fontSize": "15px", "letterSpacing": "1.8px", "lines": 3, "width": 280, "scrollW": 280, "clientW": 280, "docOverflow": false}, "390x844": {"fontSize": "15px", "letterSpacing": "1.8px", "lines": 3, "width": 350, "scrollW": 350, "clientW": 350, "docOverflow": false}, "1470x835": {"fontSize": "14px", "letterSpacing": "2.52px", "lines": 2, "width": 680, "scrollW": 680, "clientW": 680, "docOverflow": false}}</pre>
+<h2>9. Calendar</h2><pre>HTTP/2 200 
+date: Mon, 14 Dec 2026 09:21:30 GMT
+content-type: text/calendar; charset=utf-8
+content-length: 1616
+cf-ray: a69c23877d04f833-ORD
+cf-cache-status: DYNAMIC
+access-control-allow-origin: *
+cache-control: no-store, no-cache, must-revalidate
+content-disposition: inline; filename="vihaan-tara-celebrations.ics"
+server: cloudflare
+via: 1.1 google
+access-control-allow-headers: *
+access-control-allow-methods: GET, POST, PUT, DELETE, OPTIONS, HEAD, PATCH
+access-control-max-age: 300
+x-preview-upstream: app
+set-cookie: __cf_bm=Hn8GAYkfaz2x6dJV563s5_fDuRopZaxiZjdUQnPBjqs-1797240090.7922044-1.0.1.1-C1hBWt7BnIv0Ria.FbM5IeMv1zujI9udCDDKmn.ma86c1GeDd9Os5Jd9q5mhnKwnuMRMoxk6HaDO22OOZCvV2pFHLF.xeq8LHZIg.XlGpN9aLD2RpD8TGNVNxysJo_Av; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=preview.emergentagent.com; Expires=Mon, 14 Dec 2026 09:51:30 GMT
+x-robots-tag: noindex, nofollow
+
+</pre><pre>{
+ "android_chromium": {
+  "download": "vihaan-tara-celebrations.ics"
+ },
+ "blob_equals_api_except_dtstamp": true,
+ "ios_ua_chromium": {
+  "requests": [
+   [
+    "HEAD",
+    "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/api/calendar.ics",
+    "fetch"
+   ],
+   [
+    "GET",
+    "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/api/calendar.ics",
+    "document"
+   ]
+  ]
+ }
+}</pre>
+<h2>Lighthouse mobile first visit x3</h2><p>LCP 2253 / 2252 / 2253 ms, score 99, TBT 49-62 ms, CLS 0, 560 KB (lh-p6first-*.json)</p>
+<h2>Desktop 1470x835 before | after</h2><img src="desktop-before-after-top.jpg"><pre>{"after": {"canvases": 13, "butter": false, "fwLitPixelsOverTime": [1147, 569, 537, 401, 457, 703], "lenis": true, "errors": []}, "before": {"canvases": 13, "butter": false, "fwLitPixelsOverTime": [1989, 1871, 1390, 1213, 876, 557], "lenis": true, "errors": []}, "diff_pct_top": 5.05, "diff_pct_s1": 0.02, "diff_pct_s2": 0.45}</pre>
+<h2>Screenshots 320 / 390 / 430 / 768 / 844x390 / 932x430</h2><div class=g><figure><img src="chromium-320x568-00.jpg" loading=lazy><figcaption>chromium-320x568-00.jpg</figcaption></figure><figure><img src="chromium-320x568-01.jpg" loading=lazy><figcaption>chromium-320x568-01.jpg</figcaption></figure><figure><img src="chromium-320x568-02.jpg" loading=lazy><figcaption>chromium-320x568-02.jpg</figcaption></figure><figure><img src="chromium-390x844-00.jpg" loading=lazy><figcaption>chromium-390x844-00.jpg</figcaption></figure><figure><img src="chromium-390x844-01.jpg" loading=lazy><figcaption>chromium-390x844-01.jpg</figcaption></figure><figure><img src="chromium-390x844-02.jpg" loading=lazy><figcaption>chromium-390x844-02.jpg</figcaption></figure><figure><img src="chromium-430x932-00.jpg" loading=lazy><figcaption>chromium-430x932-00.jpg</figcaption></figure><figure><img src="chromium-430x932-01.jpg" loading=lazy><figcaption>chromium-430x932-01.jpg</figcaption></figure><figure><img src="chromium-430x932-02.jpg" loading=lazy><figcaption>chromium-430x932-02.jpg</figcaption></figure><figure><img src="chromium-768x1024-00.jpg" loading=lazy><figcaption>chromium-768x1024-00.jpg</figcaption></figure><figure><img src="chromium-768x1024-01.jpg" loading=lazy><figcaption>chromium-768x1024-01.jpg</figcaption></figure><figure><img src="chromium-768x1024-02.jpg" loading=lazy><figcaption>chromium-768x1024-02.jpg</figcaption></figure><figure><img src="chromium-844x390-00.jpg" loading=lazy><figcaption>chromium-844x390-00.jpg</figcaption></figure><figure><img src="chromium-844x390-01.jpg" loading=lazy><figcaption>chromium-844x390-01.jpg</figcaption></figure><figure><img src="chromium-844x390-02.jpg" loading=lazy><figcaption>chromium-844x390-02.jpg</figcaption></figure><figure><img src="chromium-932x430-00.jpg" loading=lazy><figcaption>chromium-932x430-00.jpg</figcaption></figure><figure><img src="chromium-932x430-01.jpg" loading=lazy><figcaption>chromium-932x430-01.jpg</figcaption></figure><figure><img src="chromium-932x430-02.jpg" loading=lazy><figcaption>chromium-932x430-02.jpg</figcaption></figure></div>

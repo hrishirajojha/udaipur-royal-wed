@@ -149,7 +149,7 @@ const ShareCard = ({ copy, palace, wish, apiRef }) => {
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 30000);
   };
-  const shareUrl = () => `${window.location.origin}${window.location.pathname}${window.location.search}`;
+  const shareUrl = () => `${window.location.origin}${window.location.pathname}`;   // never forward the guest's own name or a section
   const whatsapp = () => window.open(`https://wa.me/?text=${encodeURIComponent(`${copy.shareText} ${shareUrl()}`)}`, "_blank", "noopener");
   const share = () => navigator.share({ files: [new File([blob], "vihaan-tara-invite.png", { type: "image/png" })], title: copy.shareTitle, text: shareUrl() }).catch(() => {});
   return (
@@ -381,7 +381,7 @@ export const Finale = ({ copy, guest, invited, palace, reduced, phone, apiRef, s
               />
             </div>
             <div className="count" data-testid="wish-counter" aria-live="polite">
-              {wish.length}/{MAX}
+              {wish.length >= MAX ? `80 characters max · ${wish.length}/${MAX}` : `${wish.length}/${MAX}`}
             </div>
             <button ref={btnRef} type="submit" className={`btn${empty ? " idle" : ""}`} disabled={state !== "idle"} data-testid="release-lantern-button">
               {state === "idle" ? copy.release : copy.flying}

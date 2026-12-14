@@ -16,4 +16,4 @@ class H(SimpleHTTPRequestHandler):
         if gz: self.send_header("Content-Encoding", "gzip")
         self.end_headers(); self.wfile.write(data)
     def log_message(self, *a): pass
-ThreadingHTTPServer(("0.0.0.0", 3010), H).serve_forever()
+ThreadingHTTPServer(("0.0.0.0", int(sys.argv[2]) if len(sys.argv) > 2 else 3010), H).serve_forever()

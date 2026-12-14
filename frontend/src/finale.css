@@ -179,7 +179,7 @@
     font: 500 14px var(--f-label);
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: #8a5a1e;
+    color: #74470f;
     margin-bottom: 8px;
 }
 
@@ -206,6 +206,11 @@
     opacity: 1;
 }
 
+.finale input:focus-visible {
+    outline: 2px solid #b8913a;
+    outline-offset: 3px;
+}
+
 .finale input:focus {
     border-color: #c9a24b;
     box-shadow: 0 0 0 4px rgba(232, 185, 90, 0.35);
@@ -214,7 +219,7 @@
 .finale .count {
     text-align: right;
     font: 500 14px var(--f-label);
-    color: #8a6e7e;
+    color: #634a5a;
     margin: 6px 2px 16px;
 }
 
@@ -256,7 +261,7 @@
 }
 
 .finale .btn:focus-visible {
-    outline: 3px solid #fff;
+    outline: 3px solid #b8913a;
     outline-offset: 3px;
 }
 
@@ -323,7 +328,7 @@
 }
 
 .finale .closing .made-with:focus-visible {
-    outline: 2px solid #fff1c9;
+    outline: 2px solid #e0b85a;
     outline-offset: 2px;
     border-radius: 6px;
 }
@@ -454,7 +459,7 @@
 }
 
 .finale .fv-actions .btn:focus-visible {
-    outline: 3px solid var(--plum);
+    outline: 3px solid #b8913a;
     outline-offset: 3px;
     box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.9);
 }
@@ -527,7 +532,7 @@
 }
 
 .finale .closing .fv-quick a:focus-visible {
-    outline: 2px solid #3a1f4f;
+    outline: 2px solid #b8913a;
     outline-offset: 2px;
 }
 

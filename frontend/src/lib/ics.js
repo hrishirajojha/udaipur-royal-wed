@@ -57,3 +57,17 @@ export function downloadIcs(config) {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
+
+const IOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+// iPhones open a text/calendar URL straight in Calendar ("Add All"); everyone else, and any failure, gets the file download.
+export function saveDates(config) {
+  if (!IOS()) return downloadIcs(config);
+  const url = `${process.env.REACT_APP_BACKEND_URL}/api/calendar.ics`;
+  fetch(url, { method: "HEAD" })
+    .then((r) => {
+      if (!r.ok) throw new Error(String(r.status));
+      window.location.href = url;
+    })
+    .catch(() => downloadIcs(config));
+}

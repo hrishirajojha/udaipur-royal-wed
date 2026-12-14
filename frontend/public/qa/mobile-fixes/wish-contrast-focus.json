@@ -1,0 +1,60 @@
+{
+ "input_focus_outline": "rgb(184, 145, 58) solid 2px",
+ "next_focus": [
+  "release-lantern-button",
+  "rgb(255, 255, 255) solid 3px"
+ ],
+ "console_errors": [],
+ "measured_on_card": {
+  "label 'Your wish'": {
+   "fg": [
+    116,
+    71,
+    15
+   ],
+   "bg_samples": [
+    [
+     242,
+     221,
+     184
+    ],
+    [
+     242,
+     222,
+     185
+    ]
+   ],
+   "min_ratio": 5.96
+  },
+  "counter '80 characters max \u00b7 80/80'": {
+   "fg": [
+    99,
+    74,
+    90
+   ],
+   "bg_samples": [
+    [
+     239,
+     214,
+     170
+    ],
+    [
+     239,
+     214,
+     170
+    ],
+    [
+     239,
+     214,
+     170
+    ],
+    [
+     240,
+     215,
+     172
+    ]
+   ],
+   "min_ratio": 5.59
+  }
+ }
+}

@@ -1,3 +1,4 @@
+import { PHONE_MQ } from "@/lib/device";
 import { useIntroHold } from "@/lib/intro";
 // Layered paper-cut backgrounds behind each chapter hero (back 0.3x / mid 0.6x / front 1.2x).
 const Img = ({ src, className }) => <img data-src={src} alt="" className={`ch-img bd-img ${className}`} decoding="async" />;
@@ -240,7 +241,7 @@ export const Backdrop = ({ slug }) => (
     <span className="bd-light" />
     <Layer depth="front">{FRONT[slug]}</Layer>
     {slug === "wedding" && (
-      <Layer depth={window.matchMedia("(max-width: 699px)").matches ? "back" : "front"}>
+      <Layer depth={window.matchMedia(PHONE_MQ).matches ? "back" : "front"}>
         <Band />
       </Layer>
     )}

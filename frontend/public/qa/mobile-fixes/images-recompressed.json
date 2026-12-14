@@ -1,0 +1,86 @@
+{
+ "chapters/m/palace.webp": {
+  "before_kb": 269,
+  "after_kb": 141,
+  "before_px": [
+   1400,
+   810
+  ],
+  "after_px": [
+   1170,
+   677
+  ]
+ },
+ "chapters/m/car.webp": {
+  "before_kb": 142,
+  "after_kb": 92,
+  "before_px": [
+   828,
+   685
+  ],
+  "after_px": [
+   828,
+   685
+  ]
+ },
+ "chapters/m/wedding/aisle.webp": {
+  "before_kb": 141,
+  "after_kb": 85,
+  "before_px": [
+   900,
+   672
+  ],
+  "after_px": [
+   900,
+   672
+  ]
+ },
+ "chapters/m/palm-done.webp": {
+  "before_kb": 122,
+  "after_kb": 98,
+  "before_px": [
+   937,
+   2247
+  ],
+  "after_px": [
+   937,
+   2247
+  ]
+ },
+ "finale/plate-phone-v5.webp": {
+  "before_kb": 117,
+  "after_kb": 89,
+  "before_px": [
+   1080,
+   1920
+  ],
+  "after_px": [
+   1080,
+   1920
+  ]
+ },
+ "chapters/bg/m/side-mehendi.webp": {
+  "before_kb": 119,
+  "after_kb": 113,
+  "before_px": [
+   886,
+   900
+  ],
+  "after_px": [
+   886,
+   900
+  ]
+ },
+ "chapters/m/urn.webp": {
+  "before_kb": 107,
+  "after_kb": 102,
+  "before_px": [
+   900,
+   800
+  ],
+  "after_px": [
+   900,
+   800
+  ]
+ }
+}

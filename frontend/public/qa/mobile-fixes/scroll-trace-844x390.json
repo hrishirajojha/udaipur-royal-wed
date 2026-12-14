@@ -1,0 +1,72 @@
+{
+ "viewport": "844x390",
+ "cpu": 4,
+ "scrolled_px": 8077,
+ "frames": 865,
+ "fps": 60.0,
+ "pct_over_16_7": 0.0,
+ "pct_over_33": 0.0,
+ "worst_ms": 16.8,
+ "long_tasks_at_scrollY_ms": [],
+ "bytes_total_kb": 2370,
+ "bytes_by_type_kb": {
+  "Image": 1925,
+  "Script": 296,
+  "Font": 116,
+  "Stylesheet": 24,
+  "Document": 6,
+  "Fetch": 2
+ },
+ "requests": 63,
+ "largest_images": [
+  [
+   "/chapters/m/palace.webp",
+   142
+  ],
+  [
+   "/chapters/bg/m/side-mehendi.webp",
+   114
+  ],
+  [
+   "/peacock/peacock-fan.webp",
+   109
+  ],
+  [
+   "/chapters/m/urn.webp",
+   103
+  ],
+  [
+   "/chapters/m/palm-done.webp",
+   99
+  ],
+  [
+   "/chapters/m/dhol.webp",
+   97
+  ],
+  [
+   "/chapters/bg/m/side-wedding.webp",
+   93
+  ],
+  [
+   "/strip/m/strip-04.webp",
+   93
+  ],
+  [
+   "/chapters/m/car.webp",
+   92
+  ],
+  [
+   "/finale/plate-phone-v5.webp",
+   90
+  ],
+  [
+   "/strip/m/strip-03.webp",
+   88
+  ],
+  [
+   "/chapters/m/wedding/aisle.webp",
+   85
+  ]
+ ],
+ "errors": []
+}

@@ -83,7 +83,7 @@
     white-space: nowrap;
 }
 
-@media (max-width: 699px) {
+@media (max-width: 699px), (pointer: coarse) and (max-height: 499px) {
     .ch-when-sep { display: none; }
     .ch-venue { display: block; }
 }
@@ -423,7 +423,7 @@
     mask-image: linear-gradient(180deg, transparent 0, #000 22%);
 }
 
-@media (max-width: 699px) {
+@media (max-width: 699px), (pointer: coarse) and (max-height: 499px) {
     .ch-wedding {
         --hero-top: 44svh;
         --hero-h: min(44svh, 46vh);

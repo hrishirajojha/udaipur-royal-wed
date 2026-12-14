@@ -95,7 +95,7 @@
   var cv = hero.querySelectorAll("canvas");
   var nav = navigator, conn = nav.connection || {};
   // Lite mode (REQ-462): phone width, low memory, few cores or Save-Data.
-  B.lite = window.innerWidth < 700 || (nav.deviceMemory && nav.deviceMemory <= 4) || (nav.hardwareConcurrency && nav.hardwareConcurrency <= 4) || !!conn.saveData;
+  B.lite = matchMedia("(max-width: 699px), (pointer: coarse) and (max-height: 499px)").matches || (nav.deviceMemory && nav.deviceMemory <= 4) || (nav.hardwareConcurrency && nav.hardwareConcurrency <= 4) || !!conn.saveData;
   document.documentElement.classList.toggle("is-lite", !!B.lite);
   // Lanterns and fireworks start right after the first frame is painted, so the static first screen paints without waiting on them.
   function go() {

@@ -1,0 +1,33 @@
+{
+ "after": {
+  "canvases": 13,
+  "butter": false,
+  "fwLitPixelsOverTime": [
+   1147,
+   569,
+   537,
+   401,
+   457,
+   703
+  ],
+  "lenis": true,
+  "errors": []
+ },
+ "before": {
+  "canvases": 13,
+  "butter": false,
+  "fwLitPixelsOverTime": [
+   1989,
+   1871,
+   1390,
+   1213,
+   876,
+   557
+  ],
+  "lenis": true,
+  "errors": []
+ },
+ "diff_pct_top": 5.05,
+ "diff_pct_s1": 0.02,
+ "diff_pct_s2": 0.45
+}

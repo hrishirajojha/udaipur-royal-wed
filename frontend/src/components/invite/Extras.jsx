@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { CalendarPlus, MessageCircle } from "lucide-react";
-import { downloadIcs } from "@/lib/ics";
+import { saveDates } from "@/lib/ics";
 
 const UNITS = [
   ["days", 86400],
@@ -57,11 +57,11 @@ export const Countdown = ({ target, doneLabel }) => {
 export const InviteActions = ({ config }) => {
   const share = () => {
     const text = `${config.couple.first} & ${config.couple.second} · ${config.datesLine} · ${config.venue.city}`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(`${text}\n${window.location.href}`)}`, "_blank", "noopener");
+    window.open(`https://wa.me/?text=${encodeURIComponent(`${text}\n${window.location.origin}${window.location.pathname}`)}`, "_blank", "noopener");
   };
   return (
     <div className="inv-actions">
-      <button type="button" className="inv-action" onClick={() => downloadIcs(config)} data-testid="save-dates-button">
+      <button type="button" className="inv-action" onClick={() => saveDates(config)} data-testid="save-dates-button">
         <CalendarPlus size={18} strokeWidth={1.5} aria-hidden="true" />
         Save the dates
       </button>

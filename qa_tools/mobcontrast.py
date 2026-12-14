@@ -3,7 +3,7 @@ import numpy as np
 from PIL import Image
 from playwright.async_api import async_playwright
 URL = os.environ.get("U", "http://localhost:3010/")
-OUT = "/app/frontend/public/qa/mobile-audit"
+OUT = os.environ.get("OUT", "/app/frontend/public/qa/mobile-audit")
 W, H = int(sys.argv[1]), int(sys.argv[2])
 JS = r"""() => { const out = []; const txt = e => [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
   for (const e of document.querySelectorAll('body *')) { const t = txt(e); if (t.length < 3) continue; const r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4 || r.top < 0 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth) continue;

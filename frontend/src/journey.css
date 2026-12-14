@@ -427,14 +427,14 @@ html.lenis body {
 }
 
 /* Every label clears its arch by at least 4px: tighter type on phones, a wider arch on larger screens. */
-@media (max-width: 699px) {
+@media (max-width: 699px), (pointer: coarse) and (max-height: 499px) {
     .cd-label {
         font-size: 14px;
         letter-spacing: 0.18em;
     }
 }
 
-@media (min-width: 700px) {
+@media (min-width: 700px) and (min-height: 500px), (min-width: 700px) and (pointer: fine), (min-width: 700px) and (pointer: none) {
     .cd-unit {
         width: 80px;
         height: 102px;

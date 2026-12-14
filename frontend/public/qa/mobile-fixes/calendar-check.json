@@ -1,0 +1,20 @@
+{
+ "android_chromium": {
+  "download": "vihaan-tara-celebrations.ics"
+ },
+ "blob_equals_api_except_dtstamp": true,
+ "ios_ua_chromium": {
+  "requests": [
+   [
+    "HEAD",
+    "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/api/calendar.ics",
+    "fetch"
+   ],
+   [
+    "GET",
+    "https://udaipur-royal-wed--4lnqkn5w.preview.emergentagent.com/api/calendar.ics",
+    "document"
+   ]
+  ]
+ }
+}
