@@ -77,3 +77,14 @@ A cinematic royal wedding invitation (12–14 Feb 2027, Udaipur). It opens on a 
 - intro.css/js and the art load only on intro visits (head script). Return visits: 0 intro requests. Inline 280-byte preview envelope for first paint.
 - Fallback: CSS ivory envelope and CSS seal. Reduced motion: 0.45 s crossfade.
 - Open: early desktop tap (<~2 s after load) can miss the music (player not mounted yet). Full-resolution art takes 2.26 s on phone Slow 4G (preview at 1.71 s).
+
+## Phase 6 mobile fixes (Dec 2026) - commit 7b27d65
+- Static phone mode also for touch landscape phones: `(max-width: 699px), (pointer: coarse) and (max-height: 499px)` used in the boot script, the JS (device.js PHONE_MQ), the CSS and the image sources; 768+ tablets unchanged
+- Canonical share URL (origin + pathname) on all WhatsApp shares
+- Phone art recompressed: images on a full phone scroll 1.92MB, largest 141KB
+- Safe-area left/right in landscape; wish label/counter contrast 6.0/5.6:1 plus an '80 characters max' message; venue line 15px; gold focus rings; player before the footer in tab order; compact player below 900px
+- GET/HEAD /api/calendar.ics (iOS navigates there; other browsers download a blob); PostHog surveys disabled (loader already deferred to load+idle)
+- Envelope 'You are invited' line removed. Evidence: /qa/mobile-fixes/
+- Backlog: bottom padding so the corner disc doesn't cover the Share button at 320; 'HOURS' tight in its arch at 320; desktop player tab stop comes late
+- Follow-up 76f983c: phone dates pill is now 15px (letter-spacing 0.15em). HOURS gets 5px side room at <=360px. On phones the corner disc fades aside while any button or link passes beneath it (IntersectionObserver).
+- Follow-up 2: the disc dodge now checks a grid of points via elementsFromPoint on scroll/resize, so it also catches content mounted later. The phone footer clears the disc at the page end (gap 26/33/15px at 320/390/844x390). Countdown labels on phones are 13px/0.08em, leaving >=4.5px per side of the arch's inner legs at 320-430.

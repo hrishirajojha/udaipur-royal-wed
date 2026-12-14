@@ -132,17 +132,30 @@ export const NowPlaying = ({ apiRef }) => {
   const [dodge, setDodge] = useState(false);
   useEffect(() => {
     if (!window.matchMedia(PHONE_MQ).matches || !corner || !miniRef.current) return undefined;
-    const under = new Set();
-    const io = new IntersectionObserver(
-      (entries) => {
-        const left = miniRef.current.getBoundingClientRect().left - 6;
-        entries.forEach((e) => (e.isIntersecting && e.boundingClientRect.right > left ? under.add(e.target) : under.delete(e.target)));
-        setDodge(under.size > 0);
-      },
-      { rootMargin: `-${Math.max(0, window.innerHeight - 96)}px 0px 0px 0px` },
-    );
-    document.querySelectorAll("button, a[href], input, textarea").forEach((el) => !el.closest(".np") && io.observe(el));
-    return () => io.disconnect();
+    const TAP = "button, a[href], input, textarea, [role=button]";
+    let raf = 0;
+    let rest = null;
+    const check = () => {
+      raf = 0;
+      const m = miniRef.current;
+      if (!m) return;
+      if (!rest || !m.classList.contains("is-dodge")) rest = m.getBoundingClientRect();
+      const { left, right, top, bottom } = rest;
+      const pts = [];
+      for (let y = top - 4; y <= bottom + 4; y += 8) for (const x of [left - 4, (left + right) / 2, right + 2]) pts.push([x, y]);
+      setDodge(pts.some(([x, y]) => document.elementsFromPoint(x, y).some((el) => !el.closest(".np") && el.closest(TAP))));
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(check); };
+    const t = setTimeout(on, 1200);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => {
+      clearTimeout(t);
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", on);
+    };
   }, [corner]);
 
   // A tap outside the corner pill closes it again.

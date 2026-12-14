@@ -1,0 +1,230 @@
+{
+ "320x640": {
+  "labels": [
+   [
+    "days",
+    8.3,
+    9.7,
+    "14px",
+    "1.4px"
+   ],
+   [
+    "hours",
+    0.6,
+    2,
+    "14px",
+    "1.4px"
+   ],
+   [
+    "mins",
+    8.8,
+    10.2,
+    "14px",
+    "1.4px"
+   ],
+   [
+    "secs",
+    9.8,
+    11.2,
+    "14px",
+    "1.4px"
+   ]
+  ],
+  "end_disc_visible": "visible",
+  "positions_checked": 201,
+  "disc_over_tappable": [
+   [
+    720,
+    "peacock"
+   ],
+   [
+    5440,
+    "sangeet-dhol-button"
+   ],
+   [
+    7640,
+    "footer-chapters-mehendi"
+   ],
+   [
+    7680,
+    "footer-chapters-mehendi"
+   ],
+   [
+    7720,
+    "footer-chapters-reception"
+   ],
+   [
+    7760,
+    "footer-chapters-reception"
+   ]
+  ],
+  "bad_count": 6
+ },
+ "360x740": {
+  "labels": [
+   [
+    "days",
+    8.3,
+    9.7,
+    "14px",
+    "1.4px"
+   ],
+   [
+    "hours",
+    0.6,
+    2,
+    "14px",
+    "1.4px"
+   ],
+   [
+    "mins",
+    8.8,
+    10.2,
+    "14px",
+    "1.4px"
+   ],
+   [
+    "secs",
+    9.8,
+    11.2,
+    "14px",
+    "1.4px"
+   ]
+  ],
+  "end_disc_visible": "visible",
+  "positions_checked": 217,
+  "disc_over_tappable": [
+   [
+    800,
+    "peacock"
+   ],
+   [
+    5800,
+    "sangeet-dhol-button"
+   ]
+  ],
+  "bad_count": 2
+ },
+ "390x844": {
+  "labels": [
+   [
+    "days",
+    6.1,
+    8.6,
+    "14px",
+    "2.52px"
+   ],
+   [
+    "hours",
+    -2.2,
+    0.3,
+    "14px",
+    "2.52px"
+   ],
+   [
+    "mins",
+    6.6,
+    9.1,
+    "14px",
+    "2.52px"
+   ],
+   [
+    "secs",
+    7.6,
+    10.1,
+    "14px",
+    "2.52px"
+   ]
+  ],
+  "end_disc_visible": "visible",
+  "positions_checked": 232,
+  "disc_over_tappable": [
+   [
+    840,
+    "peacock"
+   ],
+   [
+    2320,
+    "jump-to-sangeet"
+   ],
+   [
+    2360,
+    "jump-to-sangeet"
+   ],
+   [
+    6160,
+    "sangeet-dhol-button"
+   ],
+   [
+    8520,
+    "wish-input"
+   ],
+   [
+    8560,
+    "wish-input"
+   ]
+  ],
+  "bad_count": 6
+ },
+ "430x932": {
+  "labels": [
+   [
+    "days",
+    6.1,
+    8.6,
+    "14px",
+    "2.52px"
+   ],
+   [
+    "hours",
+    -2.2,
+    0.3,
+    "14px",
+    "2.52px"
+   ],
+   [
+    "mins",
+    6.6,
+    9.1,
+    "14px",
+    "2.52px"
+   ],
+   [
+    "secs",
+    7.6,
+    10.1,
+    "14px",
+    "2.52px"
+   ]
+  ],
+  "end_disc_visible": "visible",
+  "positions_checked": 247,
+  "disc_over_tappable": [
+   [
+    920,
+    "peacock"
+   ],
+   [
+    6520,
+    "sangeet-dhol-button"
+   ],
+   [
+    6560,
+    "sangeet-dhol-button"
+   ],
+   [
+    9120,
+    "wish-input"
+   ],
+   [
+    9520,
+    "footer-chapters-sangeet"
+   ],
+   [
+    9560,
+    "footer-chapters-sangeet"
+   ]
+  ],
+  "bad_count": 6
+ }
+}

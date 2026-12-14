@@ -1,0 +1,74 @@
+{
+ "320x640": {
+  "labels": [
+   [
+    "days",
+    11.5,
+    11.5,
+    "13px",
+    "1.04px"
+   ],
+   [
+    "hours",
+    4.5,
+    4.5,
+    "13px",
+    "1.04px"
+   ],
+   [
+    "mins",
+    12,
+    12,
+    "13px",
+    "1.04px"
+   ],
+   [
+    "secs",
+    13,
+    13,
+    "13px",
+    "1.04px"
+   ]
+  ],
+  "end_disc_visible": "visible",
+  "positions_checked": 201,
+  "disc_over_tappable": [],
+  "bad_count": 0
+ },
+ "360x740": {
+  "labels": [
+   [
+    "days",
+    11.5,
+    11.5,
+    "13px",
+    "1.04px"
+   ],
+   [
+    "hours",
+    4.5,
+    4.5,
+    "13px",
+    "1.04px"
+   ],
+   [
+    "mins",
+    12,
+    12,
+    "13px",
+    "1.04px"
+   ],
+   [
+    "secs",
+    13,
+    13,
+    "13px",
+    "1.04px"
+   ]
+  ],
+  "end_disc_visible": "visible",
+  "positions_checked": 217,
+  "disc_over_tappable": [],
+  "bad_count": 0
+ }
+}

@@ -42,6 +42,11 @@
 @media (max-width: 600px) {
     .finale {
         padding-top: 8vh;
+    }
+}
+
+@media (max-width: 699px), (pointer: coarse) and (max-height: 499px) {
+    .finale {
         /* the closing link sits clear above the 56px corner vinyl (16px inset + safe area) */
         padding-bottom: calc(4vh + 56px + 16px + env(safe-area-inset-bottom, 0px));
     }
